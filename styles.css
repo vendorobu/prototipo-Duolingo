@@ -252,6 +252,24 @@ button {
   flex-wrap: wrap;
 }
 
+.burger-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  font-size: 1.15rem;
+  font-weight: 900;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.burger-btn:active {
+  transform: scale(0.96);
+}
+
 .stat-pill {
   display: flex;
   align-items: center;
@@ -272,6 +290,92 @@ button {
 
 .stat-pill.unit-selector:hover {
   background: var(--surface-soft);
+}
+
+/* MENÚ LATERAL DESPLEGABLE (TELÉFONO · TRES RAYITAS) */
+.mobile-drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(34, 38, 41, 0.45);
+  z-index: 180;
+}
+
+.mobile-drawer-backdrop.open {
+  display: block;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 270px;
+  max-width: 82vw;
+  background: var(--bg);
+  border-right: 2px solid var(--border);
+  padding: 20px 16px;
+  z-index: 190;
+  transform: translateX(-100%);
+  transition: transform 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mobile-drawer.open {
+  transform: translateX(0);
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drawer-brand-title {
+  font-weight: 900;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  color: var(--u1-dark);
+}
+
+.drawer-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.drawer-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-align: left;
+}
+
+.drawer-nav-btn.active {
+  background: var(--u1-light);
+  border-color: #B9DEC5;
+  color: var(--u1-dark);
 }
 
 /* BANNER DE CAMINO */
@@ -1097,6 +1201,7 @@ button {
 
 @media (max-width: 720px) {
   .sidebar { display: none; }
+  .burger-btn { display: inline-flex; }
   .mobile-nav { display: flex; }
   .main-area { padding: 0 14px 96px; }
   .match-columns { grid-template-columns: 1fr; }
