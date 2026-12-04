@@ -45,6 +45,10 @@
     <div class="center-column">
       <!-- BARRA SUPERIOR DE ESTADO -->
       <header class="top-stats-bar">
+        <button id="menuBurgerBtn" class="burger-btn" type="button" aria-label="Abrir menú" onclick="toggleMobileDrawer()">
+          ☰
+        </button>
+
         <button class="stat-pill unit-selector" onclick="switchView('units')" title="Ver todos los caminos">
           <span id="topUnitBadge">C1</span>
           <span style="color:var(--text-muted); font-size:0.78rem;">▼</span>
@@ -218,6 +222,37 @@
     </aside>
   </main>
 </div>
+
+<!-- MENÚ LATERAL DESPLEGABLE (TELÉFONO · TRES RAYITAS) -->
+<div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop" onclick="closeMobileDrawer()"></div>
+<aside id="mobileDrawer" class="mobile-drawer" aria-label="Menú principal">
+  <div class="mobile-drawer-header">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div id="drawerCartoon"></div>
+      <span class="drawer-brand-title">Yo Vivo en Gratitud</span>
+    </div>
+    <button class="drawer-close-btn" type="button" aria-label="Cerrar menú" onclick="closeMobileDrawer()">✕</button>
+  </div>
+
+  <nav class="drawer-nav-list">
+    <button class="drawer-nav-btn" data-view="learn" onclick="selectDrawerView('learn')">
+      <span>🧭</span>
+      <span>CAMINO</span>
+    </button>
+    <button class="drawer-nav-btn" data-view="units" onclick="selectDrawerView('units')">
+      <span>🗺️</span>
+      <span>CAMINOS</span>
+    </button>
+    <button class="drawer-nav-btn" data-view="checkin" onclick="selectDrawerView('checkin')">
+      <span>🌤️</span>
+      <span>CHECK-IN</span>
+    </button>
+    <button class="drawer-nav-btn" data-view="journal" onclick="selectDrawerView('journal')">
+      <span>📓</span>
+      <span>BITÁCORA Y USO</span>
+    </button>
+  </nav>
+</aside>
 
 <!-- NAVEGACIÓN INFERIOR (TELÉFONO) -->
 <nav class="mobile-nav">
