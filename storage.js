@@ -1,21 +1,24 @@
 /* ==========================================================================
-   PERSISTENCIA LOCAL, BITÁCORA PRIVADA Y SERVICIO DE USO (TELEMETRÍA)
+   YO VIVO EN GRATITUD — PERSISTENCIA LOCAL, CÁPSULAS DORADAS Y SERVICIO DE USO
    ========================================================================== */
 
-const STORAGE_KEY = 'calma_viva_mvp_v1';
+const STORAGE_KEY = 'yo_vivo_en_gratitud_v2';
 
 const defaultState = {
   welcomed: false,
-  selectedUnitId: 1,
-  completedLessons: [], // ej. ['1.1', '1.2']
+  selectedPathId: 1,
+  completedLessons: [], // ej. ['1.1.1', '1.1.2', ...]
+  goldCapsules: [],     // ej. ['cap-1-1'] cuando se completan las 5 lecciones de la cápsula
   cePoints: 0,
-  practicedDates: [],   // ['2026-12-04']
-  restDates: [],        // días de descanso consciente
-  journal: [],          // entradas privadas
+  soundEnabled: true,
+  practicedDates: [],
+  restDates: [],
+  journal: [],
   telemetry: {
     firstOpenedAt: new Date().toISOString(),
     sessionsStarted: 0,
     lessonsCompletedCount: 0,
+    reviewsCompletedCount: 0,
     totalSecondsSpent: 0,
     calmModalOpenedCount: 0,
     quickCheckinsCount: 0,
@@ -67,6 +70,7 @@ function logConsciousRest() {
     saveState();
     renderAll();
   }
+  if (typeof playSound === 'function') playSound('chime');
   alert('🌙 Día de descanso consciente registrado. Cuidar tu energía sin culpa también es parte del proceso.');
 }
 
@@ -78,15 +82,25 @@ function saveValidationFeedback() {
     q3: document.getElementById('valQ3').value
   };
   saveState();
+  if (typeof playSound === 'function') playSound('success');
   alert('✅ Feedback guardado en el reporte de uso. Puedes exportarlo en JSON o CSV.');
 }
 
 function exportTelemetry(format) {
+  const totalCapsules = PATH_DEFINITIONS.reduce((acc, p) => acc + p.capsules.length, 0);
+  const totalLessons = PATH_DEFINITIONS.reduce(
+    (acc, p) => acc + p.capsules.reduce((a2, c) => a2 + c.lessons.length, 0),
+    0
+  );
+
   const payload = {
-    app: 'Calma Viva MVP',
+    app: 'Yo Vivo en Gratitud (El Poder de la Gratitud)',
     exportedAt: new Date().toISOString(),
     progress: {
-      completedLessons: state.completedLessons,
+      completedLessonsCount: state.completedLessons.length,
+      totalLessonsAvailable: totalLessons,
+      goldCapsulesCount: state.goldCapsules.length,
+      totalCapsulesAvailable: totalCapsules,
       cePoints: state.cePoints,
       practicedDaysCount: state.practicedDates.length,
       consciousRestDaysCount: state.restDates.length
@@ -97,26 +111,30 @@ function exportTelemetry(format) {
 
   let content = '';
   let mime = 'application/json';
-  let filename = `calma-viva-uso-${todayISO()}.json`;
+  let filename = `yo-vivo-en-gratitud-${todayISO()}.json`;
 
   if (format === 'json') {
     content = JSON.stringify(payload, null, 2);
   } else {
     mime = 'text/csv;charset=utf-8;';
-    filename = `calma-viva-uso-${todayISO()}.csv`;
+    filename = `yo-vivo-en-gratitud-${todayISO()}.csv`;
     const rows = [
       ['metrica', 'valor'],
       ['exportado_en', payload.exportedAt],
-      ['capsulas_completadas', state.completedLessons.length],
+      ['lecciones_completadas', state.completedLessons.length],
+      ['total_lecciones', totalLessons],
+      ['capsulas_doradas', state.goldCapsules.length],
+      ['total_capsulas', totalCapsules],
       ['puntos_claridad_emocional', state.cePoints],
       ['dias_practicados', state.practicedDates.length],
       ['dias_descanso_consciente', state.restDates.length],
       ['sesiones_iniciadas', state.telemetry.sessionsStarted],
+      ['repasos_completados', state.telemetry.reviewsCompletedCount],
       ['segundos_totales_uso', state.telemetry.totalSecondsSpent],
       ['usos_boton_pausa', state.telemetry.calmModalOpenedCount],
       ['checkins_rapidos', state.telemetry.quickCheckinsCount],
       ['feedback_culpa_o_presion', state.telemetry.validationFeedback?.q1 || 'sin_respuesta'],
-      ['feedback_ejercicio_clave', (state.telemetry.validationFeedback?.q2 || 'sin_respuesta').replace(/,/g, ';')],
+      ['feedback_taller_clave', (state.telemetry.validationFeedback?.q2 || 'sin_respuesta').replace(/,/g, ';')],
       ['feedback_transferencia_real', state.telemetry.validationFeedback?.q3 || 'sin_respuesta']
     ];
     content = rows.map(r => r.join(',')).join('\n');
