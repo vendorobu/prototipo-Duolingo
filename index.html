@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#FAF8F5" />
-  <title>Calma Viva — Entrenamiento Emocional y Gratitud</title>
+  <title>Yo Vivo en Gratitud — Camino de Gratitud y Claridad Emocional</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -16,15 +16,15 @@
   <!-- NAVEGACIÓN LATERAL (COMPUTADOR) -->
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-icon">🌱</div>
-      <span>Calma Viva</span>
+      <div class="brand-icon" id="brandCartoon"></div>
+      <span>Yo Vivo en Gratitud</span>
     </div>
 
     <button class="nav-btn active" data-view="learn" onclick="switchView('learn')">
-      <span class="ico">🧭</span> Aprender
+      <span class="ico">🧭</span> Camino
     </button>
     <button class="nav-btn" data-view="units" onclick="switchView('units')">
-      <span class="ico">🗺️</span> Unidades
+      <span class="ico">🗺️</span> Caminos
     </button>
     <button class="nav-btn" data-view="checkin" onclick="switchView('checkin')">
       <span class="ico">🌤️</span> Check-in
@@ -45,14 +45,19 @@
     <div class="center-column">
       <!-- BARRA SUPERIOR DE ESTADO -->
       <header class="top-stats-bar">
-        <button class="stat-pill unit-selector" onclick="switchView('units')" title="Ver todas las unidades">
-          <span id="topUnitBadge">U1</span>
+        <button class="stat-pill unit-selector" onclick="switchView('units')" title="Ver todos los caminos">
+          <span id="topUnitBadge">C1</span>
           <span style="color:var(--text-muted); font-size:0.78rem;">▼</span>
         </button>
 
+        <div class="stat-pill" title="Cápsulas Doradas logradas (5 lecciones = 1 cápsula dorada)">
+          <span>👑</span>
+          <span id="topGoldCount">0</span>
+        </div>
+
         <div class="stat-pill" title="Constancia Amable (días practicados esta semana)">
           <span>🌿</span>
-          <span id="topStreakCount">0/7 días</span>
+          <span id="topStreakCount">0/7d</span>
         </div>
 
         <div class="stat-pill" title="Puntos de Claridad Emocional">
@@ -60,19 +65,23 @@
           <span id="topCePoints">0 CE</span>
         </div>
 
+        <button class="stat-pill" id="soundToggleBtn" onclick="toggleSound()" title="Activar o silenciar sonidos">
+          <span id="soundIcon">🔊</span>
+        </button>
+
         <button class="stat-pill" style="background:#E8F2FA; border-color:#9CC4E4; color:#245780;" onclick="openModal('calmModal')" title="Pausa o Contención">
           <span>🫁</span>
           <span>Pausa</span>
         </button>
       </header>
 
-      <!-- VISTA 1: CAMINO ESTILO DUOLINGO (UNIDAD ACTIVA) -->
+      <!-- VISTA 1: CAMINO DE CÁPSULAS (CADA CÁPSULA = 5 LECCIONES → DORADA) -->
       <section id="view-learn" class="view-section active">
         <div id="unitBanner" class="unit-banner">
           <div>
-            <div id="bannerKicker" class="unit-banner-kicker">UNIDAD 1 · ETAPA 1 DE 5</div>
-            <div id="bannerTitle" class="unit-banner-title">El Mapa de lo que Siento</div>
-            <div id="bannerSub" class="unit-banner-sub">Alfabetización emocional y granularidad afectiva</div>
+            <div id="bannerKicker" class="unit-banner-kicker">CAMINO 1 DE 7 · EL PODER DE LA GRATITUD</div>
+            <div id="bannerTitle" class="unit-banner-title">Despertar la Mirada Agradecida</div>
+            <div id="bannerSub" class="unit-banner-sub">3 cápsulas · 15 talleres y micro-lecciones</div>
           </div>
           <button class="guide-btn" onclick="openUnitGuide()">
             <span>📖</span> Guía
@@ -82,11 +91,11 @@
         <div id="duolingoPath" class="path-container"></div>
       </section>
 
-      <!-- VISTA 2: SELECTOR DE LAS 5 UNIDADES -->
+      <!-- VISTA 2: SELECTOR DE CAMINOS -->
       <section id="view-units" class="view-section">
-        <h2 style="font-weight:900; font-size:1.35rem; margin-bottom:6px;">Ruta de Madurez Emocional</h2>
+        <h2 style="font-weight:900; font-size:1.35rem; margin-bottom:6px;">Caminos de Gratitud (105 Lecciones)</h2>
         <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:18px; font-weight:600;">
-          Avanza unidad por unidad. Cada competencia sirve de cimiento para la siguiente.
+          Cada cápsula tiene 5 lecciones/talleres. Al completar las 5, se vuelve <strong>Cápsula Dorada</strong>.
         </p>
         <div id="unitsOverviewList"></div>
       </section>
@@ -131,7 +140,7 @@
 
         <div class="metrics-grid" id="telemetryMetricsGrid"></div>
 
-        <!-- ENCUESTA CLÍNICA DE VALIDACIÓN (DÍA 5) -->
+        <!-- ENCUESTA CLÍNICA DE VALIDACIÓN -->
         <div class="side-card" style="margin-bottom:18px;">
           <div class="side-card-title">
             <span>🧪 Validación de Prototipo (Para usuarios de prueba)</span>
@@ -149,7 +158,7 @@
               </select>
             </label>
             <label>
-              2. ¿Qué ejercicio te hizo detenerte a pensar de verdad en tu día?
+              2. ¿Qué taller o lección te hizo detenerte a pensar de verdad en tu día?
               <input id="valQ2" type="text" class="text-input-area" style="min-height:42px; margin-top:4px;" placeholder="Ej. Distinguir enojo de saturación..." />
             </label>
             <label>
@@ -174,7 +183,7 @@
       <div class="side-card">
         <div class="side-card-title">
           <span>🌿 Constancia Amable</span>
-          <span id="railWeekGoal" style="color:var(--u1-dark); font-size:0.86rem;">Meta: 4/7 días</span>
+          <span id="railWeekGoal" style="color:var(--u1-dark); font-size:0.86rem;">Meta: 0/7d</span>
         </div>
         <p style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">
           Sin castigos ni pérdida de progreso si necesitas descansar.
@@ -187,14 +196,14 @@
 
       <div class="side-card">
         <div class="side-card-title">
-          <span>🎯 Progreso de Unidad</span>
-          <span id="railUnitProgressText" style="color:var(--u1-dark);">0 / 3</span>
+          <span>👑 Cápsulas Doradas</span>
+          <span id="railGoldProgressText" style="color:var(--gold-dark);">0 / 21</span>
         </div>
         <div class="progress-track" style="height:12px; margin-bottom:10px;">
-          <div id="railUnitProgressBar" class="progress-fill" style="width:0%;"></div>
+          <div id="railGoldProgressBar" class="progress-fill gold-bar" style="width:0%;"></div>
         </div>
         <p id="railUnitHint" style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">
-          Completa las 3 cápsulas de esta unidad para desbloquear la siguiente etapa.
+          Cada cápsula requiere 5 lecciones para volverse dorada.
         </p>
       </div>
 
@@ -214,11 +223,11 @@
 <nav class="mobile-nav">
   <button class="mobile-nav-btn active" data-view="learn" onclick="switchView('learn')">
     <span class="ico">🧭</span>
-    <span>Aprender</span>
+    <span>Camino</span>
   </button>
   <button class="mobile-nav-btn" data-view="units" onclick="switchView('units')">
     <span class="ico">🗺️</span>
-    <span>Unidades</span>
+    <span>Caminos</span>
   </button>
   <button class="mobile-nav-btn" data-view="checkin" onclick="switchView('checkin')">
     <span class="ico">🌤️</span>
@@ -230,13 +239,14 @@
   </button>
 </nav>
 
-<!-- REPRODUCTOR DE MICRO-LECCIÓN (5 PASOS CLÍNICOS) -->
+<!-- REPRODUCTOR DE MICRO-LECCIÓN / TALLER -->
 <div id="lessonOverlay" class="lesson-overlay">
   <div class="lesson-header">
-    <button class="close-lesson-btn" onclick="closeLesson()" title="Salir de la cápsula">✕</button>
+    <button class="close-lesson-btn" onclick="closeLesson()" title="Salir de la lección">✕</button>
     <div class="progress-track">
       <div id="lessonProgressFill" class="progress-fill"></div>
     </div>
+    <span id="lessonStepCounter" style="font-size:0.8rem; font-weight:900; color:var(--text-muted);">1/4</span>
     <button class="stat-pill" style="background:#E8F2FA; border-color:#9CC4E4; color:#245780; font-size:0.8rem;" onclick="openModal('calmModal')">
       🫁 Pausa
     </button>
@@ -257,28 +267,28 @@
   </div>
 </div>
 
-<!-- MODAL DE BIENVENIDA Y ENCUADRE ÉTICO -->
+<!-- MODAL DE BIENVENIDA -->
 <div id="welcomeModal" class="modal-backdrop">
   <div class="modal-card">
-    <div style="font-size:2.4rem; margin-bottom:8px;">🌱</div>
-    <h2 style="font-weight:900; font-size:1.45rem; margin-bottom:8px;">Bienvenido a Calma Viva</h2>
-    <p style="color:var(--text-muted); font-weight:600; font-size:0.95rem; margin-bottom:14px;">
-      Cápsulas interactivas de <strong>2 minutos</strong> para entrenar tu claridad emocional, regular días difíciles y practicar gratitud realista sin presión.
+    <div id="welcomeCartoon" style="display:flex; justify-content:center; margin-bottom:8px;"></div>
+    <h2 style="font-weight:900; font-size:1.45rem; margin-bottom:8px; text-align:center;">Yo Vivo en Gratitud</h2>
+    <p style="color:var(--text-muted); font-weight:600; font-size:0.95rem; margin-bottom:14px; text-align:center;">
+      <strong>105 talleres y lecciones</strong> inspirados en <em>El Poder de la Gratitud</em>. Completa <strong>5 lecciones</strong> por cápsula para ganar tu <strong>Cápsula Dorada</strong>.
     </p>
     <div style="background:var(--surface-soft); border-radius:var(--radius-md); padding:14px; font-size:0.86rem; font-weight:600; margin-bottom:18px; display:flex; flex-direction:column; gap:8px;">
-      <div>✅ <strong>Sin vidas ni castigos:</strong> Aquí no hay emociones "malas" ni exámenes.</div>
-      <div>🔒 <strong>100% Privado:</strong> Tus respuestas se guardan solo en este teléfono o computador.</div>
-      <div>🩺 <strong>Encuadre responsable:</strong> Es entrenamiento cotidiano de bienestar y psicoeducación; no sustituye terapia clínica profesional.</div>
+      <div>👑 <strong>Cápsulas Doradas:</strong> 5 lecciones por cápsula desbloquean el oro y el siguiente tramo del camino.</div>
+      <div>🔁 <strong>Repaso amable:</strong> Si te equivocas, repasamos esa pregunta al final sin castigos.</div>
+      <div>🩺 <strong>Encuadre responsable:</strong> Entrenamiento cotidiano de bienestar y psicoeducación; no sustituye terapia clínica profesional.</div>
     </div>
-    <button class="btn-3d" onclick="acceptWelcome()">Empezar mi ruta (Unidad 1)</button>
+    <button class="btn-3d" onclick="acceptWelcome()">Comenzar Camino 1</button>
   </div>
 </div>
 
-<!-- MODAL DE GUÍA CLÍNICA DE UNIDAD -->
+<!-- MODAL DE GUÍA DE CAMINO -->
 <div id="guideModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('guideModal')">
   <div class="modal-card">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <span id="guideKicker" style="font-size:0.8rem; font-weight:900; text-transform:uppercase; color:var(--u1-dark);">GUÍA DE UNIDAD</span>
+      <span id="guideKicker" style="font-size:0.8rem; font-weight:900; text-transform:uppercase; color:var(--u1-dark);">GUÍA DE CAMINO</span>
       <button onclick="closeModal('guideModal')" style="font-weight:900; font-size:1.2rem;">✕</button>
     </div>
     <h2 id="guideTitle" style="font-weight:900; font-size:1.35rem; margin-bottom:10px;"></h2>
@@ -288,7 +298,7 @@
   </div>
 </div>
 
-<!-- MODAL DE PAUSA Y CONTENCIÓN (RESPIRACIÓN + 5-4-3-2-1) -->
+<!-- MODAL DE PAUSA Y CONTENCIÓN -->
 <div id="calmModal" class="modal-backdrop" onclick="if(event.target===this) stopBreathAndClose()">
   <div class="modal-card">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
