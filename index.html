@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <title>Calma Viva — Entrenamiento Emocional y Gratitud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFEA;
+      --border: #E5E0D8;
+      --border-dark: #D2CBC0;
+      --text: #2D3134;
+      --text-muted: #6C747B;
+
+      /* Unidad 1 - Salvia / Bosque */
+      --u1-main: #4E9A68;
+      --u1-dark: #38774E;
+      --u1-light: #E8F5EC;
+
+      /* Unidad 2 - Ámbar / Gratitud */
+      --u2-main: #E08E26;
+      --u2-dark: #B56E14;
+      --u2-light: #FDF3E2;
+
+      /* Unidad 3 - Azul Sereno */
+      --u3-main: #3E82B8;
+      --u3-dark: #2A618E;
+      --u3-light: #E8F2FA;
+
+      /* Unidad 4 - Terracota / Vínculos */
+      --u4-main: #D66454;
+      --u4-dark: #A94638;
+      --u4-light: #FCECE9;
+
+      /* Unidad 5 - Lavanda / Brújula */
+      --u5-main: #7E68AF;
+      --u5-dark: #5D4A8A;
+      --u5-light: #F0ECF8;
+
+      --gold: #F5B82E;
+      --gold-dark: #C88F12;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* LAYOUT RESPONSIVO ESTILO DUOLINGO */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* BARRA LATERAL DESKTOP */
+    .sidebar {
+      width: 250px;
+      border-right: 2px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--bg);
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 12px 20px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--u1-main);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--u1-light);
+      border: 2px solid var(--u1-main);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .nav-btn.active {
+      background: var(--u1-light);
+      color: var(--u1-dark);
+      border-color: #B9DEC5;
+    }
+
+    .nav-btn span.ico {
+      font-size: 1.35rem;
+      width: 28px;
+      text-align: center;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .calm-sos-btn {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: #E8F2FA;
+      border: 2px solid #9CC4E4;
+      border-bottom-width: 4px;
+      color: #245780;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease;
+    }
+
+    .calm-sos-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* ZONA CENTRAL + PANEL DERECHO */
+    .main-area {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      padding: 0 20px 100px;
+    }
+
+    .center-column {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .right-rail {
+      width: 320px;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: fit-content;
+    }
+
+    /* TOPBAR MÓVIL Y MÉTRICAS SUPERIORES */
+    .top-stats-bar {
+      position: sticky;
+      top: 0;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      z-index: 15;
+      padding: 12px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 99px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .stat-pill.unit-selector {
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .stat-pill.unit-selector:hover {
+      background: var(--surface-soft);
+    }
+
+    /* BANNER DE UNIDAD ESTILO DUOLINGO */
+    .unit-banner {
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 8px;
+      margin-bottom: 28px;
+      box-shadow: 0 5px 0 var(--unit-dark, var(--u1-dark));
+      background: var(--unit-main, var(--u1-main));
+      transition: background 0.3s ease;
+    }
+
+    .unit-banner-kicker {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+      margin-bottom: 2px;
+    }
+
+    .unit-banner-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .unit-banner-sub {
+      font-size: 0.88rem;
+      opacity: 0.92;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .guide-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-bottom-width: 4px;
+      color: #FFF;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .guide-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* CAMINO SERPENTEANTE DE NODOS (ESTILO DUOLINGO) */
+    .path-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0 36px;
+      position: relative;
+    }
+
+    .path-node-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 34px;
+      transition: transform 0.25s ease;
+    }
+
+    .start-bubble {
+      position: absolute;
+      top: -42px;
+      background: var(--surface);
+      color: var(--unit-dark, var(--u1-dark));
+      border: 2px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 3px 0 var(--border);
+      animation: bounceFloat 2s infinite ease-in-out;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .start-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 11px;
+      height: 11px;
+      background: var(--surface);
+      border-right: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+    }
+
+    @keyframes bounceFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .node-ring {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .node-ring.current {
+      border: 5px solid rgba(78, 154, 104, 0.25);
+    }
+
+    .node-btn {
+      width: 74px;
+      height: 68px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+      position: relative;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      user-select: none;
+    }
+
+    .node-btn.unlocked {
+      background: var(--unit-main, var(--u1-main));
+      color: #FFF;
+      box-shadow: 0 7px 0 var(--unit-dark, var(--u1-dark));
+    }
+
+    .node-btn.completed {
+      background: var(--gold);
+      color: #5A3E00;
+      box-shadow: 0 7px 0 var(--gold-dark);
+    }
+
+    .node-btn.locked {
+      background: #E5E2DC;
+      color: #A49F96;
+      box-shadow: 0 7px 0 #C9C4BA;
+      cursor: pointer;
+    }
+
+    .node-btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.2) !important;
+    }
+
+    .node-badge-check {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFF;
+      color: var(--gold-dark);
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--gold-dark);
+    }
+
+    /* POPOVER FLOTANTE AL TOCAR NODO */
+    .node-popover {
+      margin-top: 14px;
+      width: 280px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(45, 49, 52, 0.12);
+      text-align: left;
+      z-index: 10;
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(-6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .popover-title {
+      font-weight: 900;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .popover-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    /* BOTÓN 3D PRINCIPAL */
+    .btn-3d {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 900;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: center;
+      background: var(--unit-main, var(--u1-main));
+      color: #FFF;
+      box-shadow: 0 4px 0 var(--unit-dark, var(--u1-dark));
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--unit-dark, var(--u1-dark));
+    }
+
+    .btn-3d.gold {
+      background: var(--gold);
+      color: #4D3500;
+      box-shadow: 0 4px 0 var(--gold-dark);
+    }
+
+    .btn-3d.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 0 var(--border);
+    }
+
+    .btn-3d:disabled {
+      background: #E2DFD9;
+      color: #9A958C;
+      box-shadow: 0 4px 0 #C8C3BA;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* PERSONAJE GUÍA EN EL CAMINO */
+    .mascot-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin: 8px 0 28px;
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .mascot-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: var(--u1-light);
+      border: 2px solid #B9DEC5;
+      display: grid;
+      place-items: center;
+      font-size: 1.85rem;
+      flex-shrink: 0;
+    }
+
+    .mascot-text {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* TARJETAS DEL PANEL DERECHO */
+    .side-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .side-card-title {
+      font-weight: 900;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .week-dots {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .day-dot {
+      flex: 1;
+      text-align: center;
+      padding: 8px 2px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      border: 2px solid transparent;
+    }
+
+    .day-dot.done {
+      background: var(--u1-light);
+      color: var(--u1-dark);
+      border-color: #B4DCC1;
+    }
+
+    .day-dot.rest {
+      background: #E8F2FA;
+      color: #2A618E;
+      border-color: #B2D4EE;
+    }
+
+    /* REPRODUCTOR DE LECCIÓN FULLSCREEN ESTILO DUOLINGO */
+    .lesson-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+    }
+
+    .lesson-overlay.open {
+      display: flex;
+    }
+
+    .lesson-header {
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .close-lesson-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    .close-lesson-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 15px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: var(--unit-main, var(--u1-main));
+      border-radius: 99px;
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .lesson-body {
+      flex: 1;
+      overflow-y: auto;
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 10px 20px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .step-kicker {
+      font-size: 0.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--unit-dark, var(--u1-dark));
+      margin-bottom: 6px;
+    }
+
+    .step-question {
+      font-size: 1.42rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    /* OPCIONES DE SELECCIÓN */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .choice-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: all 0.14s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .choice-card:hover {
+      background: var(--surface-soft);
+    }
+
+    .choice-card.selected {
+      background: var(--u1-light);
+      border-color: var(--u1-main);
+      color: var(--u1-dark);
+    }
+
+    .choice-card.matched {
+      background: #E8F5EC;
+      border-color: #7CC193;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .choice-card.wrong-shake {
+      animation: gentleShake 0.35s ease;
+      border-color: #E09F5A;
+      background: #FDF4E7;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .match-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .scenario-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-weight: 700;
+    }
+
+    .gratitude-builder {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .gratitude-prompt {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .highlight-chip {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 99px;
+      background: var(--u1-light);
+      color: var(--u1-dark);
+      font-weight: 900;
+    }
+
+    .text-input-area {
+      width: 100%;
+      min-height: 86px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg);
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .text-input-area:focus {
+      outline: none;
+      border-color: var(--u1-main);
+      background: #FFF;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .suggestion-chip {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .suggestion-chip:hover {
+      background: var(--u1-light);
+      border-color: var(--u1-main);
+    }
+
+    /* PANEL INFERIOR DE RETROALIMENTACIÓN (INSIGHT PSICOLÓGICO) */
+    .lesson-footer {
+      border-top: 2px solid var(--border);
+      background: var(--surface);
+      padding: 18px 20px;
+      transition: background 0.2s ease;
+    }
+
+    .lesson-footer.insight-active {
+      background: #E8F5EC;
+      border-top-color: #B4DCC1;
+    }
+
+    .lesson-footer.gentle-active {
+      background: #FDF3E2;
+      border-top-color: #EED09D;
+    }
+
+    .footer-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .insight-box {
+      flex: 1;
+    }
+
+    .insight-title {
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--u1-dark);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gentle-active .insight-title {
+      color: var(--u2-dark);
+    }
+
+    .insight-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* VISTAS SECUNDARIAS (UNIDADES, DIARIO, BITÁCORA Y USO) */
+    .view-section {
+      display: none;
+      padding-top: 12px;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .unit-card-overview {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .unit-card-overview.locked {
+      opacity: 0.65;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .metric-val {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--u1-dark);
+    }
+
+    .metric-lbl {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .journal-entry {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    /* MODALES (BIENVENIDA, GUÍA, CONTENCIÓN, GITHUB) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 38, 41, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+    }
+
+    .breath-circle {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      margin: 18px auto;
+      background: #E8F2FA;
+      border: 4px solid #6BA6D6;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #245780;
+      text-align: center;
+      padding: 12px;
+      transition: transform 4s ease-in-out, background 2s ease;
+    }
+
+    .breath-circle.inhale {
+      transform: scale(1.24);
+      background: #D4E9F9;
+    }
+
+    .breath-circle.hold {
+      transform: scale(1.24);
+      background: #E3F3EA;
+      border-color: #69B384;
+    }
+
+    .breath-circle.exhale {
+      transform: scale(0.92);
+      background: #EEF5FA;
+    }
+
+    /* BARRA INFERIOR MÓVIL */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 2px solid var(--border);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 30;
+      justify-content: space-around;
+    }
+
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+
+    .mobile-nav-btn.active {
+      color: var(--u1-dark);
+      background: var(--u1-light);
+    }
+
+    .mobile-nav-btn span.ico {
+      font-size: 1.3rem;
+    }
+
+    @media (max-width: 980px) {
+      .right-rail { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      .sidebar { display: none; }
+      .mobile-nav { display: flex; }
+      .main-area { padding: 0 14px 96px; }
+      .match-columns { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: stretch; }
+      .step-question { font-size: 1.24rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- NAVEGACIÓN LATERAL (COMPUTADOR) -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">🌱</div>
+      <span>Calma Viva</span>
+    </div>
+
+    <button class="nav-btn active" data-view="learn" onclick="switchView('learn')">
+      <span class="ico">🧭</span> Aprender
+    </button>
+    <button class="nav-btn" data-view="units" onclick="switchView('units')">
+      <span class="ico">🗺️</span> Unidades
+    </button>
+    <button class="nav-btn" data-view="checkin" onclick="switchView('checkin')">
+      <span class="ico">🌤️</span> Check-in
+    </button>
+    <button class="nav-btn" data-view="journal" onclick="switchView('journal')">
+      <span class="ico">📓</span> Bitácora y Uso
+    </button>
+
+    <div class="sidebar-footer">
+      <button class="calm-sos-btn" onclick="openModal('calmModal')">
+        <span>🫁</span> Pausa y Contención
+      </button>
+      <button class="nav-btn" style="font-size:0.8rem; padding:10px 14px;" onclick="openModal('githubModal')">
+        <span class="ico">🚀</span> Subir a GitHub
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-area">
+    <div class="center-column">
+      <!-- BARRA SUPERIOR DE ESTADO -->
+      <header class="top-stats-bar">
+        <button class="stat-pill unit-selector" onclick="switchView('units')" title="Ver todas las unidades">
+          <span id="topUnitBadge">U1</span>
+          <span style="color:var(--text-muted); font-size:0.78rem;">▼</span>
+        </button>
+
+        <div class="stat-pill" title="Constancia Amable (días practicados esta semana)">
+          <span>🌿</span>
+          <span id="topStreakCount">0/7 días</span>
+        </div>
+
+        <div class="stat-pill" title="Puntos de Claridad Emocional">
+          <span>✨</span>
+          <span id="topCePoints">0 CE</span>
+        </div>
+
+        <button class="stat-pill" style="background:#E8F2FA; border-color:#9CC4E4; color:#245780;" onclick="openModal('calmModal')" title="Pausa o Contención">
+          <span>🫁</span>
+          <span>Pausa</span>
+        </button>
+      </header>
+
+      <!-- VISTA 1: CAMINO ESTILO DUOLINGO (UNIDAD ACTIVA) -->
+      <section id="view-learn" class="view-section active">
+        <div id="unitBanner" class="unit-banner">
+          <div>
+            <div id="bannerKicker" class="unit-banner-kicker">UNIDAD 1 · ETAPA 1 DE 5</div>
+            <div id="bannerTitle" class="unit-banner-title">El Mapa de lo que Siento</div>
+            <div id="bannerSub" class="unit-banner-sub">Alfabetización emocional y granularidad afectiva</div>
+          </div>
+          <button class="guide-btn" onclick="openUnitGuide()">
+            <span>📖</span> Guía
+          </button>
+        </div>
+
+        <div id="duolingoPath" class="path-container"></div>
+      </section>
+
+      <!-- VISTA 2: SELECTOR DE LAS 5 UNIDADES -->
+      <section id="view-units" class="view-section">
+        <h2 style="font-weight:900; font-size:1.35rem; margin-bottom:6px;">Ruta de Madurez Emocional</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:18px; font-weight:600;">
+          Avanza unidad por unidad. Cada competencia sirve de cimiento para la siguiente.
+        </p>
+        <div id="unitsOverviewList"></div>
+      </section>
+
+      <!-- VISTA 3: CHECK-IN RÁPIDO (20 SEGUNDOS) -->
+      <section id="view-checkin" class="view-section">
+        <h2 style="font-weight:900; font-size:1.35rem; margin-bottom:6px;">Check-in de Bolsillo (20 seg)</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:18px; font-weight:600;">
+          Primero valida lo que sientes hoy; después elige un ancla pequeña y real.
+        </p>
+
+        <div class="side-card" style="margin-bottom:16px;">
+          <div style="font-weight:900; margin-bottom:10px;">1. ¿Qué emoción predomina ahora mismo?</div>
+          <div id="quickMoodGrid" class="mood-grid"></div>
+
+          <div style="font-weight:900; margin:14px 0 8px;">2. Aunque sienta esto, hoy agradezco un detalle real:</div>
+          <textarea id="quickGratitudeInput" class="text-input-area" placeholder="Ej. Tomarme 5 minutos con mi café en silencio, o que alguien me preguntó cómo estaba..."></textarea>
+          <div class="chips-row" style="margin-bottom:16px;">
+            <button class="suggestion-chip" onclick="fillQuickGratitude('haber dormido un rato más hoy')">+ descanso breve</button>
+            <button class="suggestion-chip" onclick="fillQuickGratitude('un mensaje amable que recibí')">+ gesto amable</button>
+            <button class="suggestion-chip" onclick="fillQuickGratitude('algo que no salió mal en medio del día')">+ lo que sí funcionó</button>
+          </div>
+
+          <button class="btn-3d" onclick="saveQuickCheckin()">Guardar Check-in Privado (+5 CE)</button>
+        </div>
+      </section>
+
+      <!-- VISTA 4: BITÁCORA PRIVADA Y SERVICIO DE USO -->
+      <section id="view-journal" class="view-section">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap;">
+          <div>
+            <h2 style="font-weight:900; font-size:1.35rem;">Bitácora y Servicio de Uso</h2>
+            <p style="color:var(--text-muted); font-size:0.86rem; font-weight:600;">
+              100% privado en este dispositivo. Exportable para pruebas de prototipo.
+            </p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="suggestion-chip" style="font-weight:800;" onclick="exportTelemetry('json')">⬇ JSON</button>
+            <button class="suggestion-chip" style="font-weight:800;" onclick="exportTelemetry('csv')">⬇ CSV</button>
+            <button class="suggestion-chip" style="font-weight:800; background:#E8F5EC;" onclick="openModal('githubModal')">🚀 GitHub</button>
+          </div>
+        </div>
+
+        <div class="metrics-grid" id="telemetryMetricsGrid"></div>
+
+        <!-- ENCUESTA CLÍNICA DE VALIDACIÓN (DÍA 5) -->
+        <div class="side-card" style="margin-bottom:18px;">
+          <div class="side-card-title">
+            <span>🧪 Validación de Prototipo (Para usuarios de prueba)</span>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px; font-weight:600;">
+            Ayúdanos a evaluar si la app se siente amable y útil fuera de la pantalla:
+          </p>
+          <div style="display:flex; flex-direction:column; gap:10px; font-size:0.88rem; font-weight:700;">
+            <label>
+              1. ¿En algún momento sentiste culpa o presión al usarla?
+              <select id="valQ1" class="text-input-area" style="min-height:42px; margin-top:4px;">
+                <option value="No, se sintió amable">No, se sintió amable y sin presión</option>
+                <option value="Un poco al inicio">Un poco al inicio</option>
+                <option value="Sí, sentí obligación">Sí, sentí obligación</option>
+              </select>
+            </label>
+            <label>
+              2. ¿Qué ejercicio te hizo detenerte a pensar de verdad en tu día?
+              <input id="valQ2" type="text" class="text-input-area" style="min-height:42px; margin-top:4px;" placeholder="Ej. Distinguir enojo de saturación..." />
+            </label>
+            <label>
+              3. ¿Recordaste alguna lección fuera de la app en una situación real?
+              <select id="valQ3" class="text-input-area" style="min-height:42px; margin-top:4px;">
+                <option value="Sí, logré pausar antes de reaccionar">Sí, logré pausar o nombrar lo que sentía</option>
+                <option value="Aún no, pero me dejó pensando">Aún no, pero me dejó pensando</option>
+                <option value="Todavía no">Todavía no</option>
+              </select>
+            </label>
+            <button class="btn-3d secondary" onclick="saveValidationFeedback()">Guardar Feedback en Reporte de Uso</button>
+          </div>
+        </div>
+
+        <h3 style="font-weight:900; font-size:1.05rem; margin-bottom:10px;">Tus Reflexiones Privadas</h3>
+        <div id="journalEntriesList"></div>
+      </section>
+    </div>
+
+    <!-- PANEL DERECHO (COMPUTADOR) -->
+    <aside class="right-rail">
+      <div class="side-card">
+        <div class="side-card-title">
+          <span>🌿 Constancia Amable</span>
+          <span id="railWeekGoal" style="color:var(--u1-dark); font-size:0.86rem;">Meta: 4/7 días</span>
+        </div>
+        <p style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">
+          Sin castigos ni pérdida de progreso si necesitas descansar.
+        </p>
+        <div id="weekDotsContainer" class="week-dots"></div>
+        <button class="btn-3d secondary" style="font-size:0.82rem; padding:10px;" onclick="logConsciousRest()">
+          🌙 Tomar día de descanso consciente
+        </button>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card-title">
+          <span>🎯 Progreso de Unidad</span>
+          <span id="railUnitProgressText" style="color:var(--u1-dark);">0 / 3</span>
+        </div>
+        <div class="progress-track" style="height:12px; margin-bottom:10px;">
+          <div id="railUnitProgressBar" class="progress-fill" style="width:0%;"></div>
+        </div>
+        <p id="railUnitHint" style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">
+          Completa las 3 cápsulas de esta unidad para desbloquear la siguiente etapa.
+        </p>
+      </div>
+
+      <div class="side-card" style="background:var(--surface-soft);">
+        <div class="side-card-title">
+          <span>🔒 Espacio Psicológicamente Seguro</span>
+        </div>
+        <p style="font-size:0.83rem; color:var(--text-muted); font-weight:600;">
+          No existen emociones "incorrectas". Todo lo que escribes se guarda únicamente en tu navegador.
+        </p>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- NAVEGACIÓN INFERIOR (TELÉFONO) -->
+<nav class="mobile-nav">
+  <button class="mobile-nav-btn active" data-view="learn" onclick="switchView('learn')">
+    <span class="ico">🧭</span>
+    <span>Aprender</span>
+  </button>
+  <button class="mobile-nav-btn" data-view="units" onclick="switchView('units')">
+    <span class="ico">🗺️</span>
+    <span>Unidades</span>
+  </button>
+  <button class="mobile-nav-btn" data-view="checkin" onclick="switchView('checkin')">
+    <span class="ico">🌤️</span>
+    <span>Check-in</span>
+  </button>
+  <button class="mobile-nav-btn" data-view="journal" onclick="switchView('journal')">
+    <span class="ico">📓</span>
+    <span>Bitácora</span>
+  </button>
+</nav>
+
+<!-- REPRODUCTOR DE MICRO-LECCIÓN (5 PASOS CLÍNICOS) -->
+<div id="lessonOverlay" class="lesson-overlay">
+  <div class="lesson-header">
+    <button class="close-lesson-btn" onclick="closeLesson()" title="Salir de la cápsula">✕</button>
+    <div class="progress-track">
+      <div id="lessonProgressFill" class="progress-fill"></div>
+    </div>
+    <button class="stat-pill" style="background:#E8F2FA; border-color:#9CC4E4; color:#245780; font-size:0.8rem;" onclick="openModal('calmModal')">
+      🫁 Pausa
+    </button>
+  </div>
+
+  <div id="lessonBody" class="lesson-body"></div>
+
+  <div id="lessonFooter" class="lesson-footer">
+    <div class="footer-inner">
+      <div id="insightContainer" class="insight-box" style="display:none;">
+        <div id="insightTitle" class="insight-title">💡 Insight Psicológico</div>
+        <div id="insightText" class="insight-text"></div>
+      </div>
+      <button id="lessonPrimaryBtn" class="btn-3d" style="max-width:240px; margin-left:auto;" onclick="handleLessonNext()">
+        Continuar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE BIENVENIDA Y ENCUADRE ÉTICO -->
+<div id="welcomeModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div style="font-size:2.4rem; margin-bottom:8px;">🌱</div>
+    <h2 style="font-weight:900; font-size:1.45rem; margin-bottom:8px;">Bienvenido a Calma Viva</h2>
+    <p style="color:var(--text-muted); font-weight:600; font-size:0.95rem; margin-bottom:14px;">
+      Cápsulas interactivas de <strong>2 minutos</strong> para entrenar tu claridad emocional, regular días difíciles y practicar gratitud realista sin presión.
+    </p>
+    <div style="background:var(--surface-soft); border-radius:var(--radius-md); padding:14px; font-size:0.86rem; font-weight:600; margin-bottom:18px; display:flex; flex-direction:column; gap:8px;">
+      <div>✅ <strong>Sin vidas ni castigos:</strong> Aquí no hay emociones "malas" ni exámenes.</div>
+      <div>🔒 <strong>100% Privado:</strong> Tus respuestas se guardan solo en este teléfono o computador.</div>
+      <div>🩺 <strong>Encuadre responsable:</strong> Es entrenamiento cotidiano de bienestar y psicoeducación; no sustituye terapia clínica profesional.</div>
+    </div>
+    <button class="btn-3d" onclick="acceptWelcome()">Empezar mi ruta (Unidad 1)</button>
+  </div>
+</div>
+
+<!-- MODAL DE GUÍA CLÍNICA DE UNIDAD -->
+<div id="guideModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('guideModal')">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span id="guideKicker" style="font-size:0.8rem; font-weight:900; text-transform:uppercase; color:var(--u1-dark);">GUÍA DE UNIDAD</span>
+      <button onclick="closeModal('guideModal')" style="font-weight:900; font-size:1.2rem;">✕</button>
+    </div>
+    <h2 id="guideTitle" style="font-weight:900; font-size:1.35rem; margin-bottom:10px;"></h2>
+    <p id="guideDesc" style="font-size:0.94rem; color:var(--text); font-weight:600; margin-bottom:14px;"></p>
+    <div id="guideTips" style="background:var(--surface-soft); border-radius:var(--radius-md); padding:14px; font-size:0.88rem; font-weight:600; margin-bottom:18px;"></div>
+    <button class="btn-3d" onclick="closeModal('guideModal')">Entendido, volver al camino</button>
+  </div>
+</div>
+
+<!-- MODAL DE PAUSA Y CONTENCIÓN (RESPIRACIÓN + 5-4-3-2-1) -->
+<div id="calmModal" class="modal-backdrop" onclick="if(event.target===this) stopBreathAndClose()">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h2 style="font-weight:900; font-size:1.25rem;">🫁 Pausa y Contención</h2>
+      <button onclick="stopBreathAndClose()" style="font-weight:900; font-size:1.2rem;">✕</button>
+    </div>
+    <p style="font-size:0.88rem; color:var(--text-muted); font-weight:600; margin-bottom:12px;">
+      Si hoy estás muy abrumado, no hace falta hacer ejercicios ni buscar gratitud ahora. Primero aterriza en tu cuerpo:
+    </p>
+
+    <div style="background:#F4F9FD; border:2px solid #C2DFF3; border-radius:var(--radius-md); padding:14px; text-align:center; margin-bottom:14px;">
+      <div style="font-weight:900; font-size:0.92rem; color:#245780;">Respiración Guiada 4 · 4 · 6</div>
+      <div id="breathCircle" class="breath-circle">Toca iniciar</div>
+      <button id="breathToggleBtn" class="btn-3d" style="background:#3E82B8; box-shadow:0 4px 0 #2A618E; max-width:220px;" onclick="toggleBreathing()">
+        Iniciar respiración
+      </button>
+    </div>
+
+    <div style="background:var(--surface-soft); border-radius:var(--radius-md); padding:14px; font-size:0.85rem; font-weight:700; margin-bottom:14px;">
+      <div style="margin-bottom:6px; font-weight:900;">⚓ Anclaje Sensorial Rápido (5-4-3-2-1):</div>
+      <div>👀 5 cosas que puedas ver a tu alrededor</div>
+      <div>✋ 4 cosas que puedas tocar ahora mismo</div>
+      <div>👂 3 sonidos que escuches en este lugar</div>
+      <div>👃 2 olores que percibas</div>
+      <div>💛 1 respiración lenta sin exigirte nada más</div>
+    </div>
+
+    <button class="btn-3d secondary" onclick="stopBreathAndClose()">Ya me siento un poco más estable</button>
+  </div>
+</div>
+
+<!-- MODAL DE GUÍA PARA SUBIR A GITHUB PAGES -->
+<div id="githubModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('githubModal')">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h2 style="font-weight:900; font-size:1.25rem;">🚀 Cómo publicar en GitHub Pages</h2>
+      <button onclick="closeModal('githubModal')" style="font-weight:900; font-size:1.2rem;">✕</button>
+    </div>
+    <p style="font-size:0.88rem; color:var(--text-muted); font-weight:600; margin-bottom:12px;">
+      Este prototipo está diseñado en un solo archivo autónomo para funcionar gratis en móvil y computador:
+    </p>
+    <ol style="padding-left:20px; display:flex; flex-direction:column; gap:10px; font-size:0.88rem; font-weight:700; margin-bottom:18px;">
+      <li>Guarda este código con el nombre exacto <code>index.html</code>.</li>
+      <li>Entra a <strong>github.com</strong>, crea un repositorio nuevo público (ej. <code>calma-viva-mvp</code>) y sube el archivo <code>index.html</code> (<em>Add file → Upload files → Commit changes</em>).</li>
+      <li>Ve a <strong>Settings → Pages</strong>, en <em>Branch</em> selecciona <code>main</code> y carpeta <code>/ (root)</code>, y pulsa <strong>Save</strong>.</li>
+      <li>En 1 minuto GitHub te dará tu enlace web público (<code>https://tu-usuario.github.io/calma-viva-mvp/</code>) listo para compartir por WhatsApp.</li>
+    </ol>
+    <button class="btn-3d" onclick="closeModal('githubModal')">¡Listo, entendido!</button>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   BASE DE DATOS PEDAGÓGICA Y CLÍNICA (5 UNIDADES · 15 MICRO-LECCIONES)
+   Basada en el Informe de Consultoría Psicológica y Diseño de Producto
+   ========================================================================== */
+
+const MOOD_OPTIONS = [
+  { id: 'calma', emoji: '🌿', label: 'Calma', reply: 'Gracias por notarlo. Aprovechemos esta serenidad para entrenar tu mirada.' },
+  { id: 'cansancio', emoji: '😮‍💨', label: 'Cansancio', reply: 'Tiene sentido sentirte así. Hoy iremos sin prisa y con cero exigencia.' },
+  { id: 'inquietud', emoji: '🌊', label: 'Inquietud', reply: 'Notar la inquietud ya es un paso regulador. No hace falta resolverla ahora mismo.' },
+  { id: 'frustracion', emoji: '🔥', label: 'Frustración', reply: 'Validado. La frustración suele avisar que algo importante te importa o te sobrepasó.' },
+  { id: 'entusiasmo', emoji: '☀️', label: 'Entusiasmo', reply: 'Qué bueno registrarlo. Observar lo que nos energiza también entrena la mente.' }
+];
+
+const UNITS = [
+  {
+    id: 1,
+    code: 'U1',
+    title: 'El Mapa de lo que Siento',
+    subtitle: 'Alfabetización emocional y granularidad afectiva',
+    colorMain: '#4E9A68',
+    colorDark: '#38774E',
+    colorLight: '#E8F5EC',
+    mascotMsg: 'Ponerle nombre preciso a lo que sientes reduce la alarma del cerebro. ¡Empecemos paso a paso!',
+    guideIntro: 'Antes de buscar gratitud profunda, necesitamos distinguir qué emoción real estamos habitando. Pasar de "estoy mal" a un matiz exacto cambia por completo cómo nos cuidamos.',
+    guideBullets: [
+      '• Granularidad emocional: diferenciar cansancio, frustración, nostalgia y saturación.',
+      '• Escucha corporal: el cuerpo avisa antes que los pensamientos.',
+      '• Emociones mixtas: es normal sentir alegría y tristeza al mismo tiempo.'
+    ],
+    lessons: [
+      {
+        id: '1.1',
+        icon: '🧭',
+        title: '¿Estoy enojado o saturado?',
+        duration: '2 min',
+        ce: 15,
+        matchIntro: 'A veces llamamos enojo a lo que en realidad es agotamiento sensorial. Une cada señal con su estado:',
+        pairs: [
+          { left: 'Me molesta hasta el ruido de una cuchara', right: 'Saturación / Cansancio' },
+          { left: 'Siento calor en el pecho por un acuerdo roto', right: 'Enojo / Límite vulnerado' },
+          { left: 'Siento un vacío al recordar algo que ya pasó', right: 'Nostalgia / Tristeza' }
+        ],
+        matchInsight: '¡Exacto! Nombrar la emoción con precisión baja la activación de la amígdala cerebral. No es lo mismo necesitar descanso que necesitar poner un límite.',
+        scenario: 'Llegas a casa tras un día largo y alguien te pide un favor urgente. Sientes un impulso brusco de contestar mal. ¿Cuál es el primer paso más regulador?',
+        options: [
+          {
+            text: 'Reprimirlo, sonreír y decir que sí aunque por dentro explote.',
+            adaptive: false,
+            feedback: 'Complacer desde el agotamiento suele terminar en resentimiento. Tu cansancio también merece espacio.'
+          },
+          {
+            text: 'Respirar 5 segundos, notar que es saturación y decir: "Dame 15 minutos para aterrizar y te ayudo".',
+            adaptive: true,
+            feedback: '¡Gran respuesta! Nombraste tu estado interno y pusiste un límite amable sin agredir.'
+          },
+          {
+            text: 'Responder con sarcasmo para que noten que estoy ocupado.',
+            adaptive: false,
+            feedback: 'Es comprensible cuando estamos al límite, pero el sarcasmo suele escalar el conflicto en lugar de darte descanso.'
+          }
+        ],
+        gratitudeSuggestions: ['haber llegado a casa a descansar', 'tener 5 minutos de silencio hoy', 'un café o comida caliente'],
+        bridgeAction: 'Hoy, si sientes irritabilidad repentina, pregúntate 3 segundos: "¿Estoy enojado o estoy cansado?"'
+      },
+      {
+        id: '1.2',
+        icon: '🫀',
+        title: 'Las señales silenciosas del cuerpo',
+        duration: '2 min',
+        ce: 15,
+        matchIntro: 'Tu cuerpo traduce emociones antes de que las pongas en palabras. Une cada sensación física con su pista:',
+        pairs: [
+          { left: 'Hombros elevados y mandíbula apretada', right: 'Alerta o autoexigencia' },
+          { left: 'Nudo en el estómago antes de hablar', right: 'Incertidumbre o miedo' },
+          { left: 'Suspiro profundo al terminar una tarea', right: 'Alivio y descarga' }
+        ],
+        matchInsight: 'Observar la sensación física sin juzgarla evita que la mente invente historias catastróficas.',
+        scenario: 'Notas que llevas una hora trabajando con los hombros tensos y respirando corto. ¿Qué micro-intervención ayuda mejor?',
+        options: [
+          {
+            text: 'Exigirme terminar todo rápido para poder relajarme después.',
+            adaptive: false,
+            feedback: 'Posponer el registro corporal suele aumentar la fatiga acumulada al final del día.'
+          },
+          {
+            text: 'Soltar los hombros, exhalar largo una vez y reconocer: "Estoy en modo alerta".',
+            adaptive: true,
+            feedback: '¡Muy bien! Una exhalación larga envía una señal directa de seguridad al sistema nervioso.'
+          },
+          {
+            text: 'Ignorarlo porque "no tengo tiempo para sentir el cuerpo".',
+            adaptive: false,
+            feedback: 'Escuchar el cuerpo toma apenas 10 segundos y previene el desborde posterior.'
+          }
+        ],
+        gratitudeSuggestions: ['que mi cuerpo me avisa cuando necesito pausa', 'poder estirar la espalda un momento', 'un vaso de agua fresca'],
+        bridgeAction: 'Haz un escaneo rápido de tu mandíbula y hombros la próxima vez que mires el reloj.'
+      },
+      {
+        id: '1.3',
+        icon: '🌗',
+        title: 'Emociones mixtas: sentir dos cosas',
+        duration: '3 min',
+        ce: 20,
+        matchIntro: 'La madurez emocional permite sostener emociones opuestas sin anular ninguna. Une cada vivencia:',
+        pairs: [
+          { left: 'Cerrar una etapa querida para iniciar otra', right: 'Ilusión + Nostalgia' },
+          { left: 'Ayudar a alguien cuando tú también estás cansado', right: 'Cariño + Agotamiento' },
+          { left: 'Recibir una buena noticia en medio de un día difícil', right: 'Alivio + Vulnerabilidad' }
+        ],
+        matchInsight: 'Cambiar el "pero" por un "y" ("estoy cansado Y agradezco este momento") evita el positivismo tóxico.',
+        scenario: 'Un amigo logra algo que tú también deseabas. Sientes alegría genuina por él y a la vez una punzada de inseguridad propia. ¿Qué es más sano?',
+        options: [
+          {
+            text: 'Sentirme culpable y pensar que soy una mala persona por sentir envidia.',
+            adaptive: false,
+            feedback: 'La culpa secundaria castiga una emoción humana normal. Sentir inseguridad no borra tu cariño.'
+          },
+          {
+            text: 'Aceptar ambas: celebrar su logro y notar con amabilidad qué deseo propio se activó en mí.',
+            adaptive: true,
+            feedback: '¡Exacto! Sostener ambas verdades te da claridad sin atacar tu autoestima.'
+          },
+          {
+            text: 'Fingir indiferencia para no sentir nada.',
+            adaptive: false,
+            feedback: 'Apagar lo que duele también suele apagar la alegría compartida.'
+          }
+        ],
+        gratitudeSuggestions: ['poder alegrarme por alguien querido', 'la honestidad conmigo mismo hoy', 'tener metas que me importan'],
+        bridgeAction: 'Practica hoy la palabra "Y": "Hoy me siento ____ Y también agradezco ____".'
+      }
+    ]
+  },
+  {
+    id: 2,
+    code: 'U2',
+    title: 'La Lupa de la Gratitud Cotidiana',
+    subtitle: 'Especificidad atencional frente al sesgo de negatividad',
+    colorMain: '#E08E26',
+    colorDark: '#B56E14',
+    colorLight: '#FDF3E2',
+    mascotMsg: 'La gratitud genuina no es repetir frases bonitas: es enfocar la lupa en detalles pequeños y reales.',
+    guideIntro: 'Nuestro cerebro está diseñado para detectar amenazas y olvidar lo que funciona bien. Entrenar la gratitud específica reequilibra la atención sin negar los problemas.',
+    guideBullets: [
+      '• De lo general a lo concreto: "gracias por el café que me preparó Ana" impacta más que "gracias por todo".',
+      '• Gratitud por lo invisible: notar lo que hoy funcionó sin fricción.',
+      '• Saboreo (Savoring): detenerse 20 segundos en algo agradable.'
+    ],
+    lessons: [
+      {
+        id: '2.1',
+        icon: '🔍',
+        title: 'De lo general a lo específico',
+        duration: '2 min',
+        ce: 15,
+        matchIntro: 'El cerebro conecta emocionalmente con imágenes concretas, no con frases genéricas. Une el salto de calidad:',
+        pairs: [
+          { left: '"Agradezco por mi familia"', right: '"Agradezco el mensaje de voz de mi hermana hoy"' },
+          { left: '"Agradezco tener trabajo"', right: '"Agradezco haber resuelto ese correo pendiente"' },
+          { left: '"Agradezco el día de hoy"', right: '"Agradezco el sol tibio que entró por la ventana"' }
+        ],
+        matchInsight: 'Cuanto más específico es el recuerdo, mayor es la activación de circuitos reales de bienestar.',
+        scenario: 'Tuviste un día pesado y quieres anotar algo de gratitud antes de dormir, pero sientes que "no pasó nada extraordinario". ¿Qué haces?',
+        options: [
+          {
+            text: 'Escribir "gracias por la vida y el universo" en piloto automático.',
+            adaptive: false,
+            feedback: 'Las frases en piloto automático rara vez generan alivio emocional real.'
+          },
+          {
+            text: 'Buscar un detalle mínimo de 10 segundos: una ducha tibia, una silla cómoda o una canción.',
+            adaptive: true,
+            feedback: '¡Así se entrena! La gratitud cotidiana vive en lo pequeño y verificable.'
+          },
+          {
+            text: 'Forzarme a pensar que mi día fue maravilloso aunque no lo fuera.',
+            adaptive: false,
+            feedback: 'Forzar alegría invalida tu cansancio. Basta con un ancla pequeña.'
+          }
+        ],
+        gratitudeSuggestions: ['el sabor de algo que comí hoy', 'una conversación breve y tranquila', 'tener un espacio donde descansar'],
+        bridgeAction: 'Elige un objeto o gesto cotidiano hoy y descríbelo con 3 detalles concretos.'
+      },
+      {
+        id: '2.2',
+        icon: '🫧',
+        title: 'Gratitud por lo invisible',
+        duration: '2 min',
+        ce: 15,
+        matchIntro: 'Solemos notar las cosas solo cuando fallan. Une cada evento silencioso con su valor oculto:',
+        pairs: [
+          { left: 'El transporte llegó sin contratiempos', right: 'Continuidad y tiempo ganado' },
+          { left: 'Nadie me interrumpió durante 30 minutos', right: 'Espacio mental protegido' },
+          { left: 'Mi cuerpo digirió y respiró sin pedirme esfuerzo', right: 'Sostén biológico silencioso' }
+        ],
+        matchInsight: 'Reconocer lo que NO salió mal reduce la hipervigilancia constante.',
+        scenario: 'Un trámite o reunión que temías salió sin problemas y siguió su curso normal. ¿Cómo aprovechar ese momento?',
+        options: [
+          {
+            text: 'Pasar de inmediato a preocuparme por el siguiente pendiente.',
+            adaptive: false,
+            feedback: 'Saltar sin pausa mantiene al cerebro en modo alarma permanente.'
+          },
+          {
+            text: 'Detenerme 10 segundos a notar: "Esto fluyó bien, puedo soltar la tensión de antes".',
+            adaptive: true,
+            feedback: '¡Excelente! Así le enseñas a tu mente a cerrar ciclos de estrés.'
+          },
+          {
+            text: 'Pensar que seguro algo malo pasará después para compensar.',
+            adaptive: false,
+            feedback: 'Anticipar castigos roba la tranquilidad del presente.'
+          }
+        ],
+        gratitudeSuggestions: ['un trámite o tarea que fluyó sin trabas', 'que el internet o la luz funcionaron hoy', 'no tener una urgencia médica hoy'],
+        bridgeAction: 'Identifica hoy una cosa que funcionó en silencio sin darte problemas.'
+      },
+      {
+        id: '2.3',
+        icon: '☕',
+        title: 'Saboreo (Savoring) de 30 segundos',
+        duration: '2 min',
+        ce: 20,
+        matchIntro: 'Saborear es prolongar intencionalmente una experiencia agradable. Une cada ancla de saboreo:',
+        pairs: [
+          { left: 'Mirar una bebida caliente antes del primer sorbo', right: 'Anticipación consciente' },
+          { left: 'Compartir una anécdota divertida con alguien', right: 'Amplificación relacional' },
+          { left: 'Cerrar los ojos 15 segundos al terminar una jornada', right: 'Cierre y registro interno' }
+        ],
+        matchInsight: 'El saboreo transforma un instante fugaz en memoria emocional duradera.',
+        scenario: 'Estás comiendo algo que te gusta mientras revisas notificaciones con prisa. ¿Cómo aplicar un micro-saboreo?',
+        options: [
+          {
+            text: 'Dejar el teléfono boca abajo durante 3 bocados y prestar atención al sabor y la textura.',
+            adaptive: true,
+            feedback: '¡Exacto! Treinta segundos de presencia plena bastan para nutrir la mente.'
+          },
+          {
+            text: 'Comer rápido para volver antes a responder mensajes.',
+            adaptive: false,
+            feedback: 'La multitarea constante diluye el disfrute de los descansos.'
+          },
+          {
+            text: 'Sentirme culpable por descansar unos minutos.',
+            adaptive: false,
+            feedback: 'Descansar es parte del rendimiento y del equilibrio emocional.'
+          }
+        ],
+        gratitudeSuggestions: ['30 segundos de calma sin pantallas', 'el aroma o sabor de algo que disfruté', 'una pausa breve en mitad del día'],
+        bridgeAction: 'Regálate hoy 30 segundos sin pantalla mientras tomas agua, café o miras por la ventana.'
+      }
+    ]
+  },
+  {
+    id: 3,
+    code: 'U3',
+    title: 'Días Nublados y Regulación Amable',
+    subtitle: 'Aceptación radical y autocompasión en momentos difíciles',
+    colorMain: '#3E82B8',
+    colorDark: '#2A618E',
+    colorLight: '#E8F2FA',
+    mascotMsg: 'En los días grises no te pedimos sonreír a la fuerza: te acompañamos a sostenerte sin juzgarte.',
+    guideIntro: 'Cuando atraviesas duelo, ansiedad o agotamiento, forzar la gratitud genera culpa. Aquí aplicamos la regla clínica de oro: validar primero, sostener después.',
+    guideBullets: [
+      '• Validar antes de resolver: lo que sientes tiene una razón.',
+      '• Anclas mínimas: gratitud de supervivencia en medio de la tormenta.',
+      '• Autocompasión: hablarte como le hablarías a un buen amigo.'
+    ],
+    lessons: [
+      {
+        id: '3.1',
+        icon: '🌧️',
+        title: 'Validar antes de resolver',
+        duration: '2 min',
+        ce: 15,
+        matchIntro: 'Cuando alguien sufre, las frases rápidas suelen herir. Une cada respuesta invalidante con su alternativa empática:',
+        pairs: [
+          { left: '"No es para tanto, hay gente peor"', right: '"Tiene sentido que esto te duela hoy"' },
+          { left: '"Tienes que pensar positivo ya"', right: '"Tómate un momento para sentir esto"' },
+          { left: '"No deberías sentirte así"', right: '"Tu reacción muestra cuánto te importa"' }
+        ],
+        matchInsight: 'La validación emocional desactiva la lucha interna y abre espacio para pensar con calma.',
+        scenario: 'Cometiste un error en un proyecto y sientes una mezcla de vergüenza y desánimo. ¿Qué diálogo interno te ayuda a regularte?',
+        options: [
+          {
+            text: '"Siempre arruino todo, nunca aprendo."',
+            adaptive: false,
+            feedback: 'La autocrítica global paraliza y aumenta el cortisol en lugar de ayudarte a reparar.'
+          },
+          {
+            text: '"Duele equivocarme y es humano. Voy a respirar y revisar qué puedo ajustar mañana."',
+            adaptive: true,
+            feedback: '¡Gran regulación! Validaste el malestar sin atacar tu valor como persona.'
+          },
+          {
+            text: '"No pasa nada, me da igual todo."',
+            adaptive: false,
+            feedback: 'La desconexión aparente suele esconder frustración no procesada.'
+          }
+        ],
+        gratitudeSuggestions: ['poder empezar de nuevo mañana', 'tener paciencia conmigo hoy', 'haber aprendido algo de un tropiezo'],
+        bridgeAction: 'Si hoy algo sale mal, di en voz baja: "Esto es difícil ahora mismo, y puedo tratarme con amabilidad".'
+      },
+      {
+        id: '3.2',
+        icon: '⚓',
+        title: 'Anclas mínimas en la tormenta',
+        duration: '2 min',
+        ce: 15,
+        matchIntro: 'En días muy difíciles no buscamos grandes alegrías, sino anclas mínimas de sostén. Une cada ancla:',
+        pairs: [
+          { left: 'Día de mucha tristeza', right: 'Agradecer una manta, una ducha o poder llorar' },
+          { left: 'Día de mucha ansiedad', right: 'Agradecer sentir los pies firmes en el suelo' },
+          { left: 'Día de agotamiento extremo', right: 'Agradecer haber cumplido lo mínimo necesario' }
+        ],
+        matchInsight: 'Las anclas mínimas te mantienen conectado con la realidad sin exigirte fingir bienestar.',
+        scenario: 'Hoy te sientes sin energía emocional y abres la app. ¿Cuál es la forma más honesta de practicar?',
+        options: [
+          {
+            text: 'Elegir "Cansancio" y agradecer algo tan simple como poder acostarme temprano.',
+            adaptive: true,
+            feedback: '¡Exacto! Eso es gratitud realista y clínicamente respetuosa.'
+          },
+          {
+            text: 'Cerrar la app con culpa porque no tengo ganas de escribir cosas inspiradoras.',
+            adaptive: false,
+            feedback: 'Aquí nunca necesitas inspiración forzada; tu honestidad es suficiente.'
+          },
+          {
+            text: 'Inventar tres logros falsos para completar la pantalla.',
+            adaptive: false,
+            feedback: 'No necesitas actuar para nadie; este espacio es solo tuyo.'
+          }
+        ],
+        gratitudeSuggestions: ['haber atravesado este día paso a paso', 'tener una cama o lugar seguro donde descansar', 'no tener que resolver toda mi vida hoy'],
+        bridgeAction: 'En tu próximo momento difícil, busca solo un ancla física pequeña a tu alrededor.'
+      },
+      {
+        id: '3.3',
+        icon: '🤍',
+        title: 'Hablarte como a un buen amigo',
+        duration: '3 min',
+        ce: 20,
+        matchIntro: 'Solemos ser mucho más duros con nosotros mismos que con quienes queremos. Une el cambio de tono:',
+        pairs: [
+          { left: 'Voz crítica: "Qué lento soy"', right: 'Voz amiga: "Hoy estoy haciendo lo que puedo con mi energía"' },
+          { left: 'Voz crítica: "No debería estar cansado"', right: 'Voz amiga: "Has cargado muchas cosas esta semana"' },
+          { left: 'Voz crítica: "Nadie me entiende"', right: 'Voz amiga: "Necesito pedir apoyo claro hoy"' }
+        ],
+        matchInsight: 'La autocompasión activa sistemas de calma asociados a la oxitocina y reduce la evitación.',
+        scenario: 'Un buen amigo te cuenta exactamente el problema que tú estás viviendo hoy. ¿Qué le dirías?',
+        options: [
+          {
+            text: '"Pues espabila, no tienes derecho a sentirte así."',
+            adaptive: false,
+            feedback: 'Jamás le hablarías así a alguien que aprecias; tampoco lo mereces tú.'
+          },
+          {
+            text: '"Te entiendo, ha sido pesado. Vamos paso a paso, aquí estoy."',
+            adaptive: true,
+            feedback: '¡Exacto! Ahora permítete recibir ese mismo tono amable hacia ti.'
+          },
+          {
+            text: 'Cambiar de tema rápido para evitar la incomodidad.',
+            adaptive: false,
+            feedback: 'Acompañar con calidez transforma la experiencia del malestar.'
+          }
+        ],
+        gratitudeSuggestions: ['poder tratarme con más suavidad hoy', 'tener personas que me escuchan', 'mi propia resiliencia en días lentos'],
+        bridgeAction: 'Detecta una frase dura hacia ti hoy y reescríbela como se la dirías a un amigo querido.'
+      }
+    ]
+  },
+  {
+    id: 4,
+    code: 'U4',
+    title: 'Gratitud Relacional y Empatía',
+    subtitle: 'Reconocer el impacto de otros y expresar aprecio auténtico',
+    colorMain: '#D66454',
+    colorDark: '#A94638',
+    colorLight: '#FCECE9',
+    mascotMsg: 'La gratitud crece cuando cruza el puente hacia otra persona con palabras concretas.',
+    guideIntro: 'Expresar gratitud específica fortalece los vínculos y reduce la sensación de aislamiento. No hace falta un discurso largo: basta nombrar el gesto y su efecto en ti.',
+    guideBullets: [
+      '• Lo que otros hacen en silencio por nosotros.',
+      '• Fórmula de gratitud con impacto: Acción concreta + Cómo me hizo sentir.',
+      '• Reparar y agradecer tras un desacuerdo.'
+    ],
+    lessons: [
+      {
+        id: '4.1',
+        icon: '🤝',
+        title: 'Lo que otros hacen en silencio',
+        duration: '2 min',
+        ce: 15,
+        matchIntro: 'Muchos cuidados cotidianos ocurren sin aplausos. Une cada gesto silencioso con su impacto:',
+        pairs: [
+          { left: 'Alguien prepara algo o deja ordenado un espacio', right: 'Cuidado práctico cotidiano' },
+          { left: 'Alguien te escucha sin interrumpir ni dar sermones', right: 'Presencia emocional segura' },
+          { left: 'Alguien cumple su parte a tiempo en un equipo', right: 'Confianza y alivio mental' }
+        ],
+        matchInsight: 'Hacer visible el esfuerzo ajeno contrarresta la costumbre de dar por sentado a quienes nos rodean.',
+        scenario: 'Notas que un compañero o familiar hizo un pequeño detalle práctico que facilitó tu mañana. ¿Qué haces?',
+        options: [
+          {
+            text: 'Asumirlo en silencio porque "es su obligación".',
+            adaptive: false,
+            feedback: 'Dar por sentado lo cotidiano desgasta lentamente la calidez de los vínculos.'
+          },
+          {
+            text: 'Mencionarlo hoy mismo con sencillez: "Oye, gracias por encargarte de eso, me alivió la mañana".',
+            adaptive: true,
+            feedback: '¡Gran gesto! Nombrar el efecto positivo multiplica la conexión mutua.'
+          },
+          {
+            text: 'Esperar a fin de año para decir algo general.',
+            adaptive: false,
+            feedback: 'El aprecio oportuno tiene mucho más impacto emocional que el tardío.'
+          }
+        ],
+        gratitudeSuggestions: ['el esfuerzo silencioso de alguien cercano', 'un trabajo bien hecho por otra persona hoy', 'sentirme acompañado en algo cotidiano'],
+        bridgeAction: 'Observa hoy un detalle que alguien hizo sin pedir reconocimiento.'
+      },
+      {
+        id: '4.2',
+        icon: '💌',
+        title: 'Cómo dar las gracias con impacto',
+        duration: '2 min',
+        ce: 15,
+        matchIntro: 'Un "gracias" genérico se olvida rápido; uno específico se recuerda meses. Une cada mensaje con su fuerza:',
+        pairs: [
+          { left: '"Gracias por todo"', right: 'Cortés pero difuso' },
+          { left: '"Gracias por escucharme ayer sin juzgarme, me sentí muy aliviado"', right: 'Acción + Impacto emocional' },
+          { left: '"Te debo una"', right: 'Lo convierte en deuda en vez de vínculo' }
+        ],
+        matchInsight: 'Evita convertir la gratitud en deuda ("te debo una"); enfócala en el valor del gesto ("me ayudó mucho").',
+        scenario: 'Quieres agradecerle a alguien que te ayudó esta semana. ¿Cuál mensaje tiene mayor calidez real?',
+        options: [
+          {
+            text: '"Gracias por lo del otro día, ahí luego te compenso."',
+            adaptive: false,
+            feedback: 'Convertirlo en transacción reduce la cercanía emocional.'
+          },
+          {
+            text: '"Quería agradecerte por tomarte el tiempo de explicarme eso; me dio mucha tranquilidad."',
+            adaptive: true,
+            feedback: '¡Exacto! Señalaste qué hizo y cómo impactó en tu bienestar.'
+          },
+          {
+            text: 'Enviar solo un emoji rápido sin contexto.',
+            adaptive: false,
+            feedback: 'Un par de líneas específicas hacen toda la diferencia.'
+          }
+        ],
+        gratitudeSuggestions: ['alguien que me brindó claridad o apoyo', 'una palabra oportuna que recibí', 'poder expresar aprecio sin vergüenza'],
+        bridgeAction: 'Envía hoy un mensaje corto de 2 líneas agradeciendo un gesto concreto a alguien.'
+      },
+      {
+        id: '4.3',
+        icon: '🌉',
+        title: 'Reparar y agradecer tras un roce',
+        duration: '3 min',
+        ce: 20,
+        matchIntro: 'Los vínculos sanos no son los que nunca chocan, sino los que saben reparar. Une cada paso de reparación:',
+        pairs: [
+          { left: 'Reconocer tu parte sin excusas', right: 'Baja la defensividad del otro' },
+          { left: 'Agradecer la disposición a hablarlo', right: 'Refuerza la seguridad del vínculo' },
+          { left: 'Acordar una señal de pausa futura', right: 'Previene escaladas innecesarias' }
+        ],
+        matchInsight: 'Agradecer al otro por quedarse a conversar tras un malentendido consolida la confianza.',
+        scenario: 'Tuviste un intercambio tenso con alguien querido y ambos ya están más calmados. ¿Cómo cerrar bien?',
+        options: [
+          {
+            text: 'Hacer como que no pasó nada para evitar hablar de emociones.',
+            adaptive: false,
+            feedback: 'El silencio sin cierre suele dejar distancia emocional acumulada.'
+          },
+          {
+            text: '"Disculpa mi tono de antes, estaba saturado. Gracias por tener paciencia y hablarlo conmigo."',
+            adaptive: true,
+            feedback: '¡Excelente reparación! Une responsabilidad personal y gratitud relacional.'
+          },
+          {
+            text: 'Volver a repetir todos los argumentos para demostrar que tenía razón.',
+            adaptive: false,
+            feedback: 'En un vínculo querido, reparar la conexión importa más que ganar un debate.'
+          }
+        ],
+        gratitudeSuggestions: ['la paciencia en mis relaciones cercanas', 'poder pedir disculpas y aprender', 'un vínculo donde se puede dialogar'],
+        bridgeAction: 'Piensa en una relación que valoras y reconoce qué aporta a tu vida.'
+      }
+    ]
+  },
+  {
+    id: 5,
+    code: 'U5',
+    title: 'Propósito y Perspectiva Vital',
+    subtitle: 'Conectar tus emociones diarias con valores y dirección personal',
+    colorMain: '#7E68AF',
+    colorDark: '#5D4A8A',
+    colorLight: '#F0ECF8',
+    mascotMsg: 'Has recorrido todo el mapa. Ahora unimos lo que sientes y agradeces con lo que realmente te importa.',
+    guideIntro: 'Nuestras emociones son una brújula: nos muestran qué valores queremos proteger. Integrar gratitud y propósito convierte el autocuidado en dirección de vida.',
+    guideBullets: [
+      '• Tus emociones señalan tus valores personales.',
+      '• Agradecer tu propio esfuerzo sin perfeccionismo.',
+      '• Tu brújula semanal de presencia real.'
+    ],
+    lessons: [
+      {
+        id: '5.1',
+        icon: '🧭',
+        title: 'Lo que mis emociones dicen de mis valores',
+        duration: '2 min',
+        ce: 15,
+        matchIntro: 'Detrás de cada emoción recurrente suele haber un valor importante. Une la emoción con su brújula:',
+        pairs: [
+          { left: 'Frustración ante la injusticia o el desorden', right: 'Valor de respeto y claridad' },
+          { left: 'Nostalgia al estar lejos de los tuyos', right: 'Valor de pertenencia y afecto' },
+          { left: 'Entusiasmo al aprender algo nuevo', right: 'Valor de curiosidad y crecimiento' }
+        ],
+        matchInsight: 'Cuando entiendes qué valor protege tu emoción, dejas de pelear contra ella y empiezas a escucharla.',
+        scenario: 'Sientes tristeza porque llevas semanas sin dedicar tiempo a un proyecto personal o hobby que amas. ¿Qué te dice esa emoción?',
+        options: [
+          {
+            text: 'Que soy un fracaso por no organizarme.',
+            adaptive: false,
+            feedback: 'La culpa no organiza tu agenda; escuchar el valor detrás sí.'
+          },
+          {
+            text: 'Que la creatividad y el tiempo propio son valores vitales para mí y merecen un bloque real.',
+            adaptive: true,
+            feedback: '¡Exacto! Transformaste la tristeza en dirección práctica.'
+          },
+          {
+            text: 'Que debería renunciar a tener intereses propios.',
+            adaptive: false,
+            feedback: 'Nutrir lo que te da sentido sostiene tu bienestar a largo plazo.'
+          }
+        ],
+        gratitudeSuggestions: ['tener intereses y valores que me mueven', 'darme cuenta a tiempo de lo que necesito', 'un pequeño espacio para mí esta semana'],
+        bridgeAction: 'Elige un valor importante para ti (calma, familia, aprendizaje, honestidad) y honra ese valor con una acción de 10 minutos.'
+      },
+      {
+        id: '5.2',
+        icon: '🌱',
+        title: 'Agradecer mi propio esfuerzo',
+        duration: '2 min',
+        ce: 15,
+        matchIntro: 'Reconocer tu propio avance sin arrogancia ni autoexigencia fortalece la autoeficacia. Une cada reconocimiento:',
+        pairs: [
+          { left: 'Pausar antes de responder impulsivamente', right: 'Entrenamiento de autorregulación' },
+          { left: 'Pedir ayuda cuando algo me sobrepasa', right: 'Valentía y humildad sana' },
+          { left: 'Dedicar 2 minutos a observar cómo estoy', right: 'Compromiso real con mi bienestar' }
+        ],
+        matchInsight: 'El progreso emocional no es línea recta; cada vez que regresas a observar, ya estás avanzando.',
+        scenario: 'Al mirar tu semana, notas que tuviste días buenos y días difíciles, pero practicaste escuchar tus emociones. ¿Cómo evaluarte?',
+        options: [
+          {
+            text: 'Enfocarme solo en los dos días en que estuve de mal humor.',
+            adaptive: false,
+            feedback: 'El sesgo de negatividad borra tus avances si no los nombras.'
+          },
+          {
+            text: 'Agradecer mi constancia amable y los momentos en que sí logré detenerme a respirar.',
+            adaptive: true,
+            feedback: '¡Muy bien! Reconocer lo construido consolida el hábito.'
+          },
+          {
+            text: 'Exigirme no volver a sentir emociones incómodas nunca más.',
+            adaptive: false,
+            feedback: 'Sentir emociones incómodas es parte de estar vivo; lo que cambia es cómo las acompañas.'
+          }
+        ],
+        gratitudeSuggestions: ['mi disposición a conocerme mejor', 'un momento esta semana en que me cuidé', 'la paciencia con mi propio proceso'],
+        bridgeAction: 'Reconoce hoy una decisión pequeña pero sana que tomaste esta semana.'
+      },
+      {
+        id: '5.3',
+        icon: '✨',
+        title: 'Mi brújula fuera de la pantalla',
+        duration: '3 min',
+        ce: 25,
+        matchIntro: 'El éxito de esta práctica no se mide en puntos, sino en tu calidad de presencia en la vida real. Une cada puente:',
+        pairs: [
+          { left: 'Antes de responder un mensaje tenso', right: 'Respirar y nombrar mi estado' },
+          { left: 'Al terminar la jornada laboral', right: 'Registrar un detalle concreto de gratitud' },
+          { left: 'Cuando me sienta desbordado', right: 'Abrir Pausa y Contención sin culpa' }
+        ],
+        matchInsight: 'Has completado las 5 unidades del Árbol Emocional. Puedes volver a cualquier cápsula cuando necesites reforzarla.',
+        scenario: '¿Cuál es el verdadero objetivo de entrenar 2 minutos al día con Calma Viva?',
+        options: [
+          {
+            text: 'Acumular puntos perfectos y nunca tener un mal día.',
+            adaptive: false,
+            feedback: 'La perfección emocional no existe; buscamos presencia y amabilidad.'
+          },
+          {
+            text: 'Llevar más pausa, claridad y gratitud genuina a mis momentos reales fuera del teléfono.',
+            adaptive: true,
+            feedback: '¡Exacto! Ese es el corazón de todo este entrenamiento.'
+          },
+          {
+            text: 'Comparar mi progreso emocional con el de otras personas.',
+            adaptive: false,
+            feedback: 'Tu proceso es íntimo y único; tu única referencia eres tú mismo.'
+          }
+        ],
+        gratitudeSuggestions: ['haber recorrido estas 5 unidades con honestidad', 'las herramientas que llevo conmigo hoy', 'este instante presente'],
+        bridgeAction: 'Elige una sola micro-práctica de estas 5 unidades para mantenerla viva durante los próximos 7 días.'
+      }
+    ]
+  }
+];
+
+/* ==========================================================================
+   ESTADO PERSISTENTE Y SERVICIO DE USO (LOCALSTORAGE)
+   ========================================================================== */
+
+const STORAGE_KEY = 'calma_viva_mvp_v1';
+
+const defaultState = {
+  welcomed: false,
+  selectedUnitId: 1,
+  completedLessons: [], // ej. ['1.1', '1.2']
+  cePoints: 0,
+  practicedDates: [],   // ['2026-12-04']
+  restDates: [],        // días de descanso consciente
+  journal: [],          // entradas privadas
+  telemetry: {
+    firstOpenedAt: new Date().toISOString(),
+    sessionsStarted: 0,
+    lessonsCompletedCount: 0,
+    totalSecondsSpent: 0,
+    calmModalOpenedCount: 0,
+    quickCheckinsCount: 0,
+    validationFeedback: null
+  }
+};
+
+let state = loadState();
+let selectedNodeId = null;
+let activeLesson = null;
+let lessonStepIndex = 0;
+let lessonStartTime = 0;
+let stepData = {};
+let breathInterval = null;
+let breathingRunning = false;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(defaultState);
+    const parsed = JSON.parse(raw);
+    return {
+      ...structuredClone(defaultState),
+      ...parsed,
+      telemetry: { ...structuredClone(defaultState.telemetry), ...(parsed.telemetry || {}) }
+    };
+  } catch (e) {
+    return structuredClone(defaultState);
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function todayISO() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+/* ==========================================================================
+   INICIALIZACIÓN Y NAVEGACIÓN
+   ========================================================================== */
+
+function init() {
+  state.telemetry.sessionsStarted += 1;
+  saveState();
+
+  if (!state.welcomed) {
+    openModal('welcomeModal');
+  }
+
+  renderAll();
+  renderQuickMoodGrid();
+}
+
+function acceptWelcome() {
+  state.welcomed = true;
+  saveState();
+  closeModal('welcomeModal');
+}
+
+function switchView(viewName) {
+  document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+  document.getElementById(`view-${viewName}`).classList.add('active');
+
+  document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === viewName);
+  });
+
+  if (viewName === 'units') renderUnitsOverview();
+  if (viewName === 'journal') renderJournalAndTelemetry();
+}
+
+function openModal(id) {
+  if (id === 'calmModal') {
+    state.telemetry.calmModalOpenedCount += 1;
+    saveState();
+  }
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+/* ==========================================================================
+   LÓGICA DE DESBLOQUEO SECUENCIAL (ESTILO DUOLINGO)
+   ========================================================================== */
+
+function getAllLessonsFlat() {
+  return UNITS.flatMap(u => u.lessons.map(l => ({ ...l, unitId: u.id })));
+}
+
+function isUnitUnlocked(unitId) {
+  if (unitId === 1) return true;
+  const prevUnit = UNITS.find(u => u.id === unitId - 1);
+  return prevUnit.lessons.every(l => state.completedLessons.includes(l.id));
+}
+
+function getLessonStatus(lessonId, unitId) {
+  if (state.completedLessons.includes(lessonId)) return 'completed';
+  if (!isUnitUnlocked(unitId)) return 'locked';
+
+  const flat = getAllLessonsFlat();
+  const idx = flat.findIndex(l => l.id === lessonId);
+  if (idx === 0) return 'current';
+  const prevId = flat[idx - 1].id;
+  if (state.completedLessons.includes(prevId)) return 'current';
+  return 'locked';
+}
+
+function getCurrentActiveLessonId() {
+  const flat = getAllLessonsFlat();
+  const next = flat.find(l => !state.completedLessons.includes(l.id));
+  return next ? next.id : flat[flat.length - 1].id;
+}
+
+/* ==========================================================================
+   RENDERIZADO DEL CAMINO DE UNIDAD (ESTILO DUOLINGO)
+   ========================================================================== */
+
+function renderAll() {
+  const unit = UNITS.find(u => u.id === state.selectedUnitId) || UNITS[0];
+  document.documentElement.style.setProperty('--unit-main', unit.colorMain);
+  document.documentElement.style.setProperty('--unit-dark', unit.colorDark);
+  document.documentElement.style.setProperty('--unit-light', unit.colorLight);
+
+  // Top stats
+  document.getElementById('topUnitBadge').textContent = `${unit.code} · ${unit.title.split(' ')[0]}`;
+  document.getElementById('topCePoints').textContent = `${state.cePoints} CE`;
+
+  const weekCount = getLast7DaysPracticeCount();
+  document.getElementById('topStreakCount').textContent = `${weekCount}/7 días`;
+
+  // Banner de unidad
+  document.getElementById('bannerKicker').textContent = `UNIDAD ${unit.id} · ETAPA ${unit.id} DE ${UNITS.length}`;
+  document.getElementById('bannerTitle').textContent = unit.title;
+  document.getElementById('bannerSub').textContent = unit.subtitle;
+
+  // Camino serpenteante de nodos de la unidad activa
+  const pathEl = document.getElementById('duolingoPath');
+  pathEl.innerHTML = '';
+
+  const offsets = [0, -58, 54, 0]; // Curva serpenteante estilo Duolingo
+
+  unit.lessons.forEach((lesson, idx) => {
+    const status = getLessonStatus(lesson.id, unit.id);
+    const offset = offsets[idx % offsets.length];
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'path-node-wrapper';
+    wrapper.style.transform = `translateX(${offset}px)`;
+
+    if (status === 'current') {
+      const bubble = document.createElement('div');
+      bubble.className = 'start-bubble';
+      bubble.textContent = 'EMPEZAR';
+      wrapper.appendChild(bubble);
+    }
+
+    const ring = document.createElement('div');
+    ring.className = `node-ring ${status === 'current' ? 'current' : ''}`;
+
+    const btn = document.createElement('button');
+    btn.className = `node-btn ${status === 'completed' ? 'completed' : status === 'current' ? 'unlocked' : 'locked'}`;
+    btn.innerHTML = `<span>${status === 'locked' ? '🔒' : lesson.icon}</span>`;
+    if (status === 'completed') {
+      btn.innerHTML += `<span class="node-badge-check">✓</span>`;
+    }
+
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      selectedNodeId = (selectedNodeId === lesson.id) ? null : lesson.id;
+      renderAll();
+    };
+
+    ring.appendChild(btn);
+    wrapper.appendChild(ring);
+
+    // Popover flotante al tocar el nodo
+    if (selectedNodeId === lesson.id) {
+      const pop = document.createElement('div');
+      pop.className = 'node-popover';
+      pop.style.transform = `translateX(${-offset * 0.5}px)`;
+
+      if (status === 'locked') {
+        pop.innerHTML = `
+          <div class="popover-title">${lesson.id} · ${lesson.title}</div>
+          <div class="popover-meta">Completa la cápsula anterior para desbloquear este paso.</div>
+          <button class="btn-3d" disabled>Bloqueado por ahora</button>
+        `;
+      } else {
+        pop.innerHTML = `
+          <div class="popover-title">${lesson.id} · ${lesson.title}</div>
+          <div class="popover-meta">⏱ ${lesson.duration} · ✨ +${lesson.ce} Claridad Emocional</div>
+          <button class="btn-3d ${status === 'completed' ? 'gold' : ''}" onclick="startLesson('${lesson.id}')">
+            ${status === 'completed' ? 'Practicar de nuevo (+5 CE)' : 'Comenzar cápsula'}
+          </button>
+        `;
+      }
+      wrapper.appendChild(pop);
+    }
+
+    pathEl.appendChild(wrapper);
+
+    // Insertar acompañante guía a mitad de camino
+    if (idx === 1) {
+      const mascot = document.createElement('div');
+      mascot.className = 'mascot-card';
+      mascot.innerHTML = `
+        <div class="mascot-avatar">🌱</div>
+        <div class="mascot-text">${unit.mascotMsg}</div>
+      `;
+      pathEl.appendChild(mascot);
+    }
+  });
+
+  // Nodo final de Hito / Cofre de Unidad
+  const unitDone = unit.lessons.every(l => state.completedLessons.includes(l.id));
+  const trophyWrap = document.createElement('div');
+  trophyWrap.className = 'path-node-wrapper';
+  trophyWrap.innerHTML = `
+    <div class="node-ring">
+      <button class="node-btn ${unitDone ? 'completed' : 'locked'}" onclick="handleUnitTrophyClick(${unit.id}, ${unitDone})">
+        <span>${unitDone ? '🏆' : '🎁'}</span>
+      </button>
+    </div>
+    <div style="font-size:0.82rem; font-weight:800; color:var(--text-muted); margin-top:6px;">
+      ${unitDone ? '¡Unidad integrada!' : `Hito de Unidad ${unit.id}`}
+    </div>
+  `;
+  pathEl.appendChild(trophyWrap);
+
+  renderRightRail(unit);
+}
+
+function handleUnitTrophyClick(unitId, unitDone) {
+  if (!unitDone) return;
+  if (unitId < UNITS.length) {
+    state.selectedUnitId = unitId + 1;
+    selectedNodeId = getCurrentActiveLessonId();
+    saveState();
+    renderAll();
+  } else {
+    alert('¡Has completado todas las unidades del prototipo! Puedes repasar cualquier cápsula cuando quieras.');
+  }
+}
+
+function renderRightRail(unit) {
+  const weekCount = getLast7DaysPracticeCount();
+  document.getElementById('railWeekGoal').textContent = `Meta: ${weekCount}/7 días`;
+
+  const daysLabels = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+  const container = document.getElementById('weekDotsContainer');
+  container.innerHTML = '';
+
+  const now = new Date();
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(now);
+    d.setDate(now.getDate() - i);
+    const iso = d.toISOString().slice(0, 10);
+    const dayIdx = (d.getDay() + 6) % 7;
+    const isPracticed = state.practicedDates.includes(iso);
+    const isRest = state.restDates.includes(iso);
+
+    const el = document.createElement('div');
+    el.className = `day-dot ${isPracticed ? 'done' : isRest ? 'rest' : ''}`;
+    el.innerHTML = `<div>${daysLabels[dayIdx]}</div><div style="margin-top:2px;">${isPracticed ? '🌿' : isRest ? '🌙' : '·'}</div>`;
+    container.appendChild(el);
+  }
+
+  const completedInUnit = unit.lessons.filter(l => state.completedLessons.includes(l.id)).length;
+  const pct = Math.round((completedInUnit / unit.lessons.length) * 100);
+  document.getElementById('railUnitProgressText').textContent = `${completedInUnit} / ${unit.lessons.length}`;
+  document.getElementById('railUnitProgressBar').style.width = `${pct}%`;
+}
+
+function getLast7DaysPracticeCount() {
+  const now = new Date();
+  let count = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(now);
+    d.setDate(now.getDate() - i);
+    const iso = d.toISOString().slice(0, 10);
+    if (state.practicedDates.includes(iso) || state.restDates.includes(iso)) count++;
+  }
+  return count;
+}
+
+function logConsciousRest() {
+  const iso = todayISO();
+  if (!state.restDates.includes(iso)) {
+    state.restDates.push(iso);
+    saveState();
+    renderAll();
+  }
+  alert('🌙 Día de descanso consciente registrado. Cuidar tu energía sin culpa también es parte del proceso.');
+}
+
+function openUnitGuide() {
+  const unit = UNITS.find(u => u.id === state.selectedUnitId) || UNITS[0];
+  document.getElementById('guideKicker').textContent = `GUÍA CLÍNICA · UNIDAD ${unit.id}`;
+  document.getElementById('guideTitle').textContent = unit.title;
+  document.getElementById('guideDesc').textContent = unit.guideIntro;
+  document.getElementById('guideTips').innerHTML = unit.guideBullets.map(b => `<div style="margin-bottom:6px;">${b}</div>`).join('');
+  openModal('guideModal');
+}
+
+/* ==========================================================================
+   VISTA DE UNIDADES (SELECTOR ESTILO DUOLINGO)
+   ========================================================================== */
+
+function renderUnitsOverview() {
+  const list = document.getElementById('unitsOverviewList');
+  list.innerHTML = '';
+
+  UNITS.forEach(u => {
+    const unlocked = isUnitUnlocked(u.id);
+    const doneCount = u.lessons.filter(l => state.completedLessons.includes(l.id)).length;
+
+    const card = document.createElement('div');
+    card.className = `unit-card-overview ${unlocked ? '' : 'locked'}`;
+    card.innerHTML = `
+      <div>
+        <div style="font-size:0.76rem; font-weight:900; text-transform:uppercase; color:${u.colorDark};">
+          Unidad ${u.id} · ${doneCount}/${u.lessons.length} cápsulas
+        </div>
+        <div style="font-weight:900; font-size:1.1rem; margin:2px 0;">${u.title}</div>
+        <div style="font-size:0.86rem; color:var(--text-muted); font-weight:600;">${u.subtitle}</div>
+      </div>
+      <button class="btn-3d" style="width:auto; padding:10px 16px; background:${unlocked ? u.colorMain : '#D5D0C8'}; box-shadow:0 4px 0 ${unlocked ? u.colorDark : '#B5B0A8'};"
+        ${unlocked ? '' : 'disabled'}
+        onclick="selectUnitAndGo(${u.id})">
+        ${unlocked ? (state.selectedUnitId === u.id ? 'Activa' : 'Ir') : '🔒'}
+      </button>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function selectUnitAndGo(unitId) {
+  state.selectedUnitId = unitId;
+  selectedNodeId = null;
+  saveState();
+  renderAll();
+  switchView('learn');
+}
+
+/* ==========================================================================
+   REPRODUCTOR DE MICRO-LECCIÓN DE 5 PASOS CLÍNICOS
+   ========================================================================== */
+
+function startLesson(lessonId) {
+  const flat = getAllLessonsFlat();
+  activeLesson = flat.find(l => l.id === lessonId);
+  if (!activeLesson) return;
+
+  selectedNodeId = null;
+  lessonStepIndex = 0;
+  lessonStartTime = Date.now();
+  stepData = {
+    mood: null,
+    matchedPairs: [],
+    selectedLeft: null,
+    selectedRight: null,
+    scenarioChoice: null,
+    gratitudeText: ''
+  };
+
+  document.getElementById('lessonOverlay').classList.add('open');
+  renderLessonStep();
+}
+
+function closeLesson() {
+  document.getElementById('lessonOverlay').classList.remove('open');
+  activeLesson = null;
+  renderAll();
+}
+
+function renderLessonStep() {
+  const body = document.getElementById('lessonBody');
+  const footer = document.getElementById('lessonFooter');
+  const insightBox = document.getElementById('insightContainer');
+  const nextBtn = document.getElementById('lessonPrimaryBtn');
+  const progress = document.getElementById('lessonProgressFill');
+
+  footer.className = 'lesson-footer';
+  insightBox.style.display = 'none';
+  progress.style.width = `${((lessonStepIndex + 1) / 5) * 100}%`;
+
+  // PASO 1: TERMÓMETRO DE ENTRADA
+  if (lessonStepIndex === 0) {
+    nextBtn.textContent = 'Continuar';
+    nextBtn.disabled = !stepData.mood;
+
+    body.innerHTML = `
+      <div class="step-kicker">Paso 1 de 5 · Termómetro de entrada (15 seg)</div>
+      <div class="step-question">Antes de empezar, ¿qué estado se parece más a cómo llegas ahora?</div>
+      <div class="mood-grid">
+        ${MOOD_OPTIONS.map(m => `
+          <button class="choice-card ${stepData.mood?.id === m.id ? 'selected' : ''}" onclick="selectLessonMood('${m.id}')">
+            <span style="font-size:1.5rem;">${m.emoji}</span>
+            <span>${m.label}</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+
+    if (stepData.mood) {
+      footer.classList.add('insight-active');
+      insightBox.style.display = 'block';
+      document.getElementById('insightTitle').textContent = '🌿 Validación sin juicio';
+      document.getElementById('insightText').textContent = stepData.mood.reply;
+    }
+  }
+
+  // PASO 2: EJERCICIO DE DISCRIMINACIÓN / EMPAREJAMIENTO
+  else if (lessonStepIndex === 1) {
+    const allMatched = stepData.matchedPairs.length === activeLesson.pairs.length;
+    nextBtn.textContent = 'Continuar';
+    nextBtn.disabled = !allMatched;
+
+    const shuffledRight = [...activeLesson.pairs]
+      .map((p, i) => ({ text: p.right, idx: i }))
+      .sort((a, b) => a.text.localeCompare(b.text));
+
+    body.innerHTML = `
+      <div class="step-kicker">Paso 2 de 5 · Discriminación emocional</div>
+      <div class="step-question">${activeLesson.matchIntro}</div>
+      <div class="match-columns">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          ${activeLesson.pairs.map((p, idx) => {
+            const isMatched = stepData.matchedPairs.includes(idx);
+            const isSel = stepData.selectedLeft === idx;
+            return `
+              <button id="left-${idx}" class="choice-card ${isMatched ? 'matched' : ''} ${isSel ? 'selected' : ''}"
+                onclick="pickMatchSide('left', ${idx})">
+                <span>${p.left}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          ${shuffledRight.map(item => {
+            const isMatched = stepData.matchedPairs.includes(item.idx);
+            const isSel = stepData.selectedRight === item.idx;
+            return `
+              <button id="right-${item.idx}" class="choice-card ${isMatched ? 'matched' : ''} ${isSel ? 'selected' : ''}"
+                onclick="pickMatchSide('right', ${item.idx})">
+                <span>${item.text}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    if (allMatched) {
+      footer.classList.add('insight-active');
+      insightBox.style.display = 'block';
+      document.getElementById('insightTitle').textContent = '💡 Insight Psicológico';
+      document.getElementById('insightText').textContent = activeLesson.matchInsight;
+    }
+  }
+
+  // PASO 3: ESCENARIO COTIDIANO / ROLEPLAY
+  else if (lessonStepIndex === 2) {
+    nextBtn.textContent = 'Continuar';
+    nextBtn.disabled = stepData.scenarioChoice === null;
+
+    body.innerHTML = `
+      <div class="step-kicker">Paso 3 de 5 · Escenario cotidiano</div>
+      <div class="scenario-box">
+        <span style="font-size:1.75rem;">💬</span>
+        <div>${activeLesson.scenario}</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        ${activeLesson.options.map((opt, idx) => `
+          <button class="choice-card ${stepData.scenarioChoice === idx ? 'selected' : ''}" onclick="selectScenarioOption(${idx})">
+            <span style="font-weight:900; color:var(--unit-dark);">${String.fromCharCode(65 + idx)}.</span>
+            <span>${opt.text}</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+
+    if (stepData.scenarioChoice !== null) {
+      const chosen = activeLesson.options[stepData.scenarioChoice];
+      footer.classList.add(chosen.adaptive ? 'insight-active' : 'gentle-active');
+      insightBox.style.display = 'block';
+      document.getElementById('insightTitle').textContent = chosen.adaptive ? '✨ Respuesta reguladora' : '🧭 Mirada orientadora';
+      document.getElementById('insightText').textContent = chosen.feedback;
+    }
+  }
+
+  // PASO 4: MICRO-GRATITUD SITUADA (ANCLAJE PERSONAL)
+  else if (lessonStepIndex === 3) {
+    const moodLabel = stepData.mood ? stepData.mood.label.toLowerCase() : 'lo que traje hoy';
+    nextBtn.textContent = 'Completar cápsula';
+    nextBtn.disabled = stepData.gratitudeText.trim().length < 3;
+
+    body.innerHTML = `
+      <div class="step-kicker">Paso 4 de 5 · Micro-gratitud situada</div>
+      <div class="step-question">Ancla esta práctica en algo pequeño y real de tu día:</div>
+      <div class="gratitude-builder">
+        <div class="gratitude-prompt">
+          "Aunque hoy sentí <span class="highlight-chip">${moodLabel}</span>, agradezco que..."
+        </div>
+        <textarea id="lessonGratitudeInput" class="text-input-area"
+          placeholder="Completa con un detalle concreto de hoy..."
+          oninput="updateLessonGratitude(this.value)">${stepData.gratitudeText}</textarea>
+        <div style="font-size:0.8rem; font-weight:800; color:var(--text-muted); margin-bottom:8px;">
+          Ideas rápidas si hoy cuesta encontrar palabras:
+        </div>
+        <div class="chips-row">
+          ${activeLesson.gratitudeSuggestions.map(s => `
+            <button class="suggestion-chip" onclick="applyGratitudeSuggestion('${s}')">+ ${s}</button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // PASO 5: CIERRE, REFUERZO Y PUENTE CONDUCTUAL
+  else if (lessonStepIndex === 4) {
+    const alreadyDone = state.completedLessons.includes(activeLesson.id);
+    const earnedCe = alreadyDone ? 5 : activeLesson.ce;
+    nextBtn.textContent = 'Volver al camino';
+    nextBtn.disabled = false;
+
+    body.innerHTML = `
+      <div style="text-align:center; padding:10px 0;">
+        <div style="font-size:3.5rem; margin-bottom:8px;">✨</div>
+        <div class="step-kicker">Cápsula ${activeLesson.id} completada</div>
+        <h2 style="font-size:1.6rem; font-weight:900; margin-bottom:8px;">+${earnedCe} Puntos de Claridad Emocional</h2>
+        <p style="color:var(--text-muted); font-weight:600; max-width:440px; margin:0 auto 18px;">
+          Hoy entrenaste tu mirada emocional con honestidad y sin prisa.
+        </p>
+
+        <div class="side-card" style="text-align:left; background:var(--u1-light); border-color:#B4DCC1;">
+          <div style="font-weight:900; color:var(--u1-dark); margin-bottom:4px;">🌉 Puente hacia tu día real:</div>
+          <div style="font-size:0.94rem; font-weight:700;">${activeLesson.bridgeAction}</div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function selectLessonMood(moodId) {
+  stepData.mood = MOOD_OPTIONS.find(m => m.id === moodId);
+  renderLessonStep();
+}
+
+function pickMatchSide(side, idx) {
+  if (side === 'left') stepData.selectedLeft = idx;
+  if (side === 'right') stepData.selectedRight = idx;
+
+  if (stepData.selectedLeft !== null && stepData.selectedRight !== null) {
+    if (stepData.selectedLeft === stepData.selectedRight) {
+      stepData.matchedPairs.push(stepData.selectedLeft);
+      stepData.selectedLeft = null;
+      stepData.selectedRight = null;
+    } else {
+      const lEl = document.getElementById(`left-${stepData.selectedLeft}`);
+      const rEl = document.getElementById(`right-${stepData.selectedRight}`);
+      if (lEl) lEl.classList.add('wrong-shake');
+      if (rEl) rEl.classList.add('wrong-shake');
+      setTimeout(() => {
+        stepData.selectedLeft = null;
+        stepData.selectedRight = null;
+        renderLessonStep();
+      }, 360);
+      return;
+    }
+  }
+  renderLessonStep();
+}
+
+function selectScenarioOption(idx) {
+  stepData.scenarioChoice = idx;
+  renderLessonStep();
+}
+
+function updateLessonGratitude(val) {
+  stepData.gratitudeText = val;
+  document.getElementById('lessonPrimaryBtn').disabled = val.trim().length < 3;
+}
+
+function applyGratitudeSuggestion(text) {
+  stepData.gratitudeText = text;
+  renderLessonStep();
+}
+
+function handleLessonNext() {
+  if (lessonStepIndex < 3) {
+    lessonStepIndex += 1;
+    renderLessonStep();
+    return;
+  }
+
+  // Al pasar del Paso 4 al Paso 5 se guarda el progreso y el servicio de uso
+  if (lessonStepIndex === 3) {
+    finalizeLessonPersistence();
+    lessonStepIndex = 4;
+    renderLessonStep();
+    return;
+  }
+
+  if (lessonStepIndex === 4) {
+    closeLesson();
+  }
+}
+
+function finalizeLessonPersistence() {
+  const alreadyDone = state.completedLessons.includes(activeLesson.id);
+  const earnedCe = alreadyDone ? 5 : activeLesson.ce;
+  const elapsedSec = Math.max(15, Math.round((Date.now() - lessonStartTime) / 1000));
+
+  if (!alreadyDone) {
+    state.completedLessons.push(activeLesson.id);
+  }
+
+  state.cePoints += earnedCe;
+  const iso = todayISO();
+  if (!state.practicedDates.includes(iso)) {
+    state.practicedDates.push(iso);
+  }
+
+  state.journal.unshift({
+    id: Date.now(),
+    date: new Date().toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' }),
+    type: `Cápsula ${activeLesson.id}`,
+    mood: stepData.mood ? `${stepData.mood.emoji} ${stepData.mood.label}` : 'Registrado',
+    gratitude: stepData.gratitudeText.trim(),
+    durationSec: elapsedSec
+  });
+
+  state.telemetry.lessonsCompletedCount += 1;
+  state.telemetry.totalSecondsSpent += elapsedSec;
+
+  // Si completó toda la unidad actual, avanzar automáticamente a la siguiente unidad desbloqueada
+  const currentUnit = UNITS.find(u => u.id === state.selectedUnitId);
+  if (currentUnit && currentUnit.lessons.every(l => state.completedLessons.includes(l.id)) && state.selectedUnitId < UNITS.length) {
+    state.selectedUnitId += 1;
+  }
+
+  saveState();
+}
+
+/* ==========================================================================
+   CHECK-IN DE BOLSILLO (20 SEGUNDOS)
+   ========================================================================== */
+
+let selectedQuickMood = null;
+
+function renderQuickMoodGrid() {
+  const grid = document.getElementById('quickMoodGrid');
+  grid.innerHTML = MOOD_OPTIONS.map(m => `
+    <button class="choice-card ${selectedQuickMood?.id === m.id ? 'selected' : ''}" onclick="selectQuickMood('${m.id}')">
+      <span style="font-size:1.4rem;">${m.emoji}</span>
+      <span>${m.label}</span>
+    </button>
+  `).join('');
+}
+
+function selectQuickMood(id) {
+  selectedQuickMood = MOOD_OPTIONS.find(m => m.id === id);
+  renderQuickMoodGrid();
+}
+
+function fillQuickGratitude(text) {
+  document.getElementById('quickGratitudeInput').value = text;
+}
+
+function saveQuickCheckin() {
+  const text = document.getElementById('quickGratitudeInput').value.trim();
+  if (!selectedQuickMood || text.length < 3) {
+    alert('Elige primero cómo te sientes y escribe un detalle breve de gratitud.');
+    return;
+  }
+
+  state.cePoints += 5;
+  const iso = todayISO();
+  if (!state.practicedDates.includes(iso)) state.practicedDates.push(iso);
+
+  state.journal.unshift({
+    id: Date.now(),
+    date: new Date().toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' }),
+    type: 'Check-in rápido',
+    mood: `${selectedQuickMood.emoji} ${selectedQuickMood.label}`,
+    gratitude: text,
+    durationSec: 20
+  });
+
+  state.telemetry.quickCheckinsCount += 1;
+  state.telemetry.totalSecondsSpent += 20;
+  saveState();
+
+  selectedQuickMood = null;
+  document.getElementById('quickGratitudeInput').value = '';
+  renderQuickMoodGrid();
+  renderAll();
+  switchView('journal');
+}
+
+/* ==========================================================================
+   BITÁCORA PRIVADA Y SERVICIO DE USO (TELEMETRÍA EXPORTABLE)
+   ========================================================================== */
+
+function renderJournalAndTelemetry() {
+  const t = state.telemetry;
+  const mins = Math.max(1, Math.round(t.totalSecondsSpent / 60));
+
+  document.getElementById('telemetryMetricsGrid').innerHTML = `
+    <div class="metric-box">
+      <div class="metric-val">${state.completedLessons.length} / 15</div>
+      <div class="metric-lbl">Cápsulas completadas</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-val">${mins} min</div>
+      <div class="metric-lbl">Tiempo de presencia</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-val">${t.sessionsStarted}</div>
+      <div class="metric-lbl">Sesiones abiertas</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-val">${t.calmModalOpenedCount}</div>
+      <div class="metric-lbl">Usos de Pausa / Calma</div>
+    </div>
+  `;
+
+  if (t.validationFeedback) {
+    document.getElementById('valQ1').value = t.validationFeedback.q1;
+    document.getElementById('valQ2').value = t.validationFeedback.q2;
+    document.getElementById('valQ3').value = t.validationFeedback.q3;
+  }
+
+  const list = document.getElementById('journalEntriesList');
+  if (state.journal.length === 0) {
+    list.innerHTML = `
+      <div class="journal-entry" style="color:var(--text-muted); font-weight:600;">
+        Aún no hay entradas registradas. Completa tu primera cápsula en <strong>Aprender</strong> o haz un <strong>Check-in</strong> rápido.
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = state.journal.map(item => `
+    <div class="journal-entry">
+      <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800; color:var(--text-muted); margin-bottom:4px;">
+        <span>${item.type} · ${item.mood}</span>
+        <span>${item.date}</span>
+      </div>
+      <div style="font-weight:700; font-size:0.95rem;">"Agradezco que ${item.gratitude}"</div>
+    </div>
+  `).join('');
+}
+
+function saveValidationFeedback() {
+  state.telemetry.validationFeedback = {
+    submittedAt: new Date().toISOString(),
+    q1: document.getElementById('valQ1').value,
+    q2: document.getElementById('valQ2').value.trim(),
+    q3: document.getElementById('valQ3').value
+  };
+  saveState();
+  alert('✅ Feedback guardado en el reporte de uso. Puedes exportarlo en JSON o CSV.');
+}
+
+function exportTelemetry(format) {
+  const payload = {
+    app: 'Calma Viva MVP',
+    exportedAt: new Date().toISOString(),
+    progress: {
+      completedLessons: state.completedLessons,
+      cePoints: state.cePoints,
+      practicedDaysCount: state.practicedDates.length,
+      consciousRestDaysCount: state.restDates.length
+    },
+    usageService: state.telemetry,
+    journalEntriesCount: state.journal.length
+  };
+
+  let content = '';
+  let mime = 'application/json';
+  let filename = `calma-viva-uso-${todayISO()}.json`;
+
+  if (format === 'json') {
+    content = JSON.stringify(payload, null, 2);
+  } else {
+    mime = 'text/csv;charset=utf-8;';
+    filename = `calma-viva-uso-${todayISO()}.csv`;
+    const rows = [
+      ['metrica', 'valor'],
+      ['exportado_en', payload.exportedAt],
+      ['capsulas_completadas', state.completedLessons.length],
+      ['puntos_claridad_emocional', state.cePoints],
+      ['dias_practicados', state.practicedDates.length],
+      ['dias_descanso_consciente', state.restDates.length],
+      ['sesiones_iniciadas', state.telemetry.sessionsStarted],
+      ['segundos_totales_uso', state.telemetry.totalSecondsSpent],
+      ['usos_boton_pausa', state.telemetry.calmModalOpenedCount],
+      ['checkins_rapidos', state.telemetry.quickCheckinsCount],
+      ['feedback_culpa_o_presion', state.telemetry.validationFeedback?.q1 || 'sin_respuesta'],
+      ['feedback_ejercicio_clave', (state.telemetry.validationFeedback?.q2 || 'sin_respuesta').replace(/,/g, ';')],
+      ['feedback_transferencia_real', state.telemetry.validationFeedback?.q3 || 'sin_respuesta']
+    ];
+    content = rows.map(r => r.join(',')).join('\n');
+  }
+
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ==========================================================================
+   MOTOR DE RESPIRACIÓN GUIADA 4-4-6 (CONTENCIÓN)
+   ========================================================================== */
+
+function toggleBreathing() {
+  if (breathingRunning) {
+    stopBreathing();
+    return;
+  }
+  breathingRunning = true;
+  document.getElementById('breathToggleBtn').textContent = 'Detener';
+  runBreathCycle();
+}
+
+function runBreathCycle() {
+  if (!breathingRunning) return;
+  const circle = document.getElementById('breathCircle');
+
+  circle.className = 'breath-circle inhale';
+  circle.textContent = 'Inhala suave (4s)';
+
+  breathInterval = setTimeout(() => {
+    if (!breathingRunning) return;
+    circle.className = 'breath-circle hold';
+    circle.textContent = 'Sostén (4s)';
+
+    breathInterval = setTimeout(() => {
+      if (!breathingRunning) return;
+      circle.className = 'breath-circle exhale';
+      circle.textContent = 'Exhala largo (6s)';
+
+      breathInterval = setTimeout(() => {
+        if (breathingRunning) runBreathCycle();
+      }, 6000);
+    }, 4000);
+  }, 4000);
+}
+
+function stopBreathing() {
+  breathingRunning = false;
+  clearTimeout(breathInterval);
+  const circle = document.getElementById('breathCircle');
+  circle.className = 'breath-circle';
+  circle.textContent = 'Toca iniciar';
+  document.getElementById('breathToggleBtn').textContent = 'Iniciar respiración';
+}
+
+function stopBreathAndClose() {
+  stopBreathing();
+  closeModal('calmModal');
+}
+
+// Iniciar aplicación
+init();
+</script>
+</body>
+</html>
