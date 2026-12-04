@@ -82,8 +82,8 @@ function playSound(type) {
     osc.stop(now + 0.09);
   } else if (type === 'chime') {
     osc.type = 'triangle';
-    osc.frequency.setValueAtTime(587.33, now); // D5
-    osc.frequency.setValueAtTime(783.99, now + 0.09); // G5
+    osc.frequency.setValueAtTime(587.33, now);
+    osc.frequency.setValueAtTime(783.99, now + 0.09);
     gain.gain.setValueAtTime(0.11, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
     osc.start(now);
@@ -137,6 +137,9 @@ function init() {
   const brandEl = document.getElementById('brandCartoon');
   if (brandEl) brandEl.innerHTML = renderCartoonSvg('sprout', 36);
 
+  const drawerEl = document.getElementById('drawerCartoon');
+  if (drawerEl) drawerEl.innerHTML = renderCartoonSvg('sprout', 38);
+
   const welcomeEl = document.getElementById('welcomeCartoon');
   if (welcomeEl) welcomeEl.innerHTML = renderCartoonSvg('hero', 84);
 
@@ -148,6 +151,7 @@ function init() {
 
   renderAll();
   renderQuickMoodGrid();
+  syncDrawerActiveState();
 }
 
 function acceptWelcome() {
@@ -160,9 +164,10 @@ function acceptWelcome() {
 function switchView(viewName) {
   playSound('tap');
   document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
-  document.getElementById(`view-${viewName}`).classList.add('active');
+  const targetSec = document.getElementById(`view-${viewName}`);
+  if (targetSec) targetSec.classList.add('active');
 
-  document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+  document.querySelectorAll('.nav-btn, .mobile-nav-btn, .drawer-nav-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.view === viewName);
   });
 
@@ -176,11 +181,47 @@ function openModal(id) {
     state.telemetry.calmModalOpenedCount += 1;
     saveState();
   }
-  document.getElementById(id).classList.add('open');
+  const el = document.getElementById(id);
+  if (el) el.classList.add('open');
 }
 
 function closeModal(id) {
-  document.getElementById(id).classList.remove('open');
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('open');
+}
+
+/* ==========================================================================
+   MENÚ LATERAL DESPLEGABLE (TELÉFONO · TRES RAYITAS)
+   ========================================================================== */
+
+function toggleMobileDrawer() {
+  playSound('tap');
+  const drawer = document.getElementById('mobileDrawer');
+  const backdrop = document.getElementById('mobileDrawerBackdrop');
+  if (!drawer || !backdrop) return;
+
+  const isOpen = drawer.classList.contains('open');
+  drawer.classList.toggle('open', !isOpen);
+  backdrop.classList.toggle('open', !isOpen);
+  syncDrawerActiveState();
+}
+
+function closeMobileDrawer() {
+  document.getElementById('mobileDrawer')?.classList.remove('open');
+  document.getElementById('mobileDrawerBackdrop')?.classList.remove('open');
+}
+
+function selectDrawerView(viewName) {
+  closeMobileDrawer();
+  switchView(viewName);
+  syncDrawerActiveState(viewName);
+}
+
+function syncDrawerActiveState(activeView) {
+  const current = activeView || document.querySelector('.view-section.active')?.id?.replace('view-', '') || 'learn';
+  document.querySelectorAll('.drawer-nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === current);
+  });
 }
 
 /* ==========================================================================
@@ -502,7 +543,6 @@ function startLesson(pathId, capsuleId, lessonId) {
     reviewDoneMap: {}
   };
 
-  // Pasos base: 0=Mood, 1=Match, 2=Scenario, 3=Gratitude, 4=Summary
   lessonSteps = ['mood', 'match', 'scenario', 'gratitude', 'summary'];
 
   document.getElementById('lessonOverlay').classList.add('open');
@@ -510,7 +550,6 @@ function startLesson(pathId, capsuleId, lessonId) {
 }
 
 function queueReviewStep(reviewKey) {
-  // Inserta el paso de repaso antes del resumen ('summary') si aún no está en cola
   const summaryIdx = lessonSteps.indexOf('summary');
   if (!lessonSteps.includes(reviewKey) && summaryIdx !== -1) {
     lessonSteps.splice(summaryIdx, 0, reviewKey);
@@ -824,41 +863,51 @@ function finalizeLessonPersistence() {
   });
 
   state.telemetry.lessonsCompletedCount += 1;
-  state.telemetry.totalSecondsSpent += elapsedSec;
+  state.telemetry.totalTimeSeconds += elapsedSec;
+  if (stepState.mood) {
+    state.telemetry.moodCounts[stepState.mood.id] = (state.telemetry.moodCounts[stepState.mood.id] || 0) + 1;
+  }
 
   saveState();
 }
 
 /* ==========================================================================
-   CHECK-IN DE BOLSILLO (20 SEGUNDOS)
+   CHECK-IN RÁPIDO Y DESCANSO CONSCIENTE
    ========================================================================== */
 
 function renderQuickMoodGrid() {
   const grid = document.getElementById('quickMoodGrid');
+  if (!grid) return;
   grid.innerHTML = MOOD_OPTIONS.map(m => `
-    <button class="choice-card ${selectedQuickMood?.id === m.id ? 'selected' : ''}" onclick="selectQuickMood('${m.id}')">
+    <button class="choice-card ${selectedQuickMood?.id === m.id ? 'selected' : ''}" onclick="pickQuickMood('${m.id}')">
       <span style="font-size:1.4rem;">${m.emoji}</span>
       <span>${m.label}</span>
     </button>
   `).join('');
 }
 
-function selectQuickMood(id) {
+function pickQuickMood(id) {
   playSound('tap');
   selectedQuickMood = MOOD_OPTIONS.find(m => m.id === id);
   renderQuickMoodGrid();
 }
 
-function fillQuickGratitude(text) {
+function fillQuickGratitude(txt) {
   playSound('tap');
-  document.getElementById('quickGratitudeInput').value = text;
+  document.getElementById('quickGratitudeInput').value = txt;
 }
 
 function saveQuickCheckin() {
-  const text = document.getElementById('quickGratitudeInput').value.trim();
-  if (!selectedQuickMood || text.length < 3) {
+  const input = document.getElementById('quickGratitudeInput');
+  const text = input.value.trim();
+  if (!selectedQuickMood) {
     playSound('gentle_miss');
-    alert('Elige primero cómo te sientes y escribe un detalle breve de gratitud.');
+    alert('Primero elige una emoción para validar cómo estás hoy.');
+    return;
+  }
+  if (text.length < 3) {
+    playSound('gentle_miss');
+    alert('Escribe un detalle breve de gratitud (al menos 3 letras).');
     return;
   }
 
@@ -870,64 +919,78 @@ function saveQuickCheckin() {
   state.journal.unshift({
     id: Date.now(),
     date: new Date().toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' }),
-    type: 'Check-in rápido',
+    type: 'Check-in 20s',
     mood: `${selectedQuickMood.emoji} ${selectedQuickMood.label}`,
     gratitude: text,
     durationSec: 20
   });
 
   state.telemetry.quickCheckinsCount += 1;
-  state.telemetry.totalSecondsSpent += 20;
+  state.telemetry.totalTimeSeconds += 20;
+  state.telemetry.moodCounts[selectedQuickMood.id] = (state.telemetry.moodCounts[selectedQuickMood.id] || 0) + 1;
   saveState();
 
+  input.value = '';
   selectedQuickMood = null;
-  document.getElementById('quickGratitudeInput').value = '';
   renderQuickMoodGrid();
   renderAll();
-  switchView('journal');
+  alert('🌿 Check-in guardado en tu bitácora privada (+5 CE).');
+}
+
+function logConsciousRest() {
+  playSound('chime');
+  const iso = todayISO();
+  if (!state.restDates.includes(iso)) state.restDates.push(iso);
+  state.telemetry.consciousRestCount += 1;
+  saveState();
+  renderAll();
+  alert('🌙 Día de descanso consciente registrado. Cuidar tu pausa también es parte del camino.');
 }
 
 /* ==========================================================================
-   BITÁCORA PRIVADA Y SERVICIO DE USO
+   BITÁCORA, VALIDACIÓN Y SERVICIO DE TELEMETRÍA
    ========================================================================== */
+
+function saveValidationFeedback() {
+  playSound('chime');
+  const feedback = {
+    date: new Date().toISOString(),
+    q1_guiltOrPressure: document.getElementById('valQ1').value,
+    q2_meaningfulLesson: document.getElementById('valQ2').value.trim(),
+    q3_realWorldTransfer: document.getElementById('valQ3').value
+  };
+  state.telemetry.validationFeedback.push(feedback);
+  saveState();
+  alert('🧪 ¡Gracias! Tu respuesta quedó guardada en el reporte de uso de este dispositivo.');
+}
 
 function renderJournalAndTelemetry() {
   const t = state.telemetry;
-  const mins = Math.max(1, Math.round(t.totalSecondsSpent / 60));
-  const totalCapsules = getAllCapsulesFlat().length;
+  const avgSec = t.lessonsCompletedCount > 0 ? Math.round(t.totalTimeSeconds / t.lessonsCompletedCount) : 0;
+  const goldCount = getAllCapsulesFlat().filter(c => isCapsuleGold(c)).length;
 
   document.getElementById('telemetryMetricsGrid').innerHTML = `
     <div class="metric-box">
-      <div class="metric-val">${state.completedLessons.length} / 105</div>
+      <div class="metric-val">${state.completedLessons.length}/105</div>
       <div class="metric-lbl">Lecciones completadas</div>
     </div>
     <div class="metric-box">
-      <div class="metric-val">${state.goldCapsules.length} / ${totalCapsules}</div>
+      <div class="metric-val">${goldCount}/21</div>
       <div class="metric-lbl">Cápsulas Doradas</div>
     </div>
     <div class="metric-box">
       <div class="metric-val">${t.reviewsCompletedCount}</div>
-      <div class="metric-lbl">Repasos realizados</div>
+      <div class="metric-lbl">Repasos guiados</div>
     </div>
     <div class="metric-box">
-      <div class="metric-val">${mins} min</div>
-      <div class="metric-lbl">Tiempo de presencia</div>
+      <div class="metric-val">${avgSec}s</div>
+      <div class="metric-lbl">Tiempo prom. / taller</div>
     </div>
   `;
 
-  if (t.validationFeedback) {
-    document.getElementById('valQ1').value = t.validationFeedback.q1;
-    document.getElementById('valQ2').value = t.validationFeedback.q2;
-    document.getElementById('valQ3').value = t.validationFeedback.q3;
-  }
-
   const list = document.getElementById('journalEntriesList');
-  if (state.journal.length === 0) {
-    list.innerHTML = `
-      <div class="journal-entry" style="color:var(--text-muted); font-weight:600;">
-        Aún no hay entradas registradas. Completa tu primera lección en <strong>Camino</strong> o haz un <strong>Check-in</strong> rápido.
-      </div>
-    `;
+  if (!state.journal.length) {
+    list.innerHTML = `<div class="journal-entry" style="color:var(--text-muted); font-weight:600;">Aún no hay entradas. Completa una lección o un Check-in para guardar tu primera reflexión.</div>`;
     return;
   }
 
@@ -942,52 +1005,99 @@ function renderJournalAndTelemetry() {
   `).join('');
 }
 
+function exportTelemetry(format) {
+  playSound('tap');
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    app: 'Yo Vivo en Gratitud (105 Lecciones · 21 Cápsulas Doradas)',
+    summary: {
+      cePoints: state.cePoints,
+      completedLessonsCount: state.completedLessons.length,
+      goldCapsulesCount: getAllCapsulesFlat().filter(c => isCapsuleGold(c)).length,
+      practicedDaysLast7: getLast7DaysPracticeCount()
+    },
+    telemetry: state.telemetry,
+    journalCount: state.journal.length,
+    journal: state.journal
+  };
+
+  if (format === 'json') {
+    downloadFile('yo-vivo-en-gratitud-uso.json', JSON.stringify(payload, null, 2), 'application/json');
+  } else {
+    const rows = [
+      ['fecha', 'tipo', 'emocion', 'gratitud', 'duracion_seg'],
+      ...state.journal.map(j => [
+        `"${(j.date || '').replace(/"/g, '""')}"`,
+        `"${(j.type || '').replace(/"/g, '""')}"`,
+        `"${(j.mood || '').replace(/"/g, '""')}"`,
+        `"${(j.gratitude || '').replace(/"/g, '""')}"`,
+        j.durationSec || 0
+      ])
+    ];
+    downloadFile('yo-vivo-en-gratitud-bitacora.csv', rows.map(r => r.join(',')).join('\n'), 'text/csv;charset=utf-8;');
+  }
+}
+
+function downloadFile(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 /* ==========================================================================
-   MOTOR DE RESPIRACIÓN GUIADA 4-4-6 (CONTENCIÓN)
+   RESPIRACIÓN GUIADA 4 · 4 · 6 (PAUSA Y CONTENCIÓN)
    ========================================================================== */
 
 function toggleBreathing() {
   playSound('tap');
   if (breathingRunning) {
     stopBreathing();
-    return;
+  } else {
+    startBreathing();
   }
+}
+
+function startBreathing() {
   breathingRunning = true;
-  document.getElementById('breathToggleBtn').textContent = 'Detener';
+  document.getElementById('breathToggleBtn').textContent = 'Detener respiración';
   runBreathCycle();
+  breathInterval = setInterval(runBreathCycle, 14000);
 }
 
 function runBreathCycle() {
-  if (!breathingRunning) return;
   const circle = document.getElementById('breathCircle');
+  if (!circle || !breathingRunning) return;
 
   circle.className = 'breath-circle inhale';
-  circle.textContent = 'Inhala suave (4s)';
+  circle.textContent = 'Inhala suavemente (4s)';
 
-  breathInterval = setTimeout(() => {
+  setTimeout(() => {
     if (!breathingRunning) return;
     circle.className = 'breath-circle hold';
-    circle.textContent = 'Sostén (4s)';
-
-    breathInterval = setTimeout(() => {
-      if (!breathingRunning) return;
-      circle.className = 'breath-circle exhale';
-      circle.textContent = 'Exhala largo (6s)';
-
-      breathInterval = setTimeout(() => {
-        if (breathingRunning) runBreathCycle();
-      }, 6000);
-    }, 4000);
+    circle.textContent = 'Sostén con calma (4s)';
   }, 4000);
+
+  setTimeout(() => {
+    if (!breathingRunning) return;
+    circle.className = 'breath-circle exhale';
+    circle.textContent = 'Exhala despacio (6s)';
+  }, 8000);
 }
 
 function stopBreathing() {
   breathingRunning = false;
-  clearTimeout(breathInterval);
+  clearInterval(breathInterval);
   const circle = document.getElementById('breathCircle');
-  circle.className = 'breath-circle';
-  circle.textContent = 'Toca iniciar';
-  document.getElementById('breathToggleBtn').textContent = 'Iniciar respiración';
+  const btn = document.getElementById('breathToggleBtn');
+  if (circle) {
+    circle.className = 'breath-circle';
+    circle.textContent = 'Pausa lista';
+  }
+  if (btn) btn.textContent = 'Iniciar respiración';
 }
 
 function stopBreathAndClose() {
@@ -995,5 +1105,4 @@ function stopBreathAndClose() {
   closeModal('calmModal');
 }
 
-// Iniciar aplicación
-init();
+document.addEventListener('DOMContentLoaded', init);
