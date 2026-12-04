@@ -7,33 +7,45 @@
   --text: #2D3134;
   --text-muted: #6C747B;
 
-  /* Unidad 1 - Salvia / Bosque */
+  /* Camino 1 - Salvia / Bosque */
   --u1-main: #4E9A68;
   --u1-dark: #38774E;
   --u1-light: #E8F5EC;
 
-  /* Unidad 2 - Ámbar / Gratitud */
+  /* Camino 2 - Ámbar / Gratitud */
   --u2-main: #E08E26;
   --u2-dark: #B56E14;
   --u2-light: #FDF3E2;
 
-  /* Unidad 3 - Azul Sereno */
+  /* Camino 3 - Azul Sereno */
   --u3-main: #3E82B8;
   --u3-dark: #2A618E;
   --u3-light: #E8F2FA;
 
-  /* Unidad 4 - Terracota / Vínculos */
+  /* Camino 4 - Terracota / Vínculos */
   --u4-main: #D66454;
   --u4-dark: #A94638;
   --u4-light: #FCECE9;
 
-  /* Unidad 5 - Lavanda / Brújula */
+  /* Camino 5 - Lavanda / Propósito */
   --u5-main: #7E68AF;
   --u5-dark: #5D4A8A;
   --u5-light: #F0ECF8;
 
+  /* Camino 6 - Esmeralda / Abundancia Real */
+  --u6-main: #2E9E8B;
+  --u6-dark: #1F7466;
+  --u6-light: #E4F6F3;
+
+  /* Camino 7 - Coral Dorado / Legado */
+  --u7-main: #C96A3B;
+  --u7-dark: #9B4C25;
+  --u7-light: #FDEFE8;
+
   --gold: #F5B82E;
-  --gold-dark: #C88F12;
+  --gold-bright: #FFD24C;
+  --gold-dark: #C2860A;
+  --gold-light: #FFF7DC;
   --radius-lg: 22px;
   --radius-md: 16px;
   --radius-sm: 12px;
@@ -63,17 +75,49 @@ button {
   color: inherit;
 }
 
+/* ANIMACIONES DE CARICATURA Y MOVIMIENTO */
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+
+@keyframes blinkEye {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 184, 46, 0.45); }
+  50% { box-shadow: 0 0 0 12px rgba(245, 184, 46, 0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.93) translateY(-6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.cartoon-float {
+  animation: floatGentle 3.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
 /* LAYOUT RESPONSIVO ESTILO DUOLINGO */
 .app-shell {
   display: flex;
   min-height: 100vh;
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
 /* BARRA LATERAL DESKTOP */
 .sidebar {
-  width: 250px;
+  width: 256px;
   border-right: 2px solid var(--border);
   padding: 24px 16px;
   display: flex;
@@ -90,22 +134,22 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 4px 12px 20px;
-  font-size: 1.45rem;
+  padding: 4px 8px 20px;
+  font-size: 1.25rem;
   font-weight: 900;
   color: var(--u1-main);
   letter-spacing: -0.02em;
 }
 
 .brand-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
   background: var(--u1-light);
   border: 2px solid var(--u1-main);
   display: grid;
   place-items: center;
-  font-size: 1.25rem;
+  flex-shrink: 0;
 }
 
 .nav-btn {
@@ -115,7 +159,7 @@ button {
   padding: 13px 16px;
   border-radius: var(--radius-md);
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-muted);
@@ -134,7 +178,7 @@ button {
 }
 
 .nav-btn span.ico {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   width: 28px;
   text-align: center;
 }
@@ -193,7 +237,7 @@ button {
   height: fit-content;
 }
 
-/* TOPBAR MÓVIL Y MÉTRICAS SUPERIORES */
+/* TOPBAR Y MÉTRICAS SUPERIORES */
 .top-stats-bar {
   position: sticky;
   top: 0;
@@ -204,33 +248,33 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  border-bottom: 2px solid transparent;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .stat-pill {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
+  gap: 5px;
+  padding: 7px 11px;
   border-radius: 99px;
   background: var(--surface);
   border: 2px solid var(--border);
   font-weight: 800;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: var(--text);
+  transition: transform 0.1s ease, background 0.15s ease;
 }
 
-.stat-pill.unit-selector {
-  cursor: pointer;
-  transition: background 0.15s;
+.stat-pill:active {
+  transform: scale(0.96);
 }
 
 .stat-pill.unit-selector:hover {
   background: var(--surface-soft);
 }
 
-/* BANNER DE UNIDAD ESTILO DUOLINGO */
+/* BANNER DE CAMINO */
 .unit-banner {
   border-radius: var(--radius-lg);
   padding: 20px 22px;
@@ -240,18 +284,18 @@ button {
   justify-content: space-between;
   gap: 14px;
   margin-top: 8px;
-  margin-bottom: 28px;
+  margin-bottom: 26px;
   box-shadow: 0 5px 0 var(--unit-dark, var(--u1-dark));
   background: var(--unit-main, var(--u1-main));
   transition: background 0.3s ease;
 }
 
 .unit-banner-kicker {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  opacity: 0.9;
+  opacity: 0.92;
   margin-bottom: 2px;
 }
 
@@ -262,14 +306,14 @@ button {
 }
 
 .unit-banner-sub {
-  font-size: 0.88rem;
-  opacity: 0.92;
+  font-size: 0.86rem;
+  opacity: 0.94;
   margin-top: 4px;
   font-weight: 600;
 }
 
 .guide-btn {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.2);
   border: 2px solid rgba(255, 255, 255, 0.45);
   border-bottom-width: 4px;
   color: #FFF;
@@ -289,12 +333,12 @@ button {
   border-bottom-width: 2px;
 }
 
-/* CAMINO SERPENTEANTE DE NODOS (ESTILO DUOLINGO) */
+/* CAMINO DE CÁPSULAS (CADA CÁPSULA = 5 LECCIONES → DORADA) */
 .path-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12px 0 36px;
+  padding: 10px 0 36px;
   position: relative;
 }
 
@@ -303,7 +347,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 34px;
+  margin-bottom: 36px;
   transition: transform 0.25s ease;
 }
 
@@ -316,11 +360,11 @@ button {
   padding: 6px 14px;
   border-radius: 12px;
   font-weight: 900;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   box-shadow: 0 3px 0 var(--border);
-  animation: bounceFloat 2s infinite ease-in-out;
+  animation: floatGentle 2s infinite ease-in-out;
   white-space: nowrap;
   z-index: 5;
 }
@@ -338,14 +382,9 @@ button {
   border-bottom: 2px solid var(--border);
 }
 
-@keyframes bounceFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
 .node-ring {
-  width: 92px;
-  height: 92px;
+  width: 98px;
+  height: 98px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -353,16 +392,21 @@ button {
 }
 
 .node-ring.current {
-  border: 5px solid rgba(78, 154, 104, 0.25);
+  border: 5px solid rgba(78, 154, 104, 0.28);
+}
+
+.node-ring.gold-ring {
+  border: 5px solid rgba(245, 184, 46, 0.45);
+  animation: goldPulse 2.4s infinite;
 }
 
 .node-btn {
-  width: 74px;
-  height: 68px;
+  width: 78px;
+  height: 72px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 1.75rem;
+  font-size: 1.8rem;
   position: relative;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
   user-select: none;
@@ -374,9 +418,9 @@ button {
   box-shadow: 0 7px 0 var(--unit-dark, var(--u1-dark));
 }
 
-.node-btn.completed {
-  background: var(--gold);
-  color: #5A3E00;
+.node-btn.gold {
+  background: linear-gradient(145deg, var(--gold-bright), var(--gold));
+  color: #4D3300;
   box-shadow: 0 7px 0 var(--gold-dark);
 }
 
@@ -384,61 +428,115 @@ button {
   background: #E5E2DC;
   color: #A49F96;
   box-shadow: 0 7px 0 #C9C4BA;
-  cursor: pointer;
 }
 
 .node-btn:active {
   transform: translateY(5px);
-  box-shadow: 0 2px 0 rgba(0,0,0,0.2) !important;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2) !important;
 }
 
-.node-badge-check {
+.node-crown-badge {
   position: absolute;
-  bottom: -2px;
-  right: -2px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #FFF;
+  top: -8px;
+  right: -6px;
+  background: var(--gold-light);
   color: var(--gold-dark);
-  font-size: 0.78rem;
-  font-weight: 900;
-  display: grid;
-  place-items: center;
   border: 2px solid var(--gold-dark);
+  border-radius: 99px;
+  padding: 1px 6px;
+  font-size: 0.72rem;
+  font-weight: 900;
 }
 
-/* POPOVER FLOTANTE AL TOCAR NODO */
+.node-sublabel {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text);
+  text-align: center;
+  max-width: 175px;
+}
+
+.node-mini-progress {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 99px;
+}
+
+.node-mini-progress.is-gold {
+  background: var(--gold-light);
+  border-color: var(--gold);
+  color: var(--gold-dark);
+}
+
+/* POPOVER DE CÁPSULA CON SUS 5 LECCIONES */
 .node-popover {
   margin-top: 14px;
-  width: 280px;
+  width: 310px;
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 18px;
-  box-shadow: 0 8px 24px rgba(45, 49, 52, 0.12);
+  box-shadow: 0 10px 26px rgba(45, 49, 52, 0.14);
   text-align: left;
-  z-index: 10;
+  z-index: 12;
   animation: popIn 0.18s ease-out;
-}
-
-@keyframes popIn {
-  from { opacity: 0; transform: scale(0.94) translateY(-6px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .popover-title {
   font-weight: 900;
   font-size: 1.05rem;
   margin-bottom: 4px;
-  color: var(--text);
 }
 
 .popover-meta {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.lesson-chip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
   margin-bottom: 14px;
-  font-weight: 600;
+}
+
+.lesson-item-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  font-size: 0.83rem;
+  font-weight: 800;
+  text-align: left;
+  transition: all 0.14s ease;
+}
+
+.lesson-item-btn:hover:not(:disabled) {
+  background: var(--surface-soft);
+  border-color: var(--border-dark);
+}
+
+.lesson-item-btn.done {
+  background: var(--gold-light);
+  border-color: var(--gold);
+  color: #5D4100;
+}
+
+.lesson-item-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* BOTÓN 3D PRINCIPAL */
@@ -447,7 +545,7 @@ button {
   padding: 13px 18px;
   border-radius: var(--radius-md);
   font-weight: 900;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   text-align: center;
@@ -467,8 +565,8 @@ button {
 }
 
 .btn-3d.gold {
-  background: var(--gold);
-  color: #4D3500;
+  background: linear-gradient(145deg, var(--gold-bright), var(--gold));
+  color: #4D3300;
   box-shadow: 0 4px 0 var(--gold-dark);
 }
 
@@ -487,7 +585,7 @@ button {
   transform: none;
 }
 
-/* PERSONAJE GUÍA EN EL CAMINO */
+/* TARJETA DE PERSONAJE CARICATURA EN EL CAMINO */
 .mascot-card {
   display: flex;
   align-items: center;
@@ -496,27 +594,15 @@ button {
   border: 2px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 14px 16px;
-  margin: 8px 0 28px;
+  margin: 4px 0 30px;
   width: 100%;
-  max-width: 430px;
-}
-
-.mascot-avatar {
-  width: 54px;
-  height: 54px;
-  border-radius: 18px;
-  background: var(--u1-light);
-  border: 2px solid #B9DEC5;
-  display: grid;
-  place-items: center;
-  font-size: 1.85rem;
-  flex-shrink: 0;
+  max-width: 450px;
 }
 
 .mascot-text {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* TARJETAS DEL PANEL DERECHO */
@@ -567,7 +653,7 @@ button {
   border-color: #B2D4EE;
 }
 
-/* REPRODUCTOR DE LECCIÓN FULLSCREEN ESTILO DUOLINGO */
+/* REPRODUCTOR DE LECCIÓN FULLSCREEN */
 .lesson-overlay {
   position: fixed;
   inset: 0;
@@ -585,10 +671,10 @@ button {
   max-width: 760px;
   width: 100%;
   margin: 0 auto;
-  padding: 18px 20px;
+  padding: 16px 20px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .close-lesson-btn {
@@ -616,10 +702,14 @@ button {
 
 .progress-fill {
   height: 100%;
-  width: 20%;
+  width: 25%;
   background: var(--unit-main, var(--u1-main));
   border-radius: 99px;
   transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.progress-fill.gold-bar {
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
 }
 
 .lesson-body {
@@ -628,14 +718,29 @@ button {
   max-width: 640px;
   width: 100%;
   margin: 0 auto;
-  padding: 10px 20px 30px;
+  padding: 8px 20px 30px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
+.review-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FDF3E2;
+  border: 1.5px solid #E8BD6E;
+  color: #9A5B08;
+  font-size: 0.76rem;
+  font-weight: 900;
+  padding: 4px 10px;
+  border-radius: 99px;
+  margin-bottom: 8px;
+  width: fit-content;
+}
+
 .step-kicker {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -644,18 +749,18 @@ button {
 }
 
 .step-question {
-  font-size: 1.42rem;
+  font-size: 1.36rem;
   font-weight: 900;
   line-height: 1.3;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
-/* OPCIONES DE SELECCIÓN */
+/* OPCIONES Y EJERCICIOS */
 .mood-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 11px;
+  margin-bottom: 16px;
 }
 
 .choice-card {
@@ -663,10 +768,10 @@ button {
   border: 2px solid var(--border);
   border-bottom-width: 4px;
   border-radius: var(--radius-md);
-  padding: 15px 16px;
+  padding: 14px 15px;
   text-align: left;
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   transition: all 0.14s ease;
   display: flex;
   align-items: center;
@@ -696,12 +801,6 @@ button {
   background: #FDF4E7;
 }
 
-@keyframes gentleShake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
-}
-
 .match-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -712,11 +811,11 @@ button {
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 16px 18px;
-  margin-bottom: 16px;
+  padding: 15px 17px;
+  margin-bottom: 14px;
   display: flex;
   gap: 12px;
-  align-items: flex-start;
+  align-items: center;
   font-weight: 700;
 }
 
@@ -728,7 +827,7 @@ button {
 }
 
 .gratitude-prompt {
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 700;
   margin-bottom: 12px;
   line-height: 1.6;
@@ -745,12 +844,12 @@ button {
 
 .text-input-area {
   width: 100%;
-  min-height: 86px;
+  min-height: 84px;
   border: 2px solid var(--border);
   border-radius: var(--radius-md);
   padding: 12px 14px;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 600;
   color: var(--text);
   background: var(--bg);
@@ -785,11 +884,11 @@ button {
   border-color: var(--u1-main);
 }
 
-/* PANEL INFERIOR DE RETROALIMENTACIÓN (INSIGHT PSICOLÓGICO) */
+/* PANEL INFERIOR DE RETROALIMENTACIÓN */
 .lesson-footer {
   border-top: 2px solid var(--border);
   background: var(--surface);
-  padding: 18px 20px;
+  padding: 16px 20px;
   transition: background 0.2s ease;
 }
 
@@ -818,12 +917,9 @@ button {
 
 .insight-title {
   font-weight: 900;
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--u1-dark);
   margin-bottom: 3px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
 
 .gentle-active .insight-title {
@@ -831,12 +927,12 @@ button {
 }
 
 .insight-text {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text);
 }
 
-/* VISTAS SECUNDARIAS (UNIDADES, DIARIO, BITÁCORA Y USO) */
+/* VISTAS SECUNDARIAS */
 .view-section {
   display: none;
   padding-top: 12px;
@@ -898,7 +994,7 @@ button {
   margin-bottom: 10px;
 }
 
-/* MODALES (BIENVENIDA, GUÍA, CONTENCIÓN) */
+/* MODALES */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -924,7 +1020,8 @@ button {
   max-height: 90vh;
   overflow-y: auto;
   padding: 24px;
-  box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  animation: popIn 0.2s ease-out;
 }
 
 .breath-circle {
@@ -1004,5 +1101,5 @@ button {
   .main-area { padding: 0 14px 96px; }
   .match-columns { grid-template-columns: 1fr; }
   .footer-inner { flex-direction: column; align-items: stretch; }
-  .step-question { font-size: 1.24rem; }
+  .step-question { font-size: 1.22rem; }
 }
