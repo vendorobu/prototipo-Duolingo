@@ -1431,13 +1431,11 @@ const PATH_DEFINITIONS = [
               { text: 'Ignorarlo hasta que duela mucho.', adaptive: false, feedback: 'Escuchar a tiempo evita dolores mayores. Repasemos al final.' }
             ],
             gratitudeSuggestions: ['mi cuerpo y su capacidad de sostenerme', 'cuidarme con respeto', 'este momento de bienestar'],
-            bridgeAction: 'Sigue con la última cápsula del Camino 4 cuando gustes.'
+           bridgeAction: 'Sigue con la última cápsula del Camino 4 cuando gustes.'
           }
         ]
-      }
-    ]
-  }
-{
+      },
+      {
         id: 'cap-4-3',
         icon: '🌻',
         title: 'Gratitud en el Entorno Cotidiano',
