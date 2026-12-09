@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yo Vivo en Gratitud — Escuela de Bienestar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- CAPA DE CONFETI Y NOTIFICACIONES -->
+  <div id="confetti-layer" class="confetti-layer"></div>
+  <div id="toast-banner" class="toast-banner"></div>
+
+  <!-- 1. PANTALLA DE INGRESO / REGISTRO -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-box">
+      <div class="soli-wrap" id="auth-soli"></div>
+      <div class="brand-logo-auth-wrap">
+        <img data-logo="completoOscuro" alt="Yo Vivo en Gratitud" class="brand-logo-auth" />
+        <span class="brand-logo-sm logo-fallback" style="display:none;">☀️</span>
+      </div>
+      <span class="tag">ESCUELA DE BIENESTAR</span>
+      <h1 class="auth-title">Yo Vivo en Gratitud</h1>
+      <p class="auth-sub">Aprende a vivir mejor, un pequeño hábito de gratitud a la vez.</p>
+
+      <div class="auth-form">
+        <label class="field-label" for="login-name">Tu nombre completo</label>
+        <input type="text" id="login-name" placeholder="Ej: Camila Restrepo" />
+
+        <label class="field-label" for="login-email" style="margin-top:12px;">Tu correo electrónico</label>
+        <input type="email" id="login-email" placeholder="Ej: camila@correo.com" />
+
+        <label class="field-label" style="margin-top:14px;">Tu meta diaria de bienestar</label>
+        <div class="goal-row">
+          <button type="button" class="goal-btn active" data-goal="5 min" onclick="selectDailyGoal(this)">
+            <strong>5 min</strong><span>Relajado</span>
+          </button>
+          <button type="button" class="goal-btn" data-goal="10 min" onclick="selectDailyGoal(this)">
+            <strong>10 min</strong><span>Constante</span>
+          </button>
+          <button type="button" class="goal-btn" data-goal="15 min" onclick="selectDailyGoal(this)">
+            <strong>15 min</strong><span>Intenso</span>
+          </button>
+        </div>
+
+        <div id="auth-error" class="error-msg"></div>
+
+        <button type="button" id="btn-enter-app" class="btn-3d btn-yellow" style="margin-top:18px;">
+          🚀 EMPEZAR MI CAMINO
+        </button>
+      </div>
+
+      <p class="auth-footer">yovivoengratitud.com • WhatsApp +57 305 398 9707</p>
+    </div>
+  </section>
+
+  <!-- 2. APLICACIÓN PRINCIPAL ESTILO DUOLINGO -->
+  <div id="main-app" class="duo-shell hidden">
+
+    <!-- BARRA LATERAL IZQUIERDA (ESCRITORIO) -->
+    <aside class="duo-sidebar">
+      <div class="sidebar-brand">
+        <img data-logo="completoOscuro" alt="Yo Vivo en Gratitud" class="brand-logo-sidebar" />
+        <div class="brand-logo-sm logo-fallback" style="display:none;">☀️</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="side-btn active" data-tab="hoy" onclick="switchTab('hoy')">
+          <span class="nav-ico">☀️</span><span>MI DÍA</span>
+        </button>
+        <button type="button" class="side-btn" data-tab="universos" onclick="switchTab('universos')">
+          <span class="nav-ico">🗺️</span><span>APRENDER</span>
+        </button>
+        <button type="button" class="side-btn" data-tab="diario" onclick="switchTab('diario')">
+          <span class="nav-ico">📖</span><span>MI DIARIO</span>
+        </button>
+        <button type="button" class="side-btn" data-tab="biblioteca" onclick="switchTab('biblioteca')">
+          <span class="nav-ico">🔮</span><span>BIBLIOTECA</span>
+        </button>
+        <button type="button" class="side-btn" data-tab="progreso" onclick="switchTab('progreso')">
+          <span class="nav-ico">🏆</span><span>PROGRESO</span>
+        </button>
+        <button type="button" class="side-btn" data-tab="admin" onclick="switchTab('admin')">
+          <span class="nav-ico">⚙️</span><span>ADMIN</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn-3d btn-outline sound-toggle-btn" style="padding:10px; font-size:13px; margin-bottom:8px;" onclick="toggleSoundEffects()">
+          🔊 Sonidos: ON
+        </button>
+        <button type="button" class="btn-3d btn-dark" style="padding:10px; font-size:13px;" onclick="logoutUser()">
+          👤 Cambiar usuario
+        </button>
+      </div>
+    </aside>
+
+    <!-- ENCABEZADO MÓVIL -->
+    <header class="mobile-topbar">
+      <div class="brand-title">
+        <img data-logo="isotipoOscuro" alt="Yo Vivo en Gratitud" class="brand-logo-mobile" />
+        <div class="brand-logo-sm logo-fallback" style="display:none;">☀️</div>
+        <div>
+          <div class="font-display" style="font-size:14px; line-height:1.1;">Yo Vivo en Gratitud</div>
+          <div style="font-size:11px; font-weight:700;">Hola, <span class="js-user-firstname">Usuario</span></div>
+        </div>
+      </div>
+      <div class="stats-pill-group">
+        <div class="stat-pill">🔥 <span class="js-stat-streak">0</span></div>
+        <div class="stat-pill">⭐ <span class="js-stat-points">0</span></div>
+        <button type="button" class="stat-pill icon-pill sound-toggle-btn" onclick="toggleSoundEffects()" title="Sonidos">🔊</button>
+        <button type="button" class="stat-pill icon-pill dark-pill" onclick="logoutUser()" title="Salir">👤</button>
+      </div>
+    </header>
+
+    <!-- COLUMNA CENTRAL DE CONTENIDO -->
+    <main class="duo-main">
+
+      <!-- VISTA 1: MI DÍA DE GRATITUD -->
+      <section id="view-hoy">
+        <div class="card card-yellow hero-quote-card">
+          <div class="row-between">
+            <span class="tag">✨ AFIRMACIÓN DEL DÍA</span>
+            <span class="level-chip">🏅 <span class="js-stat-level">Explorador</span></span>
+          </div>
+          <h2 id="daily-quote-text" class="quote-headline">
+            "Hoy elijo mirar lo bueno que ya habita en mi vida y agradecer cada pequeño paso."
+          </h2>
+          <div class="quote-actions">
+            <button type="button" class="btn-3d btn-outline" style="padding:10px 14px; font-size:13px;" onclick="shareQuote()">
+              📲 Compartir en WhatsApp
+            </button>
+            <button type="button" id="btn-fav-quote" class="btn-3d btn-white" style="padding:10px 14px; font-size:13px;" onclick="toggleFavoriteQuote()">
+              💛 Guardar frase
+            </button>
+          </div>
+        </div>
+
+        <!-- ACCESO RÁPIDO A LA SIGUIENTE LECCIÓN TIPO DUOLINGO -->
+        <div id="next-lesson-banner" class="card next-lesson-card"></div>
+
+        <!-- PREGUNTA DIARIA: HOY AGRADEZCO POR... -->
+        <div class="card">
+          <div class="row-between">
+            <h3 class="section-h3">💛 Hoy agradezco por...</h3>
+            <span class="xp-badge">+20 XP</span>
+          </div>
+          <p class="muted-sub">Elige cómo te sientes y guarda tu agradecimiento en tu diario personal.</p>
+
+          <div class="mood-row" id="mood-selector">
+            <button type="button" class="mood-btn active" data-mood="😊 Radiante" onclick="selectMood(this)"><span>😊</span>Radiante</button>
+            <button type="button" class="mood-btn" data-mood="😌 En calma" onclick="selectMood(this)"><span>😌</span>Calma</button>
+            <button type="button" class="mood-btn" data-mood="🤔 Reflexivo" onclick="selectMood(this)"><span>🤔</span>Reflexivo</button>
+            <button type="button" class="mood-btn" data-mood="😔 Sensible" onclick="selectMood(this)"><span>😔</span>Sensible</button>
+          </div>
+
+          <textarea id="journal-input" rows="3" placeholder="Escribe 1 o 3 cosas buenas que agradeces hoy..."></textarea>
+          <button type="button" class="btn-3d btn-yellow" style="margin-top:12px;" onclick="saveJournalEntry()">
+            ✨ GUARDAR EN MI DIARIO (+20 XP)
+          </button>
+        </div>
+
+        <!-- RETO DESTACADO DE HOY -->
+        <div class="card card-challenge" id="daily-challenge-card"></div>
+
+        <!-- MISIONES DIARIAS -->
+        <div class="card">
+          <div class="row-between" style="margin-bottom:12px;">
+            <h3 class="section-h3">🎯 Misiones de Hoy</h3>
+            <span class="tag" id="missions-progress-tag">0/3</span>
+          </div>
+          <div id="missions-list"></div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: APRENDER (RUTA ESTILO DUOLINGO) -->
+      <section id="view-universos" class="hidden">
+        <div class="universe-tabs" id="universe-tabs"></div>
+
+        <!-- BANNER DE UNIDAD ESTILO DUOLINGO -->
+        <div id="unit-banner" class="unit-banner">
+          <div>
+            <div class="unit-kicker" id="universe-progress-text">UNIDAD 1 • 0% COMPLETADO</div>
+            <h2 id="universe-title" class="unit-title">Universo de Gratitud</h2>
+            <p id="universe-desc" class="unit-desc"></p>
+          </div>
+          <button type="button" class="btn-3d btn-guide" onclick="openUniverseGuide()">
+            📖 GUÍA
+          </button>
+        </div>
+
+        <!-- CAMINO SERPENTEANTE -->
+        <div class="path-board">
+          <div class="path-container" id="duolingo-path"></div>
+        </div>
+      </section>
+
+      <!-- VISTA 3: MI DIARIO DE GRATITUD -->
+      <section id="view-diario" class="hidden">
+        <div class="card card-yellow">
+          <h2 class="section-h2">📖 Mi Diario de Gratitud</h2>
+          <p class="muted-sub">Recuerdos y reflexiones privadas de <strong id="diary-owner-name"></strong>.</p>
+          <div id="diary-month-summary" class="diary-summary-box"></div>
+        </div>
+
+        <div class="filter-bar">
+          <span style="font-size:13px; font-weight:800;">Filtrar por emoción:</span>
+          <select id="diary-filter-mood" onchange="renderJournal()">
+            <option value="all">Todas las emociones</option>
+            <option value="😊 Radiante">😊 Radiante</option>
+            <option value="😌 En calma">😌 En calma</option>
+            <option value="🤔 Reflexivo">🤔 Reflexivo</option>
+            <option value="😔 Sensible">😔 Sensible</option>
+          </select>
+        </div>
+
+        <div id="journal-history-list"></div>
+      </section>
+
+      <!-- VISTA 4: BIBLIOTECA Y ORÁCULO -->
+      <section id="view-biblioteca" class="hidden">
+        <!-- ORÁCULO INTERACTIVO -->
+        <div class="card card-yellow" style="text-align:center;">
+          <span class="tag">🔮 ORÁCULO DE GRATITUD</span>
+          <h2 class="section-h2" style="margin-top:8px;">Tu carta para hoy</h2>
+          <p class="muted-sub" style="margin-bottom:14px;">Toca el botón para recibir un mensaje inspirador (+5 XP).</p>
+          <div id="oracle-card-box" class="oracle-card">
+            <div class="oracle-stars">✨ ☀️ ✨</div>
+            <div id="oracle-card-result">"Todo lo que agradeces con el corazón se multiplica en tu vida."</div>
+          </div>
+          <button type="button" class="btn-3d btn-yellow" onclick="drawOracleCard()">✨ SACAR NUEVA CARTA</button>
+        </div>
+
+        <!-- RESPIRACIÓN GUIADA Y AUDIO 432Hz -->
+        <div class="card">
+          <h3 class="section-h3">🌬️ Pausa de Calma y Respiración</h3>
+          <p class="muted-sub">Sigue el círculo (4s inhalar • 4s sostener • 6s exhalar) y activa el sonido relajante 432 Hz.</p>
+
+          <div class="breath-widget">
+            <div id="breath-circle" class="breath-circle">
+              <span id="breath-status">Listo</span>
+            </div>
+            <div class="breath-controls">
+              <button type="button" id="breath-toggle-btn" class="btn-3d btn-green" onclick="toggleBreathingGuide()">
+                ▶️ Iniciar respiración
+              </button>
+              <button type="button" id="audio-toggle-btn" class="btn-3d btn-dark" onclick="toggleCalmAudio()">
+                🎧 Frecuencia 432Hz
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BIBLIOTECA DE CONTENIDOS -->
+        <div class="card">
+          <h3 class="section-h3" style="margin-bottom:10px;">📚 Biblioteca de Bienestar</h3>
+          <div class="universe-tabs" id="library-filter-tabs" style="margin-bottom:12px;"></div>
+          <div id="library-resources-list"></div>
+        </div>
+
+        <!-- TIENDA -->
+        <div class="card">
+          <h3 class="section-h3" style="margin-bottom:10px;">🛍️ Herramientas Yo Vivo en Gratitud</h3>
+          <div id="store-products-list"></div>
+        </div>
+      </section>
+
+      <!-- VISTA 5: MI PROGRESO E INSIGNIAS -->
+      <section id="view-progreso" class="hidden">
+        <div class="card card-yellow profile-hero">
+          <div id="profile-soli" class="soli-wrap-sm"></div>
+          <h2 id="profile-name" class="section-h2">Usuario</h2>
+          <p id="profile-email" class="muted-sub"></p>
+          <div style="margin-top:8px;">
+            <span class="tag" id="profile-level-tag">Nivel: Explorador (0 XP)</span>
+          </div>
+          <div class="level-bar-wrap">
+            <div class="duo-bar-track">
+              <div id="level-progress-fill" class="duo-bar-fill" style="width:0%"></div>
+            </div>
+            <div id="level-progress-label" class="level-bar-text">0 / 25 XP para Aprendiz</div>
+          </div>
+        </div>
+
+        <!-- CALENDARIO DE CONSTANCIA SIN CULPA -->
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <h3 class="section-h3">🔥 Tu Constancia Semanal</h3>
+            <span class="tag">Constancia, no perfección</span>
+          </div>
+          <div id="weekly-calendar" class="weekly-calendar"></div>
+        </div>
+
+        <!-- ESTADÍSTICAS -->
+        <div id="stats-grid" class="stats-grid"></div>
+
+        <!-- AVANCE POR UNIVERSO -->
+        <div class="card">
+          <h3 class="section-h3" style="margin-bottom:12px;">🗺️ Avance en Universos</h3>
+          <div id="universes-progress-list"></div>
+        </div>
+
+        <!-- INSIGNIAS -->
+        <div class="card">
+          <h3 class="section-h3" style="margin-bottom:12px;">🏅 Tus Insignias</h3>
+          <div id="badges-grid" class="badges-grid"></div>
+        </div>
+      </section>
+
+      <!-- VISTA 6: ADMINISTRADOR DE CONTENIDOS -->
+      <section id="view-admin" class="hidden">
+        <div class="card card-yellow">
+          <span class="tag">⚙️ PANEL ADMINISTRADOR</span>
+          <h2 class="section-h2" style="margin-top:6px;">Gestiona Yo Vivo en Gratitud</h2>
+          <p class="muted-sub">Agrega o actualiza contenido sin tocar código. Todo se refleja al instante en la app.</p>
+        </div>
+
+        <!-- 1. FRASE DEL DÍA -->
+        <div class="card">
+          <h3 class="section-h3">1. Cambiar Frase del Día</h3>
+          <input type="text" id="admin-new-quote" placeholder="Escribe una nueva afirmación diaria..." />
+          <button type="button" class="btn-3d btn-yellow" style="margin-top:10px;" onclick="adminUpdateQuote()">
+            ✨ Publicar Frase del Día
+          </button>
+        </div>
+
+        <!-- 2. AGREGAR MISIÓN DIARIA -->
+        <div class="card">
+          <h3 class="section-h3">2. Agregar Nueva Misión Diaria</h3>
+          <input type="text" id="admin-m-title" placeholder="Título (ej: Caminata consciente)" />
+          <input type="text" id="admin-m-desc" placeholder="Descripción corta..." />
+          <div class="two-col">
+            <input type="text" id="admin-m-time" placeholder="Tiempo (ej: 5 min)" />
+            <input type="number" id="admin-m-pts" placeholder="Puntos XP (ej: 20)" value="20" />
+          </div>
+          <button type="button" class="btn-3d btn-green" style="margin-top:10px;" onclick="adminAddMission()">
+            ➕ Agregar Misión
+          </button>
+          <div id="admin-missions-manage" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- 3. AGREGAR RECURSO A BIBLIOTECA -->
+        <div class="card">
+          <h3 class="section-h3">3. Subir Recurso a la Biblioteca</h3>
+          <select id="admin-res-cat">
+            <option value="Blog">📝 Blog / Artículo</option>
+            <option value="Audio">🎧 Audio / Meditación</option>
+            <option value="Playlist">🎵 Música / Playlist</option>
+            <option value="Video">🎬 Video / Podcast</option>
+          </select>
+          <input type="text" id="admin-res-title" placeholder="Título del recurso..." />
+          <input type="text" id="admin-res-desc" placeholder="Descripción breve o contenido..." />
+          <input type="url" id="admin-res-url" placeholder="Enlace opcional (Spotify, YouTube, web...)" />
+          <button type="button" class="btn-3d btn-dark" style="margin-top:10px;" onclick="adminAddResource()">
+            ➕ Publicar en Biblioteca
+          </button>
+          <div id="admin-resources-manage" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- 4. AGREGAR CARTA AL ORÁCULO -->
+        <div class="card">
+          <h3 class="section-h3">4. Agregar Carta al Oráculo</h3>
+          <input type="text" id="admin-oracle-text" placeholder="Escribe un nuevo mensaje para el oráculo..." />
+          <button type="button" class="btn-3d btn-yellow" style="margin-top:10px;" onclick="adminAddOracleCard()">
+            🔮 Añadir al Oráculo
+          </button>
+        </div>
+
+        <!-- 5. USUARIOS REGISTRADOS -->
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <h3 class="section-h3">5. Usuarios Registrados</h3>
+            <button type="button" class="tag" style="border:none; cursor:pointer;" onclick="adminResetDemo()">♻️ Restablecer demo</button>
+          </div>
+          <div id="admin-users-table"></div>
+        </div>
+
+        <div class="footer-brand">
+          <img data-logo="completoOscuro" alt="Yo Vivo en Gratitud" class="brand-logo-footer" />
+          <strong>Yo Vivo en Gratitud</strong> • Regalos con Sentido<br>
+          Web: yovivoengratitud.com • WhatsApp: +57 305 398 9707
+        </div>
+      </section>
+    </main>
+
+    <!-- PANEL DERECHO ESTILO DUOLINGO (ESCRITORIO) -->
+    <aside class="duo-rightbar">
+      <div class="right-stats-bar">
+        <div class="r-stat" title="Días de constancia">🔥 <span class="js-stat-streak">0</span></div>
+        <div class="r-stat" title="Puntos XP">⭐ <span class="js-stat-points">0</span> XP</div>
+        <div class="r-stat" title="Energía sin culpa">💛 ∞</div>
+      </div>
+
+      <div class="card right-card">
+        <div class="row-between" style="margin-bottom:8px;">
+          <strong class="font-display" style="font-size:15px;">🏅 Tu Nivel</strong>
+          <span class="tag js-stat-level">Explorador</span>
+        </div>
+        <div class="duo-bar-track">
+          <div id="rightbar-level-fill" class="duo-bar-fill" style="width:0%"></div>
+        </div>
+        <div id="rightbar-level-text" style="font-size:12px; color:var(--ink-muted); margin-top:6px; font-weight:700;"></div>
+      </div>
+
+      <div class="card right-card">
+        <div class="row-between" style="margin-bottom:10px;">
+          <strong class="font-display" style="font-size:15px;">🎯 Misiones de Hoy</strong>
+          <button type="button" class="link-btn" onclick="switchTab('hoy')">Ver todo</button>
+        </div>
+        <div id="rightbar-quests-list"></div>
+      </div>
+
+      <div class="card card-yellow right-card soli-tip-card">
+        <div id="rightbar-soli" class="soli-mini"></div>
+        <div>
+          <strong class="font-display" style="font-size:13px;">Soli te recuerda:</strong>
+          <p id="rightbar-soli-tip" style="font-size:12px; color:var(--ink-muted); margin-top:4px; line-height:1.4;"></p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- NAVEGACIÓN INFERIOR (MÓVIL) -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-tab="hoy" onclick="switchTab('hoy')"><span>☀️</span>Mi Día</button>
+      <button type="button" class="nav-btn" data-tab="universos" onclick="switchTab('universos')"><span>🗺️</span>Ruta</button>
+      <button type="button" class="nav-btn" data-tab="diario" onclick="switchTab('diario')"><span>📖</span>Diario</button>
+      <button type="button" class="nav-btn" data-tab="biblioteca" onclick="switchTab('biblioteca')"><span>🔮</span>Biblio</button>
+      <button type="button" class="nav-btn" data-tab="progreso" onclick="switchTab('progreso')"><span>🏆</span>Logros</button>
+      <button type="button" class="nav-btn" data-tab="admin" onclick="switchTab('admin')"><span>⚙️</span>Admin</button>
+    </nav>
+  </div>
+
+  <!-- 3. REPRODUCTOR DE LECCIÓN A PANTALLA COMPLETA (ESTILO DUOLINGO) -->
+  <div id="lesson-overlay" class="lesson-overlay hidden">
+    <div class="lesson-topbar">
+      <button type="button" class="lesson-close-btn" onclick="closeLessonPlayer()">✖</button>
+      <div class="lesson-progress-track">
+        <div id="lesson-progress-fill" class="lesson-progress-fill" style="width:10%"></div>
+      </div>
+      <div class="lesson-calm-badge" title="Modo calma: sin perder vidas">💛 <span id="lesson-step-counter">1/3</span></div>
+    </div>
+
+    <div class="lesson-stage-wrap">
+      <div id="lesson-stage" class="lesson-stage"></div>
+    </div>
+
+    <div id="lesson-footer" class="lesson-footer">
+      <div class="lesson-footer-inner">
+        <div id="lesson-feedback" class="lesson-feedback hidden"></div>
+        <button type="button" id="lesson-action-btn" class="btn-3d btn-green lesson-main-btn" onclick="handleLessonAction()">
+          CONTINUAR
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE GUÍA DEL UNIVERSO -->
+  <div id="guide-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="row-between">
+        <span class="tag">📖 GUÍA DEL UNIVERSO</span>
+        <button type="button" class="lesson-close-btn" onclick="closeUniverseGuide()">✖</button>
+      </div>
+      <h3 id="guide-title" class="section-h2" style="margin:12px 0 8px;"></h3>
+      <div id="guide-body" style="font-size:14px; line-height:1.6; color:var(--ink-dark);"></div>
+      <button type="button" class="btn-3d btn-yellow" style="margin-top:16px;" onclick="closeUniverseGuide()">
+        ¡ENTENDIDO!
+      </button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
