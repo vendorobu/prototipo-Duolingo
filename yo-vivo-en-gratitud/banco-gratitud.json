@@ -1,0 +1,182 @@
+{
+  "reflectionQuotes": [
+    "Agradecer lo pequeño abre espacio para recibir cosas grandes.",
+    "Hoy elijo mirar lo bueno que ya habita en mi vida y agradecer cada paso.",
+    "Cada respiro consciente es una pausa para volver a mi centro.",
+    "La gratitud convierte lo que tengo en suficiente y lo suficiente en abundancia.",
+    "No necesito que todo sea perfecto para encontrar motivos reales para agradecer hoy.",
+    "Un corazón agradecido descubre luz incluso en las jornadas más tranquilas.",
+    "Lo que honras y agradeces hoy crece y toma fuerza en tu vida.",
+    "Cuidarme con suavidad también es una forma profunda de gratitud.",
+    "Hoy suelto la prisa y celebro el camino que ya he recorrido.",
+    "Cada detalle sencillo encierra un regalo si me detengo a notarlo.",
+    "Agradecer lo vivido me ayuda a ver con claridad lo que viene.",
+    "Mi paz empieza cuando dejo de exigirle a hoy lo que no le toca.",
+    "Siempre hay algo bueno que sostener, incluso en medio de un cambio.",
+    "La gratitud es el puente entre donde estoy y la calma que deseo habitar.",
+    "Hoy reconozco mi esfuerzo silencioso y me trato con cariño.",
+    "Una palabra amable dicha a tiempo puede cambiar el clima de un día entero.",
+    "Volver al presente es el mejor regalo que puedo darme esta tarde.",
+    "Aprecio las manos, las ideas y las personas que hacen más amable mi rutina.",
+    "No todo se resuelve hoy, pero sí puedo elegir mi actitud ante este momento.",
+    "La constancia suave vale más que la perfección forzada.",
+    "Agradecer mis aprendizajes me permite avanzar más ligero.",
+    "Hoy abro los ojos con curiosidad y con el corazón disponible.",
+    "Cada día trae una nueva oportunidad para empezar de nuevo con calma.",
+    "Lo que hoy parece pequeño puede ser la semilla de algo hermoso mañana.",
+    "Honro mis emociones sin juzgarme y elijo responder con amor.",
+    "La gratitud me recuerda todo lo que sí está funcionando ahora mismo.",
+    "Respirar profundo me devuelve a este instante, donde estoy a salvo.",
+    "Agradezco los momentos de silencio que me ayudan a escucharme por dentro.",
+    "Celebrar un avance mínimo también es avanzar.",
+    "Hoy elijo paz antes que ruido y gratitud antes que queja.",
+    "Mis raíces sostienen mi crecimiento, incluso cuando no se notan a simple vista.",
+    "Cada paso consciente construye una vida más fiel a lo que soy.",
+    "Agradecer a quienes me acompañan hace más luminoso el camino compartido.",
+    "Hoy me doy permiso de avanzar a mi propio ritmo.",
+    "La alegría sencilla habita en los detalles que no cuestan dinero.",
+    "Cuando agradezco lo que soy, dejo de compararme con lo que falta.",
+    "Una pausa de tres minutos puede transformar el rumbo de toda mi jornada.",
+    "Agradezco la capacidad de sentir, aprender y volver a empezar.",
+    "Hoy miro con ternura los días que ya pasaron y con esperanza el día de hoy.",
+    "El bienestar se cultiva un hábito amable a la vez.",
+    "Agradecer lo cotidiano afina mi mirada para ver más belleza alrededor.",
+    "Estoy aprendiendo a recibir lo bueno sin culpa y con alegría.",
+    "Cada día me ofrece una nueva página para escribir con gratitud.",
+    "La calma no siempre llega de afuera; muchas veces nace de soltar.",
+    "Agradezco mi cuerpo por sostenerme, moverme y avisarme cuando necesita descanso.",
+    "Hoy elijo sembrar palabras que nutran, sanen y acerquen.",
+    "En la sencillez de hoy también hay motivos para sonreír.",
+    "Agradecer me ancla en lo real y me libera de cargas innecesarias.",
+    "Cada instante vivido con presencia se convierte en un buen recuerdo.",
+    "Hoy vivo en gratitud y dejo que lo bueno encuentre espacio en mí."
+  ],
+  "lesson1Bank": {
+    "g1": [
+      {
+        "question": "¿Qué objeto o comodidad sencilla de tu día agradeces hoy?",
+        "chips": ["Un café calientito ☕", "Mi cama y descanso 🛏️", "Tener agua limpia 💧", "La luz del sol ☀️"]
+      },
+      {
+        "question": "¿Qué rincón o detalle de tu espacio te transmite calma hoy?",
+        "chips": ["Mi escritorio 🌿", "Una brisa fresca 🍃", "Mi rincón de lectura 📖", "El orden de mi cuarto ✨"]
+      },
+      {
+        "question": "¿Qué recurso cotidiano hizo tu día más fácil sin darte cuenta?",
+        "chips": ["Mi teléfono 📲", "El transporte 🚌", "Una comida rica 🍲", "Tiempo para mí ⏳"]
+      },
+      {
+        "question": "¿Qué aroma, sabor o sonido agradable disfrutaste hoy?",
+        "chips": ["Una bebida caliente 🍵", "Música suave 🎵", "Comida casera 🍲", "Aire fresco 🌬️"]
+      },
+      {
+        "question": "¿Qué detalle de tu hogar agradeces al llegar o estar ahí?",
+        "chips": ["Un techo seguro 🏡", "Mi espacio de descanso 🛋️", "La luz de la casa 💡", "Tranquilidad en casa 🕊️"]
+      },
+      {
+        "question": "¿Qué herramienta o apoyo práctico te ayudó en tus tareas hoy?",
+        "chips": ["Mi agenda o notas 📝", "Internet y conexión 🌐", "Una buena pausa ☕", "Un compañero de equipo 🤝"]
+      },
+      {
+        "question": "¿Qué pequeño lujo cotidiano sueles dar por hecho?",
+        "chips": ["Agua caliente 🚿", "Ropa cómoda 👕", "Un momento de silencio 🤫", "Una sonrisa sincera 😊"]
+      },
+      {
+        "question": "¿Qué aspecto de la naturaleza notaste hoy a tu alrededor?",
+        "chips": ["El cielo y las nubes ☁️", "Árboles y plantas 🌳", "El canto de las aves 🐦", "La temperatura del día 🌤️"]
+      },
+      {
+        "question": "¿Qué cosa sencilla te hizo sentir cómodo o acompañado hoy?",
+        "chips": ["Un mensaje bonito 💌", "Mi mascota 🐾", "Una taza de té 🫖", "Un rato de descanso 😌"]
+      },
+      {
+        "question": "¿Si eligieras un solo ancla de gratitud para hoy, cuál sería?",
+        "chips": ["Estar aquí y ahora 🌱", "Mi salud y energía 💛", "Quienes me quieren ❤️", "Aprender algo nuevo ✨"]
+      }
+    ],
+    "e1": [
+      {
+        "question": "¿Qué emoción predomina en tu cuerpo en este instante?",
+        "chips": ["Calma y gratitud 😌", "Entusiasmo ✨", "Un poco de cansancio 🌙", "Ganas de enfocarme 🎯"]
+      },
+      {
+        "question": "Si pudieras ponerle un clima a tu emoción de hoy, ¿cuál sería?",
+        "chips": ["Sol tibio ☀️", "Nubes suaves ☁️", "Brisa tranquila 🍃", "Cielo despejado 🌤️"]
+      },
+      {
+        "question": "¿Qué necesita hoy tu corazón para sentirse un poco más ligero?",
+        "chips": ["Respirar sin prisa 🌬️", "Hablar con alguien 💛", "Descansar en silencio 🕯️", "Celebrar un avance 🌟"]
+      },
+      {
+        "question": "¿Dónde sientes más claramente tu emoción en este momento?",
+        "chips": ["En el pecho 💛", "En los hombros 🌿", "En la mente 🧠", "En todo el cuerpo ✨"]
+      },
+      {
+        "question": "¿Qué emoción te gustaría cultivar con más suavidad hoy?",
+        "chips": ["Paciencia 🕊️", "Serenidad 🌊", "Alegría sencilla 🌻", "Confianza 💪"]
+      },
+      {
+        "question": "¿Cómo has tratado tus emociones durante la jornada de hoy?",
+        "chips": ["Con comprensión 💛", "Intentando ordenarlas 📝", "Apenas haciéndoles espacio 🌱", "Con mucha calma 😌"]
+      },
+      {
+        "question": "¿Qué pensamiento te ayuda a bajar el ritmo cuando algo te tensa?",
+        "chips": ["Esto también pasará ⏳", "Estoy haciendo lo que puedo 💛", "Respira y suelta 🌬️", "Un paso a la vez 👣"]
+      },
+      {
+        "question": "¿Qué emoción agradeces haber sentido recientemente?",
+        "chips": ["Gratitud profunda 💛", "Emoción por un logro 🎉", "Ternura hacia alguien 🤗", "Alivio al descansar 😌"]
+      },
+      {
+        "question": "¿Qué gesto de autocuidado emocional te haría bien hoy?",
+        "chips": ["Escribir lo que siento ✍️", "Tomar aire afuera 🌿", "Desconectarme un rato 📵", "Pedir ayuda si la necesito 💬"]
+      },
+      {
+        "question": "¿Con qué palabra resumirías tu estado interior ahora mismo?",
+        "chips": ["Agradecido/a 💛", "En paz 🕊️", "Motivado/a 🚀", "En pausa 🌱"]
+      }
+    ],
+    "h1": [
+      {
+        "question": "¿Cuál será tu primer micro-hábito mañana al despertar?",
+        "chips": ["Tomar un vaso de agua 💧", "Agradecer 3 cosas ☀️", "Estirarme 2 minutos 🧘"]
+      },
+      {
+        "question": "¿Qué pequeña acción cuidará tu energía al empezar la mañana?",
+        "chips": ["5 min sin pantallas 📵", "Abrir la ventana 🪟", "Definir 1 prioridad 🎯"]
+      },
+      {
+        "question": "¿Cómo quieres arrancar mañana para sentirte más presente?",
+        "chips": ["3 respiraciones lentas 🌿", "Escuchar música suave 🎵", "Sonreírme al espejo 😊"]
+      },
+      {
+        "question": "¿Qué hábito corto te ayuda a sostener tu bienestar cada día?",
+        "chips": ["Anotar mi gratitud 📓", "Caminar unos minutos 🚶", "Hidratarme bien 💧"]
+      },
+      {
+        "question": "¿Qué distracción te gustaría reducir en tu rutina diaria?",
+        "chips": ["Revisar notificaciones 🔔", "Trabajar sin pausas ⏳", "Postergar mi descanso 🌙"]
+      },
+      {
+        "question": "¿Cuál es un hábito realista que puedes cumplir en menos de 3 minutos?",
+        "chips": ["Agradecer en voz alta 🗣️", "Ordenar mi espacio 🧹", "Hacer estiramientos suaves 🤸"]
+      },
+      {
+        "question": "¿Qué te recuerda mantener la constancia sin presionarte?",
+        "chips": ["Mejor hecho que perfecto 💛", "Cada día suma 🌱", "Celebrar lo pequeño ✨"]
+      },
+      {
+        "question": "¿A qué hora del día sueles tener más claridad para un buen hábito?",
+        "chips": ["En la mañana 🌅", "A mediodía ☀️", "Al caer la tarde 🌇", "Antes de dormir 🌙"]
+      },
+      {
+        "question": "¿Qué hábito te gustaría mantener vivo toda esta semana?",
+        "chips": ["Pausas de respiración 🌬️", "Leer o escuchar algo bueno 📖", "Agradecer antes de dormir 💛"]
+      },
+      {
+        "question": "¿Qué pequeño paso darás hoy para cuidar tu futuro yo?",
+        "chips": ["Descansar a buena hora 😴", "Preparar mi mañana 📋", "Cuidar mi alimentación 🥗"]
+      }
+    ]
+  }
+}
