@@ -504,6 +504,11 @@ function renderUniverses(user) {
   let foundCurrentBubble = false;
 
   const nodesHtml = bubbles.map((bubbleLessons, bIdx) => {
+    const meta = (currentU.bubbles && currentU.bubbles[bIdx]) || {
+      name: `Burbuja ${bIdx + 1}`,
+      icon: (bubbleLessons[0] && bubbleLessons[0].icon) || "💛"
+    };
+
     const completedInBubble = bubbleLessons.filter(l => user.completedLessons.includes(l.id)).length;
     const isBubbleDone = completedInBubble === bubbleLessons.length;
 
@@ -518,8 +523,8 @@ function renderUniverses(user) {
     const nextLesson = bubbleLessons.find(l => !user.completedLessons.includes(l.id)) || bubbleLessons[0];
     const offset = offsets[bIdx % offsets.length];
     const soliSide = bIdx % 3 === 1 ? `<div class="path-mascot">${getSoliSVG("happy")}</div>` : "";
-    const bubbleTag = state === "current" ? `<div class="start-bubble">¡BURBUJA ${bIdx + 1}!</div>` : "";
-    const symbol = isBubbleDone ? "💛" : (state === "locked" ? "🔒" : `B${bIdx + 1}`);
+    const bubbleTag = state === "current" ? `<div class="start-bubble">¡${escapeHtml(meta.name).toUpperCase()}!</div>` : "";
+    const symbol = isBubbleDone ? "💛" : (state === "locked" ? "🔒" : meta.icon);
     const currentLessonNum = isBubbleDone ? bubbleLessons.length : completedInBubble + 1;
 
     return `
@@ -531,7 +536,7 @@ function renderUniverses(user) {
             ${symbol}
           </button>
           <div class="node-label">
-            Burbuja ${bIdx + 1} (${completedInBubble}/${bubbleLessons.length})
+            ${meta.icon} ${escapeHtml(meta.name)} (${completedInBubble}/${bubbleLessons.length})
             <div style="font-size:11px; color:var(--ink-muted); margin-top:2px;">
               ${state === "locked" ? "Completa la anterior" : (isBubbleDone ? "¡Burbuja amarilla completada!" : `Lección ${currentLessonNum}/${bubbleLessons.length}: ${escapeHtml(nextLesson.title)}`)}
             </div>
@@ -826,8 +831,9 @@ function handleLessonAction() {
     if (lessonIdx >= 0) {
       const bubbleIdx = Math.floor(lessonIdx / 5);
       const bubbleSlice = st.universe.lessons.slice(bubbleIdx * 5, bubbleIdx * 5 + 5);
+      const bubbleName = (st.universe.bubbles && st.universe.bubbles[bubbleIdx] && st.universe.bubbles[bubbleIdx].name) || `Burbuja ${bubbleIdx + 1}`;
       if (bubbleSlice.every(l => user.completedLessons.includes(l.id))) {
-        showToast(`💛 ¡Burbuja ${bubbleIdx + 1} completada y ahora es amarilla!`);
+        showToast(`💛 ¡${bubbleName} completada y ahora es amarilla!`);
       }
     }
 
