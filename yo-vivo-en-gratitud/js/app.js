@@ -172,19 +172,20 @@ function normalizeBankQuestion(item, idx = 0, lessonTitle = "esta práctica", un
 
   const chips = Array.isArray(item.chips) ? item.chips.filter(Boolean) : [];
 
-  // Solo los elementos marcados explícitamente como quiz se califican.
-  // Las opciones/chips por sí solas nunca convierten una reflexión en examen.
-  if (item.type === "quiz") {
-    const options = Array.isArray(item.options) ? item.options.slice(0, 4) : [];
-    if (options.length !== 4 || !Number.isInteger(item.correctIndex) || item.correctIndex < 0 || item.correctIndex > 3) {
-      return null;
-    }
+  if (item.type === "quiz" || (Array.isArray(item.options) && item.options.length >= 2)) {
+    const options = Array.isArray(item.options) && item.options.length >= 2
+      ? item.options.slice(0, 4)
+      : chips.slice(0, 4);
+
+    const correctIndex = typeof item.correctIndex === "number"
+      ? Math.max(0, Math.min(options.length - 1, item.correctIndex))
+      : 0;
 
     return {
       type: "quiz",
       question: cleanQ,
       options,
-      correctIndex: item.correctIndex,
+      correctIndex,
       feedbackOk: item.feedbackOk || item.explanation || `¡Muy bien! Eso fortalece tu ${universeName.toLowerCase()}.`,
       feedbackAlt: item.feedbackAlt || `Buen intento: observar ${lessonTitle.toLowerCase()} con calma siempre suma.`
     };
@@ -198,7 +199,6 @@ function normalizeBankQuestion(item, idx = 0, lessonTitle = "esta práctica", un
     };
   }
 
-  // Mezcla preguntas de selección múltiple (con sus opciones/chips) y práctica abierta
   if (idx % 3 === 1 && chips.length >= 3) {
     const options = chips.slice(0, 4);
     const correctIndex = idx % options.length;
@@ -219,7 +219,15 @@ function normalizeBankQuestion(item, idx = 0, lessonTitle = "esta práctica", un
   };
 }
 
-function resolveLessonPoolLocal(bank, universeId, lessonId) {
+function inferBubbleIdForLesson(universe, lessonId) {
+  if (!universe || !Array.isArray(universe.lessons)) return null;
+  const idx = universe.lessons.findIndex(l => l.id === lessonId);
+  if (idx < 0) return null;
+  const bubbleNum = Math.floor(idx / 5) + 1;
+  return `${universe.id}_b${bubbleNum}`;
+}
+
+function resolveLessonPoolLocal(bank, universeId, lessonId, universeObj = null) {
   if (!bank || typeof bank !== "object") return null;
 
   if (typeof resolveLessonQuestionPool === "function") {
@@ -227,15 +235,27 @@ function resolveLessonPoolLocal(bank, universeId, lessonId) {
     if (Array.isArray(resolved) && resolved.length > 0) return resolved;
   }
 
-  if (bank.universesBank && bank.universesBank[universeId] && Array.isArray(bank.universesBank[universeId][lessonId])) {
+  if (bank.universesBank && bank.universesBank[universeId] && Array.isArray(bank.universesBank[universeId][lessonId]) && bank.universesBank[universeId][lessonId].length > 0) {
     return bank.universesBank[universeId][lessonId];
   }
-  if (bank.lessonsBank && Array.isArray(bank.lessonsBank[lessonId])) {
+  if (bank.lessonsBank && Array.isArray(bank.lessonsBank[lessonId]) && bank.lessonsBank[lessonId].length > 0) {
     return bank.lessonsBank[lessonId];
   }
-  if (bank.lesson1Bank && Array.isArray(bank.lesson1Bank[lessonId])) {
+  if (bank.lesson1Bank && Array.isArray(bank.lesson1Bank[lessonId]) && bank.lesson1Bank[lessonId].length > 0) {
     return bank.lesson1Bank[lessonId];
   }
+
+  // Soporte directo para banco-gratitud.json ("quizBanks": { "gratitud": [...], ... })
+  if (bank.quizBanks && Array.isArray(bank.quizBanks[universeId]) && bank.quizBanks[universeId].length > 0) {
+    const universeQuestions = bank.quizBanks[universeId];
+    const bubbleId = inferBubbleIdForLesson(universeObj, lessonId);
+    if (bubbleId) {
+      const bubbleMatches = universeQuestions.filter(q => q && q.bubbleId === bubbleId);
+      if (bubbleMatches.length > 0) return bubbleMatches;
+    }
+    return universeQuestions;
+  }
+
   return null;
 }
 
@@ -719,33 +739,15 @@ async function startLessonPlayer(universeId, lessonId) {
   const userId = currentUser ? (currentUser.id || currentUser.email || currentUser.name || "guest") : "guest";
   const questionsPerSession = Number(APP_CONFIG.questionsPerLessonSession || 10);
 
-  const lessonReflectionPool = resolveLessonPoolLocal(bank, u.id, lesson.id) || [];
-  const bubbleId = String(lesson.id || "").replace(/_l\d+$/, "");
-  const universeReflectionPool = bank && bank.universeBanks && Array.isArray(bank.universeBanks[u.id])
-    ? bank.universeBanks[u.id].filter(item => item && item.bubbleId === bubbleId)
-    : [];
-  const reflectionMap = new Map();
-  [...lessonReflectionPool, ...universeReflectionPool].forEach(item => {
-    const key = item && (item.id || item.question);
-    if (key) reflectionMap.set(key, item);
-  });
-  const reflectionPool = [...reflectionMap.values()];
-  const quizPool = bank && bank.quizBanks && Array.isArray(bank.quizBanks[u.id])
-    ? bank.quizBanks[u.id].filter(item => item && item.bubbleId === bubbleId)
-    : [];
-  // Cada sesión combina enseñanza evaluable y reflexión abierta, sin mezclarlas.
-  const halfCount = Math.ceil(questionsPerSession / 2);
-  const reflectionSession = pickSessionQuestionsLocal(
-    `univ_${u.id}_lesson_${lesson.id}_reflection`, reflectionPool,
-    questionsPerSession - halfCount, userId
-  );
-  const quizSession = pickSessionQuestionsLocal(
-    `univ_${u.id}_lesson_${lesson.id}_quiz`, quizPool,
-    halfCount, userId
-  );
-  const sessionQuestions = [...quizSession, ...reflectionSession];
+  const lessonPool = resolveLessonPoolLocal(bank, u.id, lesson.id, u);
 
-  if (sessionQuestions.length > 0) {
+  if (Array.isArray(lessonPool) && lessonPool.length > 0) {
+    const sessionQuestions = pickSessionQuestionsLocal(
+      `univ_${u.id}_lesson_${lesson.id}`,
+      lessonPool,
+      questionsPerSession,
+      userId
+    );
 
     const normalizedSteps = sessionQuestions
       .map((item, idx) => normalizeBankQuestion(item, idx, lesson.title, u.name))
@@ -801,7 +803,8 @@ async function startLessonPlayer(universeId, lessonId) {
     });
   }
 
-  const pickedQuote = pickNonRepeating(`reflection_quote_${u.id}`, bank.reflectionQuotes);
+  const quotesPool = bank && Array.isArray(bank.reflectionQuotes) ? bank.reflectionQuotes : [];
+  const pickedQuote = pickNonRepeating(`reflection_quote_${u.id}`, quotesPool);
   if (pickedQuote) {
     lesson.steps = lesson.steps.map(step => {
       if (step.type === "intro") {
