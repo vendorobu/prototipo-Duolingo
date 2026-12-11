@@ -173,12 +173,11 @@ function normalizeBankQuestion(item, idx = 0, lessonTitle = "esta práctica", un
   if (!cleanQ) return null;
 
   const chips = Array.isArray(item.chips) ? item.chips.filter(Boolean) : [];
+  const hasExplicitOptions = Array.isArray(item.options) && item.options.length >= 2;
 
-  if (item.type === "quiz" || (Array.isArray(item.options) && item.options.length >= 2)) {
-    const options = Array.isArray(item.options) && item.options.length >= 2
-      ? item.options.slice(0, 4)
-      : chips.slice(0, 4);
-
+  // Solo es selección múltiple si explícitamente viene como "quiz" o trae "options"
+  if (item.type === "quiz" || hasExplicitOptions) {
+    const options = hasExplicitOptions ? item.options.slice(0, 4) : chips.slice(0, 4);
     const correctIndex = typeof item.correctIndex === "number"
       ? Math.max(0, Math.min(options.length - 1, item.correctIndex))
       : 0;
@@ -193,27 +192,7 @@ function normalizeBankQuestion(item, idx = 0, lessonTitle = "esta práctica", un
     };
   }
 
-  if (item.type === "reflection") {
-    return {
-      type: "reflection",
-      question: cleanQ,
-      chips
-    };
-  }
-
-  if (idx % 3 === 1 && chips.length >= 3) {
-    const options = chips.slice(0, 4);
-    const correctIndex = idx % options.length;
-    return {
-      type: "quiz",
-      question: cleanQ,
-      options,
-      correctIndex,
-      feedbackOk: `¡Excelente elección! Cultivar este momento suma a tu ${universeName.toLowerCase()}.`,
-      feedbackAlt: `¡Buen intento! Elegir con conciencia también es parte de ${lessonTitle.toLowerCase()}.`
-    };
-  }
-
+  // Cualquier otra pregunta se mantiene abierta (reflection)
   return {
     type: "reflection",
     question: cleanQ,
@@ -299,7 +278,6 @@ function resolveLessonPoolLocal(bank, universeId, lessonId, universeObj = null, 
     addItems(collectAllBankItems(bank));
   }
 
-  // Respaldo garantizado para cualquier lección o universo aunque el JSON no tenga suficientes ítems
   if (rawLesson && Array.isArray(rawLesson.steps)) {
     rawLesson.steps.forEach(step => {
       if (step && (step.type === "quiz" || step.type === "reflection")) {
@@ -317,17 +295,9 @@ function resolveLessonPoolLocal(bank, universeId, lessonId, universeObj = null, 
       chips: ["Un respiro consciente", "Agradecer en voz alta", "Escribir una nota breve", "Compartir calma"]
     },
     {
-      type: "quiz",
-      question: `En ${uName}, ¿qué ayuda a sostener "${lTitle}" en el día a día?`,
-      options: [
-        "Practicarlo con constancia y amabilidad",
-        "Esperar a tener tiempo perfecto",
-        "Exigirme sin pausa",
-        "Ignorar lo que siento"
-      ],
-      correctIndex: 0,
-      feedbackOk: `¡Así es! La constancia amable fortalece ${uName}.`,
-      feedbackAlt: `Un pequeño paso diario en ${lTitle} marca la diferencia.`
+      type: "reflection",
+      question: `En ${uName}, ¿qué aprendizaje te deja hoy "${lTitle}"?`,
+      chips: ["Valorar lo sencillo", "Soltar la prisa", "Reconocer mi avance", "Estar presente"]
     },
     {
       type: "reflection",
@@ -874,7 +844,7 @@ async function startLessonPlayer(universeId, lessonId) {
       }
       return {
         type: "reflection",
-        tagLabel: `PRÁCTICA PERSONAL${counterTag}`,
+        tagLabel: `PREGUNTA ABIERTA${counterTag}`,
         question: qStep.question,
         chips: qStep.chips
       };
@@ -1015,18 +985,19 @@ function renderLessonStep() {
       btn.textContent = "CONTINUAR";
     }
   } else if (step.type === "reflection") {
+    const isLastStep = st.stepIdx === total - 1;
     stage.innerHTML = `
-      <span class="tag">${escapeHtml(step.tagLabel || "✍️ PRÁCTICA PERSONAL")}</span>
+      <span class="tag">${escapeHtml(step.tagLabel || "✍️ PREGUNTA ABIERTA")}</span>
       <h2 class="lesson-prompt-title" style="margin-top:10px;">${escapeHtml(step.question)}</h2>
       <p class="muted-sub">Toca una idea rápida o escribe con tus propias palabras (se guardará en tu diario):</p>
       <div class="chips-row">
         ${step.chips.map(c => `<button type="button" class="insp-chip" onclick="useReflectionChip('${escapeHtml(c)}')">${escapeHtml(c)}</button>`).join("")}
       </div>
-      <textarea id="lesson-reflection-input" rows="3" placeholder="Escribe tu reflexión aquí...">${escapeHtml(st.reflectionText)}</textarea>
+      <textarea id="lesson-reflection-input" rows="3" placeholder="Escribe tu respuesta abierta aquí...">${escapeHtml(st.reflectionText)}</textarea>
     `;
     btn.className = "btn-3d btn-green lesson-main-btn";
     btn.disabled = false;
-    btn.textContent = "FINALIZAR LECCIÓN";
+    btn.textContent = isLastStep ? "FINALIZAR LECCIÓN" : "CONTINUAR";
   }
 }
 
@@ -1066,7 +1037,12 @@ function handleLessonAction() {
 
   if (step.type === "reflection") {
     const input = document.getElementById("lesson-reflection-input");
-    st.reflectionText = input ? input.value.trim() : "";
+    const currentAnswer = input ? input.value.trim() : "";
+    if (currentAnswer) {
+      st.reflectionText = st.reflectionText
+        ? `${st.reflectionText}\n• ${currentAnswer}`
+        : currentAnswer;
+    }
   }
 
   st.stepIdx++;
@@ -1101,6 +1077,7 @@ function handleLessonAction() {
     launchConfetti();
     renderLessonStep();
   } else {
+    st.reflectionText = "";
     playSound("click");
     renderLessonStep();
   }
