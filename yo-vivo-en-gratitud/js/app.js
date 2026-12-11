@@ -7,6 +7,8 @@ let activeUniverseId = "gratitud";
 let activeLibraryCat = "Todos";
 let soundEnabled = true;
 
+const SESSION_QUESTIONS_COUNT = 15;
+
 /* ESTADO DEL REPRODUCTOR DE LECCIÓN ESTILO DUOLINGO */
 let lessonState = null;
 
@@ -245,7 +247,6 @@ function resolveLessonPoolLocal(bank, universeId, lessonId, universeObj = null) 
     return bank.lesson1Bank[lessonId];
   }
 
-  // Soporte directo para banco-gratitud.json ("quizBanks": { "gratitud": [...], ... })
   if (bank.quizBanks && Array.isArray(bank.quizBanks[universeId]) && bank.quizBanks[universeId].length > 0) {
     const universeQuestions = bank.quizBanks[universeId];
     const bubbleId = inferBubbleIdForLesson(universeObj, lessonId);
@@ -259,20 +260,42 @@ function resolveLessonPoolLocal(bank, universeId, lessonId, universeObj = null) 
   return null;
 }
 
-function pickSessionQuestionsLocal(poolKey, list, count = 10, userId = "guest") {
-  if (typeof pickSessionQuestions === "function") {
-    return pickSessionQuestions(poolKey, list, count, userId);
-  }
+function buildFifteenQuestions(poolKey, list, targetCount = SESSION_QUESTIONS_COUNT, userId = "guest") {
   if (!Array.isArray(list) || list.length === 0) return [];
-  const copy = [...list];
-  const uidHash = String(userId || "guest").split("").reduce((acc, ch) => ((acc << 5) - acc) + ch.charCodeAt(0), 0);
-  let seed = (Date.now() ^ uidHash) >>> 0;
-  for (let i = copy.length - 1; i > 0; i--) {
-    seed = (1664525 * seed + 1013904223) >>> 0;
-    const j = Math.floor((seed / 4294967296) * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+
+  let basePick = [];
+  if (typeof pickSessionQuestions === "function") {
+    basePick = pickSessionQuestions(poolKey, list, Math.max(targetCount, list.length), userId) || [];
   }
-  return copy.slice(0, Math.min(count, copy.length));
+
+  if (!Array.isArray(basePick) || basePick.length === 0) {
+    basePick = [...list];
+    const uidHash = String(userId || "guest").split("").reduce((acc, ch) => ((acc << 5) - acc) + ch.charCodeAt(0), 0);
+    let seed = (Date.now() ^ uidHash) >>> 0;
+    for (let i = basePick.length - 1; i > 0; i--) {
+      seed = (1664525 * seed + 1013904223) >>> 0;
+      const j = Math.floor((seed / 4294967296) * (i + 1));
+      [basePick[i], basePick[j]] = [basePick[j], basePick[i]];
+    }
+  }
+
+  const result = [];
+  let cursor = 0;
+
+  while (result.length < targetCount) {
+    const candidate = basePick[cursor % basePick.length];
+    const prev = result[result.length - 1];
+
+    if (prev && candidate && prev.question === candidate.question && basePick.length > 1) {
+      const alt = basePick[(cursor + 1) % basePick.length];
+      result.push(alt);
+    } else {
+      result.push(candidate);
+    }
+    cursor++;
+  }
+
+  return result.slice(0, targetCount);
 }
 
 /* AUTENTICACIÓN Y USUARIO ACTUAL */
@@ -438,7 +461,7 @@ function renderNextLessonBanner(user) {
     <div>
       <div class="font-display" style="font-size:12px; opacity:0.9;">🗺️ TU SIGUIENTE LECCIÓN (${escapeHtml(nextU.name)})</div>
       <div class="font-display" style="font-size:19px; margin-top:2px;">${nextL.icon} ${escapeHtml(nextL.title)}</div>
-      <div class="muted-sub">Lección interactiva de 3 minutos • +30 XP</div>
+      <div class="muted-sub">Lección interactiva de 15 preguntas • +30 XP</div>
     </div>
     <button type="button" class="btn-3d btn-yellow" style="width:auto; white-space:nowrap;" onclick="startLessonPlayer('${nextU.id}', '${nextL.id}')">
       ▶️ EMPEZAR
@@ -737,12 +760,13 @@ async function startLessonPlayer(universeId, lessonId) {
 
   const currentUser = typeof getCurrentUser === "function" ? getCurrentUser() : null;
   const userId = currentUser ? (currentUser.id || currentUser.email || currentUser.name || "guest") : "guest";
-  const questionsPerSession = Number(APP_CONFIG.questionsPerLessonSession || 10);
+  const configuredCount = Number(typeof APP_CONFIG !== "undefined" && APP_CONFIG.questionsPerLessonSession);
+  const questionsPerSession = configuredCount > 0 ? configuredCount : SESSION_QUESTIONS_COUNT;
 
   const lessonPool = resolveLessonPoolLocal(bank, u.id, lesson.id, u);
 
   if (Array.isArray(lessonPool) && lessonPool.length > 0) {
-    const sessionQuestions = pickSessionQuestionsLocal(
+    const sessionQuestions = buildFifteenQuestions(
       `univ_${u.id}_lesson_${lesson.id}`,
       lessonPool,
       questionsPerSession,
@@ -753,7 +777,7 @@ async function startLessonPlayer(universeId, lessonId) {
       .map((item, idx) => normalizeBankQuestion(item, idx, lesson.title, u.name))
       .filter(Boolean)
       .map((qStep, idx, arr) => {
-        const counterTag = arr.length > 1 ? ` (${idx + 1}/${arr.length})` : "";
+        const counterTag = ` (${idx + 1}/${arr.length})`;
         if (qStep.type === "quiz") {
           return {
             type: "quiz",
