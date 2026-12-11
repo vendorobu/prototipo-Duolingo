@@ -166,6 +166,20 @@ function cleanQuestionTitle(rawQuestion) {
   return txt.replace(/\s{2,}/g, " ").trim();
 }
 
+function isReflectivePrompt(cleanQ, item) {
+  if (typeof item.correctIndex === "number") return false;
+  if (item.type === "reflection") return true;
+  const qLower = cleanQ.toLowerCase();
+  return (
+    qLower.includes("emoción de hoy") ||
+    qLower.includes("qué sientes") ||
+    qLower.includes("qué emoción") ||
+    qLower.includes("qué agradeces") ||
+    qLower.includes("qué necesitas hoy") ||
+    qLower.includes("qué te gustaría")
+  );
+}
+
 function normalizeBankQuestion(item, idx = 0, lessonTitle = "esta práctica", universeName = "Bienestar") {
   if (!item || typeof item !== "object") return null;
 
@@ -173,11 +187,12 @@ function normalizeBankQuestion(item, idx = 0, lessonTitle = "esta práctica", un
   if (!cleanQ) return null;
 
   const chips = Array.isArray(item.chips) ? item.chips.filter(Boolean) : [];
-  const hasExplicitOptions = Array.isArray(item.options) && item.options.length >= 2;
+  const rawOptions = Array.isArray(item.options) && item.options.length >= 2
+    ? item.options.slice(0, 4)
+    : [];
 
-  // Solo es selección múltiple si explícitamente viene como "quiz" o trae "options"
-  if (item.type === "quiz" || hasExplicitOptions) {
-    const options = hasExplicitOptions ? item.options.slice(0, 4) : chips.slice(0, 4);
+  if ((item.type === "quiz" || rawOptions.length >= 2) && !isReflectivePrompt(cleanQ, item)) {
+    const options = rawOptions.length >= 2 ? rawOptions : chips.slice(0, 4);
     const correctIndex = typeof item.correctIndex === "number"
       ? Math.max(0, Math.min(options.length - 1, item.correctIndex))
       : 0;
@@ -192,11 +207,10 @@ function normalizeBankQuestion(item, idx = 0, lessonTitle = "esta práctica", un
     };
   }
 
-  // Cualquier otra pregunta se mantiene abierta (reflection)
   return {
     type: "reflection",
     question: cleanQ,
-    chips
+    chips: chips.length > 0 ? chips : rawOptions
   };
 }
 
@@ -265,9 +279,6 @@ function resolveLessonPoolLocal(bank, universeId, lessonId, universeObj = null, 
     if (bank.lessonsBank) {
       addItems(bank.lessonsBank[lessonId]);
     }
-    if (bank.lesson1Bank) {
-      addItems(bank.lesson1Bank[lessonId]);
-    }
     if (bank.quizBanks && Array.isArray(bank.quizBanks[universeId])) {
       const bubbleId = inferBubbleIdForLesson(universeObj, lessonId);
       if (bubbleId) {
@@ -275,7 +286,6 @@ function resolveLessonPoolLocal(bank, universeId, lessonId, universeObj = null, 
       }
       addItems(bank.quizBanks[universeId]);
     }
-    addItems(collectAllBankItems(bank));
   }
 
   if (rawLesson && Array.isArray(rawLesson.steps)) {
@@ -286,9 +296,13 @@ function resolveLessonPoolLocal(bank, universeId, lessonId, universeObj = null, 
     });
   }
 
+  if (pool.length < SESSION_QUESTIONS_COUNT && bank && typeof bank === "object") {
+    addItems(collectAllBankItems(bank));
+  }
+
   const uName = (universeObj && universeObj.name) || "Bienestar";
   const lTitle = (rawLesson && rawLesson.title) || "esta lección";
-  const fallbackPrompts = [
+  addItems([
     {
       type: "reflection",
       question: `¿Qué momento de "${lTitle}" puedes aplicar hoy en tu rutina?`,
@@ -304,9 +318,8 @@ function resolveLessonPoolLocal(bank, universeId, lessonId, universeObj = null, 
       question: `¿A quién o a qué le das las gracias al practicar "${lTitle}"?`,
       chips: ["A mi propio esfuerzo", "A mi familia o amigos", "A este instante presente", "A lo aprendido hoy"]
     }
-  ];
+  ]);
 
-  addItems(fallbackPrompts);
   return pool;
 }
 
