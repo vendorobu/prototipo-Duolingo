@@ -8,6 +8,7 @@ let activeLibraryCat = "Todos";
 let soundEnabled = true;
 
 const SESSION_QUESTIONS_COUNT = 15;
+const APP_RECENT_QUESTIONS_KEY = "yvg_recent_questions_v1";
 
 /* ESTADO DEL REPRODUCTOR DE LECCIÓN ESTILO DUOLINGO */
 let lessonState = null;
@@ -231,20 +232,32 @@ function collectAllBankItems(bank) {
       if (Array.isArray(arr)) all.push(...arr);
     });
   }
-  if (bank.universesBank && typeof bank.universesBank === "object") {
-    Object.values(bank.universesBank).forEach(uMap => {
-      if (uMap && typeof uMap === "object") {
-        Object.values(uMap).forEach(arr => {
+
+  const uBanks = bank.universesBank || bank.universeBanks;
+  if (uBanks && typeof uBanks === "object") {
+    Object.values(uBanks).forEach(uVal => {
+      if (Array.isArray(uVal)) {
+        all.push(...uVal);
+      } else if (uVal && typeof uVal === "object") {
+        Object.values(uVal).forEach(arr => {
           if (Array.isArray(arr)) all.push(...arr);
         });
       }
     });
   }
+
+  if (bank.bubblesBank && typeof bank.bubblesBank === "object") {
+    Object.values(bank.bubblesBank).forEach(arr => {
+      if (Array.isArray(arr)) all.push(...arr);
+    });
+  }
+
   if (bank.lessonsBank && typeof bank.lessonsBank === "object") {
     Object.values(bank.lessonsBank).forEach(arr => {
       if (Array.isArray(arr)) all.push(...arr);
     });
   }
+
   if (bank.lesson1Bank && typeof bank.lesson1Bank === "object") {
     Object.values(bank.lesson1Bank).forEach(arr => {
       if (Array.isArray(arr)) all.push(...arr);
@@ -314,26 +327,49 @@ function splitLessonAndPersonalPools(bank, universeId, lessonId, universeObj = n
   }
 
   if (bank && typeof bank === "object") {
-    if (bank.universesBank && bank.universesBank[universeId]) {
-      const uMap = bank.universesBank[universeId];
-      if (Array.isArray(uMap[lessonId])) {
-        uMap[lessonId].forEach(it => pushUnique(it));
-      }
-      Object.values(uMap).forEach(arr => {
-        if (Array.isArray(arr)) arr.forEach(it => pushUnique(it));
-      });
-    }
+    const bubbleId = inferBubbleIdForLesson(universeObj, lessonId);
 
+    // 1. Banco específico por lección (lessonsBank)
     if (bank.lessonsBank && Array.isArray(bank.lessonsBank[lessonId])) {
       bank.lessonsBank[lessonId].forEach(it => pushUnique(it));
     }
 
+    // 2. Banco específico por burbuja (bubblesBank)
+    if (bubbleId && bank.bubblesBank && Array.isArray(bank.bubblesBank[bubbleId])) {
+      bank.bubblesBank[bubbleId].forEach(it => pushUnique(it));
+    }
+
+    // 3. Banco por universo (universesBank o universeBanks)
+    const uBanks = bank.universesBank || bank.universeBanks;
+    if (uBanks && uBanks[universeId]) {
+      const uVal = uBanks[universeId];
+      if (Array.isArray(uVal)) {
+        if (bubbleId) {
+          uVal
+            .filter(q => q && q.bubbleId === bubbleId)
+            .forEach(it => pushUnique(it));
+        }
+        uVal.forEach(it => pushUnique(it));
+      } else if (typeof uVal === "object") {
+        if (Array.isArray(uVal[lessonId])) {
+          uVal[lessonId].forEach(it => pushUnique(it));
+        }
+        if (bubbleId && Array.isArray(uVal[bubbleId])) {
+          uVal[bubbleId].forEach(it => pushUnique(it));
+        }
+        Object.values(uVal).forEach(arr => {
+          if (Array.isArray(arr)) arr.forEach(it => pushUnique(it));
+        });
+      }
+    }
+
+    // 4. Banco legado lesson1Bank
     if (bank.lesson1Bank && Array.isArray(bank.lesson1Bank[lessonId])) {
       bank.lesson1Bank[lessonId].forEach(it => pushUnique(it, "reflection"));
     }
 
+    // 5. Banco quizBanks por universo/burbuja
     if (bank.quizBanks && Array.isArray(bank.quizBanks[universeId])) {
-      const bubbleId = inferBubbleIdForLesson(universeObj, lessonId);
       if (bubbleId) {
         bank.quizBanks[universeId]
           .filter(q => q && q.bubbleId === bubbleId)
@@ -356,6 +392,79 @@ function splitLessonAndPersonalPools(bank, universeId, lessonId, universeObj = n
   return { lessonItems, personalItems };
 }
 
+function selectUniqueSessionItems(poolKey, list, count, userId = "guest") {
+  if (typeof pickSessionQuestions === "function") {
+    return pickSessionQuestions(poolKey, list, count, userId);
+  }
+  if (!Array.isArray(list) || list.length === 0) return [];
+  if (list.length === 1) return [list[0]];
+
+  const uidStr = String(userId || "guest");
+  const scopedKey = `${uidStr}_${poolKey}`;
+
+  let recentMap = {};
+  try {
+    recentMap = JSON.parse(safeStore.get(APP_RECENT_QUESTIONS_KEY) || "{}");
+  } catch (e) {}
+
+  const recentTexts = Array.isArray(recentMap[scopedKey]) ? recentMap[scopedKey] : [];
+  const recentSet = new Set(recentTexts);
+
+  const freshPool = list.filter(item => {
+    const qText = cleanQuestionTitle((item && (item.question || item.prompt)) || "");
+    return qText && !recentSet.has(qText);
+  });
+
+  const olderPool = list.filter(item => {
+    const qText = cleanQuestionTitle((item && (item.question || item.prompt)) || "");
+    return qText && recentSet.has(qText);
+  });
+
+  const shuffleWithSeed = (arr, extraSalt = 0) => {
+    const copy = [...arr];
+    const uidHash = uidStr.split("").reduce((acc, ch) => ((acc << 5) - acc) + ch.charCodeAt(0), 0);
+    let seed = ((Date.now() + extraSalt * 7919) ^ uidHash) >>> 0;
+
+    const nextRand = () => {
+      seed = (1664525 * seed + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(nextRand() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+
+  const ordered = [
+    ...shuffleWithSeed(freshPool, 1),
+    ...shuffleWithSeed(olderPool, 2)
+  ];
+
+  const deduped = [];
+  for (const item of ordered) {
+    const prev = deduped[deduped.length - 1];
+    const prevQ = prev ? cleanQuestionTitle(prev.question || prev.prompt || "") : "";
+    const currQ = cleanQuestionTitle((item && (item.question || item.prompt)) || "");
+    if (!currQ) continue;
+    if (currQ !== prevQ || ordered.length === 1) {
+      deduped.push(item);
+    }
+  }
+
+  const selected = deduped.slice(0, Math.min(count, deduped.length));
+  const keepWindow = Math.max(1, Math.min(list.length - 1, Math.floor(list.length / 2)));
+  const newlyUsed = selected
+    .map(it => cleanQuestionTitle((it && (it.question || it.prompt)) || ""))
+    .filter(Boolean);
+
+  recentMap[scopedKey] = [...newlyUsed, ...recentTexts].slice(0, keepWindow);
+  safeStore.set(APP_RECENT_QUESTIONS_KEY, JSON.stringify(recentMap));
+
+  return selected;
+}
+
 function buildPatternedSessionQuestions(
   poolKey,
   lessonItems,
@@ -364,13 +473,19 @@ function buildPatternedSessionQuestions(
   userId = "guest",
   lessonPattern = [4, 2]
 ) {
-  const orderedLesson = typeof pickSessionQuestions === "function"
-    ? pickSessionQuestions(`${poolKey}_quiz`, lessonItems, Math.max(lessonItems.length, targetCount), userId)
-    : [...lessonItems];
+  const orderedLesson = selectUniqueSessionItems(
+    `${poolKey}_quiz`,
+    lessonItems,
+    Math.max(lessonItems.length, targetCount),
+    userId
+  );
 
-  const orderedPersonal = typeof pickSessionQuestions === "function"
-    ? pickSessionQuestions(`${poolKey}_ref`, personalItems, Math.max(personalItems.length, targetCount), userId)
-    : [...personalItems];
+  const orderedPersonal = selectUniqueSessionItems(
+    `${poolKey}_ref`,
+    personalItems,
+    Math.max(personalItems.length, targetCount),
+    userId
+  );
 
   const result = [];
   const usedInSession = new Set();
@@ -386,7 +501,7 @@ function buildPatternedSessionQuestions(
     for (let attempt = 0; attempt < sourceList.length; attempt++) {
       const idx = (getCursor() + attempt) % sourceList.length;
       const cand = sourceList[idx];
-      const candQ = cleanQuestionTitle(cand && (cand.question || cand.prompt) || "");
+      const candQ = cleanQuestionTitle((cand && (cand.question || cand.prompt)) || "");
       if (candQ && candQ !== prevQ && !usedInSession.has(candQ)) {
         usedInSession.add(candQ);
         setCursor(idx + 1);
@@ -397,7 +512,7 @@ function buildPatternedSessionQuestions(
     for (let attempt = 0; attempt < sourceList.length; attempt++) {
       const idx = (getCursor() + attempt) % sourceList.length;
       const cand = sourceList[idx];
-      const candQ = cleanQuestionTitle(cand && (cand.question || cand.prompt) || "");
+      const candQ = cleanQuestionTitle((cand && (cand.question || cand.prompt)) || "");
       if (candQ && candQ !== prevQ) {
         setCursor(idx + 1);
         return cand;
@@ -600,7 +715,7 @@ function renderNextLessonBanner(user) {
     <div>
       <div class="font-display" style="font-size:12px; opacity:0.9;">🗺️ TU SIGUIENTE LECCIÓN (${escapeHtml(nextU.name)})</div>
       <div class="font-display" style="font-size:19px; margin-top:2px;">${nextL.icon} ${escapeHtml(nextL.title)}</div>
-      <div class="muted-sub">Lección interactiva de 15 preguntas • +30 XP</div>
+      <div class="muted-sub">Lección interactiva de ${SESSION_QUESTIONS_COUNT} preguntas • +30 XP</div>
     </div>
     <button type="button" class="btn-3d btn-yellow" style="width:auto; white-space:nowrap;" onclick="startLessonPlayer('${nextU.id}', '${nextL.id}')">
       ▶️ EMPEZAR
@@ -868,6 +983,7 @@ function selectUniverse(id) {
 
 function openUniverseGuide() {
   const u = APP_CONFIG.universes.find(x => x.id === activeUniverseId);
+  if (!u) return;
   document.getElementById("guide-title").textContent = u.name;
   document.getElementById("guide-body").textContent = u.guide;
   document.getElementById("guide-modal").classList.add("open");
@@ -954,7 +1070,8 @@ async function startLessonPlayer(universeId, lessonId) {
   const quotesPool = bank && Array.isArray(bank.reflectionQuotes) ? bank.reflectionQuotes : [];
   const pickedQuote = typeof pickNonRepeating === "function"
     ? pickNonRepeating(`reflection_quote_${u.id}`, quotesPool)
-    : null;
+    : (quotesPool.length > 0 ? quotesPool[Math.floor(Math.random() * quotesPool.length)] : null);
+
   if (pickedQuote) {
     lesson.steps = lesson.steps.map(step => {
       if (step.type === "intro") {
@@ -1137,9 +1254,7 @@ function handleLessonAction() {
     const input = document.getElementById("lesson-reflection-input");
     const currentAnswer = input ? input.value.trim() : "";
     if (currentAnswer) {
-      st.reflectionText = st.reflectionText
-        ? `${st.reflectionText}\n• ${currentAnswer}`
-        : currentAnswer;
+      st.reflectionText = currentAnswer;
     }
   }
 
@@ -1529,7 +1644,8 @@ function switchTab(viewName) {
 }
 
 /* INICIALIZACIÓN */
-document.getElementById("auth-soli").innerHTML = getSoliSVG("happy");
+const authSoliEl = document.getElementById("auth-soli");
+if (authSoliEl) authSoliEl.innerHTML = getSoliSVG("happy");
 document.getElementById("profile-soli").innerHTML = getSoliSVG("happy");
 document.getElementById("rightbar-soli").innerHTML = getSoliSVG("happy");
 
