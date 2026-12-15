@@ -228,16 +228,20 @@ function pickSessionQuestions(poolKey, list, count = 15, userId = "guest") {
 function resolveLessonQuestionPool(bank, universeId, lessonId) {
   if (!bank || typeof bank !== "object") return null;
 
-  if (bank.universesBank && typeof bank.universesBank === "object") {
-    const uPool = bank.universesBank[universeId];
-    if (uPool && Array.isArray(uPool[lessonId]) && uPool[lessonId].length > 0) {
-      return uPool[lessonId];
-    }
-  }
-
   if (bank.lessonsBank && typeof bank.lessonsBank === "object") {
     if (Array.isArray(bank.lessonsBank[lessonId]) && bank.lessonsBank[lessonId].length > 0) {
       return bank.lessonsBank[lessonId];
+    }
+  }
+
+  const uBanks = bank.universesBank || bank.universeBanks;
+  if (uBanks && typeof uBanks === "object") {
+    const uPool = uBanks[universeId];
+    if (Array.isArray(uPool) && uPool.length > 0) {
+      return uPool;
+    }
+    if (uPool && typeof uPool === "object" && Array.isArray(uPool[lessonId]) && uPool[lessonId].length > 0) {
+      return uPool[lessonId];
     }
   }
 
@@ -263,9 +267,11 @@ async function fetchCloudBank() {
       ...(Array.isArray(currentDynamic.oracleCards) ? currentDynamic.oracleCards : []),
       ...(Array.isArray(APP_CONFIG.soliTips) ? APP_CONFIG.soliTips : [])
     ].filter(Boolean),
-    universesBank: JSON.parse(JSON.stringify(APP_CONFIG.universesBank || {})),
+    universesBank: JSON.parse(JSON.stringify(APP_CONFIG.universesBank || APP_CONFIG.universeBanks || {})),
+    bubblesBank: JSON.parse(JSON.stringify(APP_CONFIG.bubblesBank || {})),
     lessonsBank: JSON.parse(JSON.stringify(APP_CONFIG.lessonsBank || {})),
-    lesson1Bank: JSON.parse(JSON.stringify(APP_CONFIG.defaultLesson1Bank || {}))
+    lesson1Bank: JSON.parse(JSON.stringify(APP_CONFIG.defaultLesson1Bank || {})),
+    quizBanks: JSON.parse(JSON.stringify(APP_CONFIG.quizBanks || {}))
   };
 
   const url = (APP_CONFIG.cloudBankUrl || "").trim();
@@ -284,16 +290,28 @@ async function fetchCloudBank() {
       : fallbackBank.reflectionQuotes;
 
     const mergedUniversesBank = JSON.parse(JSON.stringify(fallbackBank.universesBank));
-    if (remote.universesBank && typeof remote.universesBank === "object") {
-      Object.keys(remote.universesBank).forEach(uId => {
-        const remoteU = remote.universesBank[uId];
-        if (remoteU && typeof remoteU === "object") {
+    const remoteUBanks = remote.universesBank || remote.universeBanks;
+    if (remoteUBanks && typeof remoteUBanks === "object") {
+      Object.keys(remoteUBanks).forEach(uId => {
+        const remoteU = remoteUBanks[uId];
+        if (Array.isArray(remoteU) && remoteU.length > 0) {
+          mergedUniversesBank[uId] = remoteU;
+        } else if (remoteU && typeof remoteU === "object") {
           mergedUniversesBank[uId] = { ...(mergedUniversesBank[uId] || {}) };
           Object.keys(remoteU).forEach(lId => {
             if (Array.isArray(remoteU[lId]) && remoteU[lId].length > 0) {
               mergedUniversesBank[uId][lId] = remoteU[lId];
             }
           });
+        }
+      });
+    }
+
+    const mergedBubblesBank = { ...fallbackBank.bubblesBank };
+    if (remote.bubblesBank && typeof remote.bubblesBank === "object") {
+      Object.keys(remote.bubblesBank).forEach(bId => {
+        if (Array.isArray(remote.bubblesBank[bId]) && remote.bubblesBank[bId].length > 0) {
+          mergedBubblesBank[bId] = remote.bubblesBank[bId];
         }
       });
     }
@@ -316,11 +334,23 @@ async function fetchCloudBank() {
       });
     }
 
+    const mergedQuizBanks = { ...fallbackBank.quizBanks };
+    if (remote.quizBanks && typeof remote.quizBanks === "object") {
+      Object.keys(remote.quizBanks).forEach(uId => {
+        if (Array.isArray(remote.quizBanks[uId]) && remote.quizBanks[uId].length > 0) {
+          mergedQuizBanks[uId] = remote.quizBanks[uId];
+        }
+      });
+    }
+
     cachedCloudBank = {
       reflectionQuotes: mergedQuotes,
       universesBank: mergedUniversesBank,
+      universeBanks: mergedUniversesBank,
+      bubblesBank: mergedBubblesBank,
       lessonsBank: mergedLessonsBank,
-      lesson1Bank: mergedLesson1
+      lesson1Bank: mergedLesson1,
+      quizBanks: mergedQuizBanks
     };
   } catch (err) {
     cachedCloudBank = fallbackBank;
