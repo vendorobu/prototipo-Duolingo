@@ -249,6 +249,147 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--i
   border: 2px solid #FDBA74;
 }
 
+/* ==========================================================
+   ESTILOS NUEVOS: CARTA DIARIA DE GRATITUD (1 POR DÍA)
+   ========================================================== */
+.daily-card-section {
+  text-align: center;
+}
+.daily-card-container {
+  perspective: 1000px;
+  margin: 16px auto 0;
+  max-width: 440px;
+  width: 100%;
+  cursor: pointer;
+}
+.daily-card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 190px;
+  text-align: center;
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-style: preserve-3d;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(43, 33, 0, 0.12);
+}
+.daily-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.daily-card-front, .daily-card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 2px solid var(--yellow-dark);
+}
+.daily-card-front {
+  background: linear-gradient(135deg, #FFFDF7 0%, var(--yellow-card) 100%);
+  color: var(--ink-dark);
+}
+.daily-card-icon {
+  font-size: 38px;
+  margin-bottom: 6px;
+  animation: bounceTag 1.5s ease-in-out infinite;
+}
+.daily-card-back {
+  background: var(--white);
+  color: var(--ink-dark);
+  transform: rotateY(180deg);
+  border-color: var(--green-ok);
+  box-shadow: inset 0 0 20px rgba(88, 204, 2, 0.08);
+}
+
+/* ==========================================================
+   ESTILOS NUEVOS: RULETA INTERACTIVA DE GRATITUD
+   ========================================================== */
+.roulette-section-card {
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.roulette-wrapper {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 20px auto;
+}
+.roulette-pointer {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 24px solid var(--ink-dark);
+  z-index: 20;
+  filter: drop-shadow(0 3px 2px rgba(0,0,0,0.2));
+}
+.roulette-wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 6px solid var(--yellow-dark);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(43, 33, 0, 0.18);
+  background: conic-gradient(
+    #FFD200 0deg 60deg,
+    #58CC02 60deg 120deg,
+    #1CB0F6 120deg 180deg,
+    #FF9600 180deg 240deg,
+    #EAB308 240deg 300deg,
+    #FFE44D 300deg 360deg
+  );
+  transition: transform 4s cubic-bezier(0.15, 0.85, 0.12, 1);
+}
+.roulette-slice {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  transform-origin: 100% 100%;
+  left: 0; top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 12px;
+  color: var(--ink-dark);
+  text-shadow: 0 1px 2px rgba(255,255,255,0.6);
+}
+.roulette-slice:nth-child(1) { transform: rotate(30deg) skewY(-30deg); }
+.roulette-slice:nth-child(2) { transform: rotate(90deg) skewY(-30deg); }
+.roulette-slice:nth-child(3) { transform: rotate(150deg) skewY(-30deg); }
+.roulette-slice:nth-child(4) { transform: rotate(210deg) skewY(-30deg); }
+.roulette-slice:nth-child(5) { transform: rotate(270deg) skewY(-30deg); }
+.roulette-slice:nth-child(6) { transform: rotate(330deg) skewY(-30deg); }
+
+.roulette-slice span {
+  display: inline-block;
+  transform: skewY(30deg) rotate(-30deg) translate(28px, -18px);
+  max-width: 65px;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.roulette-result-box {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--yellow-soft);
+  border: 2px solid var(--yellow-dark);
+  border-radius: 18px;
+  animation: fadeUp 0.3s ease;
+}
+
 /* EMOCIONES */
 .mood-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
 .mood-btn {
@@ -464,22 +605,13 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--i
 }
 .cel-card strong { display: block; font-family: 'Nunito', sans-serif; font-size: 26px; }
 
-/* DIARIO, BIBLIOTECA Y ORÁCULO */
+/* DIARIO Y ORÁCULO */
 .diary-summary-box {
   margin-top: 12px; background: var(--white); border-radius: 16px; padding: 12px 14px;
   border: 2px dashed var(--yellow-dark); font-size: 13px; font-weight: 700;
 }
 .filter-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .filter-bar select { width: auto; margin-top: 0; padding: 8px 12px; font-size: 13px; }
-
-.oracle-card {
-  background: linear-gradient(135deg, #FFFDF5 0%, #FFF3B0 100%);
-  padding: 22px 18px; border-radius: 20px; border: 3px dashed var(--yellow-dark);
-  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 17px;
-  margin-bottom: 14px; transition: transform 0.35s ease;
-}
-.oracle-card.flip-anim { transform: scale(0.95) rotate(-1deg); }
-.oracle-stars { font-size: 16px; margin-bottom: 8px; }
 
 .breath-widget { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 16px 0 6px; }
 .breath-circle {
@@ -495,7 +627,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--i
 .breath-circle.exhale { transform: scale(0.92); }
 .breath-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
 
-/* PROGRESO, CALENDARIO E INSIGNIAS */
+/* PROGRESO E INSIGNIAS */
 .profile-hero { text-align: center; }
 .level-bar-wrap { margin-top: 14px; }
 .level-bar-text { font-size: 12px; font-weight: 800; color: var(--ink-muted); margin-top: 6px; }
