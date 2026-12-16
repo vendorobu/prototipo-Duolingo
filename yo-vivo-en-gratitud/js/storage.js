@@ -172,7 +172,7 @@ function pickSessionQuestions(poolKey, list, count = 15, userId = "guest") {
     ...shuffleWithSeed(olderPool, 2)
   ];
 
-  // Evita preguntas iguales consecutivas dentro de la misma sesión
+  // Evita preguntas iguales consecutivas y repetidas dentro de la misma sesión
   const deduped = [];
   const seenInSession = new Set();
   for (const item of ordered) {
@@ -225,8 +225,36 @@ function pickSessionQuestions(poolKey, list, count = 15, userId = "guest") {
   return selected;
 }
 
+function mergeUniverseBuckets(baseObj = {}, remoteObj = {}) {
+  const out = JSON.parse(JSON.stringify(baseObj || {}));
+  if (!remoteObj || typeof remoteObj !== "object") return out;
+
+  Object.keys(remoteObj).forEach(uId => {
+    const rVal = remoteObj[uId];
+    if (Array.isArray(rVal) && rVal.length > 0) {
+      out[uId] = rVal;
+    } else if (rVal && typeof rVal === "object") {
+      out[uId] = { ...(out[uId] || {}) };
+      Object.keys(rVal).forEach(subKey => {
+        if (Array.isArray(rVal[subKey]) && rVal[subKey].length > 0) {
+          out[uId][subKey] = rVal[subKey];
+        }
+      });
+    }
+  });
+  return out;
+}
+
 function resolveLessonQuestionPool(bank, universeId, lessonId) {
   if (!bank || typeof bank !== "object") return null;
+
+  if (bank.lessonBanks && typeof bank.lessonBanks === "object") {
+    const lPool = bank.lessonBanks[universeId];
+    if (Array.isArray(lPool) && lPool.length > 0) return lPool;
+    if (lPool && typeof lPool === "object" && Array.isArray(lPool[lessonId]) && lPool[lessonId].length > 0) {
+      return lPool[lessonId];
+    }
+  }
 
   if (bank.lessonsBank && typeof bank.lessonsBank === "object") {
     if (Array.isArray(bank.lessonsBank[lessonId]) && bank.lessonsBank[lessonId].length > 0) {
@@ -267,6 +295,8 @@ async function fetchCloudBank() {
       ...(Array.isArray(currentDynamic.oracleCards) ? currentDynamic.oracleCards : []),
       ...(Array.isArray(APP_CONFIG.soliTips) ? APP_CONFIG.soliTips : [])
     ].filter(Boolean),
+    lessonBanks: mergeUniverseBuckets(APP_CONFIG.lessonBanks || APP_CONFIG.quizBanks || {}, {}),
+    personalBanks: mergeUniverseBuckets(APP_CONFIG.personalBanks || APP_CONFIG.reflectionBanks || APP_CONFIG.defaultLesson1Bank || {}, {}),
     universesBank: JSON.parse(JSON.stringify(APP_CONFIG.universesBank || APP_CONFIG.universeBanks || {})),
     bubblesBank: JSON.parse(JSON.stringify(APP_CONFIG.bubblesBank || {})),
     lessonsBank: JSON.parse(JSON.stringify(APP_CONFIG.lessonsBank || {})),
@@ -289,23 +319,20 @@ async function fetchCloudBank() {
       ? remote.reflectionQuotes
       : fallbackBank.reflectionQuotes;
 
-    const mergedUniversesBank = JSON.parse(JSON.stringify(fallbackBank.universesBank));
-    const remoteUBanks = remote.universesBank || remote.universeBanks;
-    if (remoteUBanks && typeof remoteUBanks === "object") {
-      Object.keys(remoteUBanks).forEach(uId => {
-        const remoteU = remoteUBanks[uId];
-        if (Array.isArray(remoteU) && remoteU.length > 0) {
-          mergedUniversesBank[uId] = remoteU;
-        } else if (remoteU && typeof remoteU === "object") {
-          mergedUniversesBank[uId] = { ...(mergedUniversesBank[uId] || {}) };
-          Object.keys(remoteU).forEach(lId => {
-            if (Array.isArray(remoteU[lId]) && remoteU[lId].length > 0) {
-              mergedUniversesBank[uId][lId] = remoteU[lId];
-            }
-          });
-        }
-      });
-    }
+    const mergedLessonBanks = mergeUniverseBuckets(
+      fallbackBank.lessonBanks,
+      remote.lessonBanks || remote.quizBanks
+    );
+
+    const mergedPersonalBanks = mergeUniverseBuckets(
+      fallbackBank.personalBanks,
+      remote.personalBanks || remote.reflectionBanks || remote.lesson1Bank
+    );
+
+    const mergedUniversesBank = mergeUniverseBuckets(
+      fallbackBank.universesBank,
+      remote.universesBank || remote.universeBanks
+    );
 
     const mergedBubblesBank = { ...fallbackBank.bubblesBank };
     if (remote.bubblesBank && typeof remote.bubblesBank === "object") {
@@ -334,17 +361,15 @@ async function fetchCloudBank() {
       });
     }
 
-    const mergedQuizBanks = { ...fallbackBank.quizBanks };
-    if (remote.quizBanks && typeof remote.quizBanks === "object") {
-      Object.keys(remote.quizBanks).forEach(uId => {
-        if (Array.isArray(remote.quizBanks[uId]) && remote.quizBanks[uId].length > 0) {
-          mergedQuizBanks[uId] = remote.quizBanks[uId];
-        }
-      });
-    }
+    const mergedQuizBanks = mergeUniverseBuckets(
+      fallbackBank.quizBanks,
+      remote.quizBanks || remote.lessonBanks
+    );
 
     cachedCloudBank = {
       reflectionQuotes: mergedQuotes,
+      lessonBanks: mergedLessonBanks,
+      personalBanks: mergedPersonalBanks,
       universesBank: mergedUniversesBank,
       universeBanks: mergedUniversesBank,
       bubblesBank: mergedBubblesBank,
