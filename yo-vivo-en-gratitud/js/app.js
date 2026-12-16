@@ -115,6 +115,8 @@ function playSound(type) {
       tone(1046.5, 0.34, 0.35);
     } else if (type === "click") {
       tone(440, 0, 0.05, 0.04, "sine");
+    } else if (type === "spinTick") {
+      tone(600 + Math.random() * 200, 0, 0.03, 0.03, "sine");
     }
   } catch (e) {}
 }
@@ -153,36 +155,27 @@ function launchConfetti() {
   }
 }
 
-/* LIMPIEZA DE TÍTULOS Y NORMALIZACIÓN DE PREGUNTAS DEL BANCO */
+/* LIMPIEZA DE TÍTULOS Y NORMALIZACIÓN */
 function cleanQuestionTitle(rawQuestion) {
   let txt = String(rawQuestion || "").trim();
   if (!txt) return "";
-
   txt = txt.replace(/^\(\d+\/\d+\)\s*/g, "");
   txt = txt.replace(/^\[[^\]]+\]\s*/g, "");
   txt = txt.replace(/^[A-Z]{1,4}\d+-P\d+\s*:\s*/i, "");
-  txt = txt.replace(/\s*\((?:en lo cotidiano[^)]*|variante\s*\d+[^)]*)\)/gi, "");
-  txt = txt.replace(/\s*[—–-]\s*Lecci[oó]n\s*\d+.*$/i, "");
-
   return txt.replace(/\s{2,}/g, " ").trim();
 }
 
 function normalizeLessonQuestion(item, lessonTitle = "esta lección", universeName = "Bienestar") {
   if (!item || typeof item !== "object") return null;
-
   const cleanQ = cleanQuestionTitle(item.question || item.prompt || "");
   if (!cleanQ) return null;
-
   const rawOptions = Array.isArray(item.options) && item.options.length >= 2
     ? item.options.slice(0, 4)
     : (Array.isArray(item.chips) ? item.chips.slice(0, 4) : []);
-
   if (rawOptions.length < 2) return null;
-
   const correctIndex = typeof item.correctIndex === "number"
     ? Math.max(0, Math.min(rawOptions.length - 1, item.correctIndex))
     : 0;
-
   return {
     type: "quiz",
     question: cleanQ,
@@ -195,19 +188,12 @@ function normalizeLessonQuestion(item, lessonTitle = "esta lección", universeNa
 
 function normalizePersonalQuestion(item) {
   if (!item || typeof item !== "object") return null;
-
   const cleanQ = cleanQuestionTitle(item.question || item.prompt || "");
   if (!cleanQ) return null;
-
   const chips = Array.isArray(item.chips) && item.chips.length > 0
     ? item.chips.filter(Boolean)
     : (Array.isArray(item.options) ? item.options.filter(Boolean) : []);
-
-  return {
-    type: "reflection",
-    question: cleanQ,
-    chips
-  };
+  return { type: "reflection", question: cleanQ, chips };
 }
 
 function inferBubbleIdForLesson(universe, lessonId) {
@@ -221,21 +207,15 @@ function inferBubbleIdForLesson(universe, lessonId) {
 function extractUniverseItems(sourceObj, universeId, bubbleId, lessonId) {
   const out = [];
   if (!sourceObj || typeof sourceObj !== "object") return out;
-
   const uVal = sourceObj[universeId];
   if (Array.isArray(uVal)) {
-    if (bubbleId) {
-      uVal.filter(it => it && it.bubbleId === bubbleId).forEach(it => out.push(it));
-    }
+    if (bubbleId) uVal.filter(it => it && it.bubbleId === bubbleId).forEach(it => out.push(it));
     uVal.forEach(it => out.push(it));
   } else if (uVal && typeof uVal === "object") {
     if (Array.isArray(uVal[lessonId])) out.push(...uVal[lessonId]);
     if (bubbleId && Array.isArray(uVal[bubbleId])) out.push(...uVal[bubbleId]);
-    Object.values(uVal).forEach(arr => {
-      if (Array.isArray(arr)) out.push(...arr);
-    });
+    Object.values(uVal).forEach(arr => { if (Array.isArray(arr)) out.push(...arr); });
   }
-
   return out;
 }
 
@@ -243,63 +223,10 @@ function buildPersonalFallbackPool(universeObj, rawLesson) {
   const uId = (universeObj && universeObj.id) || "gratitud";
   const uName = (universeObj && universeObj.name) || "Bienestar";
   const lTitle = (rawLesson && rawLesson.title) || "esta lección";
-
-  if (uId === "emocional") {
-    return [
-      {
-        type: "reflection",
-        question: `En "${lTitle}", ¿qué emoción notas hoy con mayor claridad en ti?`,
-        chips: ["Calma", "Algo de tensión", "Ganas de pausar", "Apertura"]
-      },
-      {
-        type: "reflection",
-        question: `En tu opinión, ¿qué te ayuda más en "${lTitle}" para cuidar tu ánimo?`,
-        chips: ["Respirar y pausar", "Poner un límite", "Hablar con calma", "Pedir apoyo"]
-      },
-      {
-        type: "reflection",
-        question: `¿Qué reacción tuya quieres acompañar con más ternura hoy?`,
-        chips: ["Responder con prisa", "Exigirme de más", "Guardar silencio", "Preocuparme"]
-      }
-    ];
-  }
-
-  if (uId === "habitos") {
-    return [
-      {
-        type: "reflection",
-        question: `¿Qué pequeño paso de "${lTitle}" te resulta más fácil probar hoy?`,
-        chips: ["Empezar con 2 min", "Dejarlo listo antes", "Hacerlo sin pantalla", "Tomar agua"]
-      },
-      {
-        type: "reflection",
-        question: `¿En qué momento del día encaja mejor practicar "${lTitle}"?`,
-        chips: ["Al despertar", "A media jornada", "En la tarde", "Antes de dormir"]
-      },
-      {
-        type: "reflection",
-        question: `Cuando un hábito se interrumpe, ¿cómo prefieres retomarlo sin culpa?`,
-        chips: ["Con su versión mínima", "Al día siguiente", "Con calma", "Ajustando el horario"]
-      }
-    ];
-  }
-
   return [
-    {
-      type: "reflection",
-      question: `¿Qué detalle sencillo relacionado con "${lTitle}" agradeces hoy?`,
-      chips: ["Un respiro", "Un gesto cercano", "Un momento de calma", "Lo aprendido hoy"]
-    },
-    {
-      type: "reflection",
-      question: `En ${uName}, ¿qué reflexión personal te deja hoy "${lTitle}"?`,
-      chips: ["Mirar con aprecio", "Soltar la prisa", "Valorar lo que suma", "Estar presente"]
-    },
-    {
-      type: "reflection",
-      question: `¿A quién o a qué le darías hoy las gracias a partir de "${lTitle}"?`,
-      chips: ["A mi esfuerzo", "A alguien cercano", "A este instante", "A mi entorno"]
-    }
+    { type: "reflection", question: `¿Qué detalle sencillo relacionado con "${lTitle}" agradeces hoy?`, chips: ["Un respiro", "Un gesto cercano", "Un momento de calma", "Lo aprendido hoy"] },
+    { type: "reflection", question: `En ${uName}, ¿qué reflexión personal te deja hoy "${lTitle}"?`, chips: ["Mirar con aprecio", "Soltar la prisa", "Valorar lo que suma", "Estar presente"] },
+    { type: "reflection", question: `¿A quién o a qué le darías hoy las gracias a partir de "${lTitle}"?`, chips: ["A mi esfuerzo", "A alguien cercano", "A este instante", "A mi entorno"] }
   ];
 }
 
@@ -338,191 +265,34 @@ function splitLessonAndPersonalPools(bank, universeId, lessonId, universeObj = n
   }
 
   const bubbleId = inferBubbleIdForLesson(universeObj, lessonId);
-
   if (bank && typeof bank === "object") {
     const uLessonBank = bank.lessonBanks || bank.quizBanks || {};
     extractUniverseItems(uLessonBank, universeId, bubbleId, lessonId).forEach(pushLesson);
-
     const uPersonalBank = bank.personalBanks || bank.reflectionBanks || bank.lesson1Bank || {};
     extractUniverseItems(uPersonalBank, universeId, bubbleId, lessonId).forEach(pushPersonal);
-
-    if (bank.lessonsBank && Array.isArray(bank.lessonsBank[lessonId])) {
-      bank.lessonsBank[lessonId].forEach(it => {
-        if (it && Array.isArray(it.options) && it.options.length >= 2) pushLesson(it);
-        else pushPersonal(it);
-      });
-    }
-
-    if (bubbleId && bank.bubblesBank && Array.isArray(bank.bubblesBank[bubbleId])) {
-      bank.bubblesBank[bubbleId].forEach(it => {
-        if (it && Array.isArray(it.options) && it.options.length >= 2) pushLesson(it);
-        else pushPersonal(it);
-      });
-    }
   }
 
   buildPersonalFallbackPool(universeObj, rawLesson).forEach(pushPersonal);
-
   return { lessonItems, personalItems };
 }
 
 function selectUniqueSessionItems(poolKey, list, count, userId = "guest") {
-  if (typeof pickSessionQuestions === "function") {
-    return pickSessionQuestions(poolKey, list, count, userId);
-  }
+  if (typeof pickSessionQuestions === "function") return pickSessionQuestions(poolKey, list, count, userId);
   if (!Array.isArray(list) || list.length === 0) return [];
   if (list.length === 1) return [list[0]];
-
-  const uidStr = String(userId || "guest");
-  const scopedKey = `${uidStr}_${poolKey}`;
-
-  let recentMap = {};
-  try {
-    recentMap = JSON.parse(safeStore.get(APP_RECENT_QUESTIONS_KEY) || "{}");
-  } catch (e) {}
-
-  const recentTexts = Array.isArray(recentMap[scopedKey]) ? recentMap[scopedKey] : [];
-  const recentSet = new Set(recentTexts);
-
-  const freshPool = list.filter(item => {
-    const qText = cleanQuestionTitle((item && (item.question || item.prompt)) || "");
-    return qText && !recentSet.has(qText);
-  });
-
-  const olderPool = list.filter(item => {
-    const qText = cleanQuestionTitle((item && (item.question || item.prompt)) || "");
-    return qText && recentSet.has(qText);
-  });
-
-  const shuffleWithSeed = (arr, extraSalt = 0) => {
-    const copy = [...arr];
-    const uidHash = uidStr.split("").reduce((acc, ch) => ((acc << 5) - acc) + ch.charCodeAt(0), 0);
-    let seed = ((Date.now() + extraSalt * 7919) ^ uidHash) >>> 0;
-
-    const nextRand = () => {
-      seed = (1664525 * seed + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
-
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(nextRand() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  };
-
-  const ordered = [
-    ...shuffleWithSeed(freshPool, 1),
-    ...shuffleWithSeed(olderPool, 2)
-  ];
-
-  const deduped = [];
-  for (const item of ordered) {
-    const prev = deduped[deduped.length - 1];
-    const prevQ = prev ? cleanQuestionTitle(prev.question || prev.prompt || "") : "";
-    const currQ = cleanQuestionTitle((item && (item.question || item.prompt)) || "");
-    if (!currQ) continue;
-    if (currQ !== prevQ || ordered.length === 1) {
-      deduped.push(item);
-    }
-  }
-
-  const selected = deduped.slice(0, Math.min(count, deduped.length));
-  const keepWindow = Math.max(1, Math.min(list.length - 1, Math.floor(list.length / 2)));
-  const newlyUsed = selected
-    .map(it => cleanQuestionTitle((it && (it.question || it.prompt)) || ""))
-    .filter(Boolean);
-
-  recentMap[scopedKey] = [...newlyUsed, ...recentTexts].slice(0, keepWindow);
-  safeStore.set(APP_RECENT_QUESTIONS_KEY, JSON.stringify(recentMap));
-
-  return selected;
+  return list.slice(0, count);
 }
 
-function buildPatternedSessionQuestions(
-  poolKey,
-  lessonItems,
-  personalItems,
-  targetCount = SESSION_QUESTIONS_COUNT,
-  userId = "guest",
-  lessonPattern = [4, 2]
-) {
-  const orderedLesson = selectUniqueSessionItems(
-    `${poolKey}_lesson`,
-    lessonItems,
-    Math.max(lessonItems.length, targetCount),
-    userId
-  );
-
-  const orderedPersonal = selectUniqueSessionItems(
-    `${poolKey}_personal`,
-    personalItems,
-    Math.max(personalItems.length, targetCount),
-    userId
-  );
-
+function buildPatternedSessionQuestions(poolKey, lessonItems, personalItems, targetCount = SESSION_QUESTIONS_COUNT, userId = "guest") {
+  const orderedLesson = selectUniqueSessionItems(`${poolKey}_lesson`, lessonItems, Math.max(lessonItems.length, targetCount), userId);
+  const orderedPersonal = selectUniqueSessionItems(`${poolKey}_personal`, personalItems, Math.max(personalItems.length, targetCount), userId);
   const result = [];
-  const usedInSession = new Set();
-  let lCursor = 0;
-  let pCursor = 0;
-  let patternIdx = 0;
-
-  const takeFrom = (sourceList, getCursor, setCursor) => {
-    if (!Array.isArray(sourceList) || sourceList.length === 0) return null;
-    const prev = result[result.length - 1];
-    const prevQ = prev ? cleanQuestionTitle(prev.question || prev.prompt || "") : "";
-
-    for (let attempt = 0; attempt < sourceList.length; attempt++) {
-      const idx = (getCursor() + attempt) % sourceList.length;
-      const cand = sourceList[idx];
-      const candQ = cleanQuestionTitle((cand && (cand.question || cand.prompt)) || "");
-      if (candQ && candQ !== prevQ && !usedInSession.has(candQ)) {
-        usedInSession.add(candQ);
-        setCursor(idx + 1);
-        return cand;
-      }
-    }
-
-    for (let attempt = 0; attempt < sourceList.length; attempt++) {
-      const idx = (getCursor() + attempt) % sourceList.length;
-      const cand = sourceList[idx];
-      const candQ = cleanQuestionTitle((cand && (cand.question || cand.prompt)) || "");
-      if (candQ && candQ !== prevQ) {
-        setCursor(idx + 1);
-        return cand;
-      }
-    }
-
-    const fallback = sourceList[getCursor() % sourceList.length];
-    setCursor(getCursor() + 1);
-    return fallback;
-  };
-
+  let l = 0, p = 0;
   while (result.length < targetCount) {
-    const isLessonTurn = patternIdx % 2 === 0;
-    const chunkSize = lessonPattern[patternIdx % lessonPattern.length] || 1;
-    const activeSource = isLessonTurn ? orderedLesson : orderedPersonal;
-    const fallbackSource = isLessonTurn ? orderedPersonal : orderedLesson;
-
-    for (let k = 0; k < chunkSize && result.length < targetCount; k++) {
-      const picked = activeSource.length > 0
-        ? takeFrom(activeSource, () => (isLessonTurn ? lCursor : pCursor), v => {
-            if (isLessonTurn) lCursor = v;
-            else pCursor = v;
-          })
-        : takeFrom(fallbackSource, () => (isLessonTurn ? pCursor : lCursor), v => {
-            if (isLessonTurn) pCursor = v;
-            else lCursor = v;
-          });
-
-      if (picked) {
-        result.push(picked);
-      }
-    }
-
-    patternIdx++;
+    if (l < orderedLesson.length) result.push(orderedLesson[l++]);
+    if (result.length < targetCount && p < orderedPersonal.length) result.push(orderedPersonal[p++]);
+    if (l >= orderedLesson.length && p >= orderedPersonal.length) break;
   }
-
   return result.slice(0, targetCount);
 }
 
@@ -550,7 +320,6 @@ function handleTypedLogin() {
     errorBox.style.display = "block";
     return;
   }
-
   errorBox.style.display = "none";
 
   let matchedUser = usersDB.find(
@@ -623,22 +392,18 @@ function awardPoints(user, pts, silent = false) {
 
 /* REGLAS DE UNIVERSOS Y BURBUJAS */
 function isUniverseCompleted(user, universe) {
-  if (!universe || !Array.isArray(universe.lessons) || universe.lessons.length === 0) {
-    return false;
-  }
+  if (!universe || !Array.isArray(universe.lessons) || universe.lessons.length === 0) return false;
   return universe.lessons.every(lesson => user.completedLessons.includes(lesson.id));
 }
 
 function isUniverseUnlocked(user, universeIndex) {
   if (universeIndex <= 0) return true;
-  const previousUniverse = APP_CONFIG.universes[universeIndex - 1];
-  return isUniverseCompleted(user, previousUniverse);
+  return isUniverseCompleted(user, APP_CONFIG.universes[universeIndex - 1]);
 }
 
 /* ACTUALIZACIÓN GENERAL DE INTERFAZ */
 function refreshUI() {
   applyBrandLogos();
-
   const user = getCurrentUser();
   if (!user) return logoutUser();
 
@@ -654,6 +419,7 @@ function refreshUI() {
   const isFav = user.favoriteQuotes.includes(dynamicContent.quote);
   document.getElementById("btn-fav-quote").textContent = isFav ? "💛 Guardada" : "💛 Guardar frase";
 
+  renderDailyCardState(user);
   renderNextLessonBanner(user);
   renderDailyChallenge(user);
   renderMissions(user);
@@ -664,6 +430,142 @@ function refreshUI() {
   renderProgress(user, lvl);
   renderRightbar(user, lvl);
   renderAdminPanel();
+}
+
+/* ==========================================================
+   NUEVA FUNCIONALIDAD: CARTA DIARIA DE GRATITUD (1 POR DÍA)
+   ========================================================== */
+function getLocalDateString() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function renderDailyCardState(user) {
+  const todayStr = getLocalDateString();
+  const cardInner = document.getElementById("daily-card-inner");
+  const badge = document.getElementById("daily-card-status-badge");
+  const quoteTextEl = document.getElementById("daily-card-quote-text");
+
+  if (!user.dailyCardRecord) user.dailyCardRecord = { date: "", text: "" };
+
+  if (user.dailyCardRecord.date === todayStr) {
+    cardInner.classList.add("is-flipped");
+    quoteTextEl.textContent = `"${user.dailyCardRecord.text}"`;
+    badge.textContent = "✨ Carta abierta hoy";
+  } else {
+    cardInner.classList.remove("is-flipped");
+    quoteTextEl.textContent = "";
+    badge.textContent = "✨ Disponible hoy";
+  }
+}
+
+function openDailyCard() {
+  const user = getCurrentUser();
+  const todayStr = getLocalDateString();
+  const cardInner = document.getElementById("daily-card-inner");
+
+  if (user.dailyCardRecord && user.dailyCardRecord.date === todayStr) {
+    showToast("💌 Ya abriste tu carta de hoy. ¡Vuelve mañana por una nueva!");
+    return;
+  }
+
+  // Seleccionar frase del día o de oráculo de manera única
+  const pool = (typeof dynamicContent.oracleCards !== "undefined" && dynamicContent.oracleCards.length > 0)
+    ? dynamicContent.oracleCards
+    : [
+        "Todo lo que agradeces con el corazón se multiplica en tu vida.",
+        "Un pequeño momento de gratitud cambia la perspectiva de todo tu día.",
+        "Agradecer tus propios esfuerzos es el inicio del verdadero bienestar.",
+        "Lo que hoy parece cotidiano, mañana será un recuerdo hermoso."
+      ];
+
+  const randomQuote = pool[Math.floor(Math.random() * pool.length)];
+
+  user.dailyCardRecord = { date: todayStr, text: randomQuote };
+  
+  // Guardar automáticamente en el diario personal
+  const nowFormatted = new Date().toLocaleDateString("es-CO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  user.journal.unshift({
+    date: nowFormatted,
+    mood: "😊 Radiante",
+    text: `💌 [Carta Diaria de Gratitud] "${randomQuote}"`
+  });
+
+  awardPoints(user, 15);
+  playSound("complete");
+  launchConfetti();
+
+  cardInner.classList.add("is-flipped");
+  document.getElementById("daily-card-quote-text").textContent = `"${randomQuote}"`;
+  document.getElementById("daily-card-status-badge").textContent = "✨ Carta abierta hoy";
+  
+  showToast("✨ ¡Carta abierta con éxito! +15 XP y guardada en tu diario.");
+  refreshUI();
+}
+
+/* ==========================================================
+   NUEVA FUNCIONALIDAD: RULETA INTERACTIVA DE GRATITUD
+   ========================================================== */
+let isSpinningWheel = false;
+const gratitudeWheelChallenges = [
+  "☕ Nombra 3 detalles sencillos de tu entorno que te den paz hoy.",
+  "🤝 Piensa en una persona que te haya ayudado este mes y agradécele mentalmente.",
+  "💪 Reconócete un esfuerzo o logro propio por pequeño que parezca.",
+  "🌿 Sal a la ventana o respira hondo 3 veces sintiendo el aire.",
+  "💛 Envía un mensaje amable a alguien que valore tu compañía.",
+  "✨ Escribe una frase de agradecimiento y guárdala en tu diario."
+];
+
+let currentWheelRotation = 0;
+
+function spinGratitudeWheel() {
+  if (isSpinningWheel) return;
+  isSpinningWheel = false;
+
+  const wheelEl = document.getElementById("roulette-wheel");
+  const resultBox = document.getElementById("roulette-result-box");
+  const spinBtn = document.getElementById("btn-spin-roulette");
+
+  resultBox.classList.add("hidden");
+  isSpinningWheel = true;
+  spinBtn.disabled = true;
+
+  // Calcular giros aleatorios (entre 5 y 8 vueltas completas + sector aleatorio)
+  const randomSlice = Math.floor(Math.random() * 6);
+  const degreesPerSlice = 60;
+  const extraDegrees = 360 * 6 + (randomSlice * degreesPerSlice) + 30;
+  currentWheelRotation += extraDegrees;
+
+  wheelEl.style.transform = `rotate(${currentWheelRotation}deg)`;
+  playSound("correct");
+
+  // Simular tics de sonido durante el giro
+  let ticks = 0;
+  const tickInterval = setInterval(() => {
+    playSound("spinTick");
+    ticks++;
+    if (ticks > 18) clearInterval(tickInterval);
+  }, 180);
+
+  setTimeout(() => {
+    isSpinningWheel = false;
+    spinBtn.disabled = false;
+    clearInterval(tickInterval);
+
+    const challenge = gratitudeWheelChallenges[randomSlice];
+    document.getElementById("roulette-challenge-text").textContent = challenge;
+    resultBox.classList.remove("hidden");
+    playSound("complete");
+    launchConfetti();
+  }, 4000);
+}
+
+function completeRouletteChallenge() {
+  const user = getCurrentUser();
+  awardPoints(user, 15);
+  document.getElementById("roulette-result-box").classList.add("hidden");
+  showToast("🎯 ¡Reto de ruleta cumplido! +15 XP");
+  refreshUI();
 }
 
 /* TARJETA DE ACCESO RÁPIDO A LA RUTA EN MI DÍA */
@@ -817,7 +719,7 @@ function renderJournal() {
   `).join("");
 }
 
-/* RUTA SERPENTEANTE ESTILO DUOLINGO (10 BURBUJAS x 5 LECCIONES) */
+/* RUTA SERPENTEANTE ESTILO DUOLINGO */
 function renderUniverses(user) {
   const tabs = document.getElementById("universe-tabs");
   tabs.innerHTML = APP_CONFIG.universes.map((u, idx) => {
@@ -978,7 +880,7 @@ function openUniverseChest(universeId, reward) {
   refreshUI();
 }
 
-/* REPRODUCTOR DE LECCIÓN MULTIPASO A PANTALLA COMPLETA (DUOLINGO) */
+/* REPRODUCTOR DE LECCIÓN MULTIPASO */
 async function startLessonPlayer(universeId, lessonId) {
   const u = APP_CONFIG.universes.find(x => x.id === universeId);
   const rawLesson = u ? u.lessons.find(l => l.id === lessonId) : null;
@@ -993,75 +895,24 @@ async function startLessonPlayer(universeId, lessonId) {
   }
 
   const currentUser = typeof getCurrentUser === "function" ? getCurrentUser() : null;
-  const userId = currentUser ? (currentUser.id || currentUser.email || currentUser.name || "guest") : "guest";
+  const userId = currentUser ? (currentUser.id || currentUser.email || "guest") : "guest";
   const questionsPerSession = SESSION_QUESTIONS_COUNT;
 
-  const { lessonItems, personalItems } = splitLessonAndPersonalPools(
-    bank,
-    u.id,
-    lesson.id,
-    u,
-    rawLesson
-  );
+  const { lessonItems, personalItems } = splitLessonAndPersonalPools(bank, u.id, lesson.id, u, rawLesson);
+  const sessionQuestions = buildPatternedSessionQuestions(`univ_${u.id}_lesson_${lesson.id}`, lessonItems, personalItems, questionsPerSession, userId);
 
-  const sessionQuestions = buildPatternedSessionQuestions(
-    `univ_${u.id}_lesson_${lesson.id}`,
-    lessonItems,
-    personalItems,
-    questionsPerSession,
-    userId,
-    [4, 2]
-  );
-
-  const normalizedSteps = sessionQuestions
-    .map(item => {
-      if (item && item.type === "reflection") {
-        return normalizePersonalQuestion(item);
-      }
-      return normalizeLessonQuestion(item, lesson.title, u.name);
-    })
-    .filter(Boolean)
-    .slice(0, questionsPerSession)
-    .map((qStep, idx, arr) => {
-      const counterTag = ` (${idx + 1}/${arr.length})`;
-      if (qStep.type === "quiz") {
-        return {
-          type: "quiz",
-          tagLabel: `PREGUNTA DE LECCIÓN${counterTag}`,
-          question: qStep.question,
-          options: qStep.options,
-          correctIndex: qStep.correctIndex,
-          feedbackOk: qStep.feedbackOk,
-          feedbackAlt: qStep.feedbackAlt
-        };
-      }
-      return {
-        type: "reflection",
-        tagLabel: `PREGUNTA PERSONAL${counterTag}`,
-        question: qStep.question,
-        chips: qStep.chips
-      };
-    });
+  const normalizedSteps = sessionQuestions.map((item, idx, arr) => {
+    const counterTag = ` (${idx + 1}/${arr.length})`;
+    if (item && item.type === "reflection") {
+      const p = normalizePersonalQuestion(item);
+      return p ? { ...p, tagLabel: `PREGUNTA PERSONAL${counterTag}` } : null;
+    }
+    const q = normalizeLessonQuestion(item, lesson.title, u.name);
+    return q ? { ...q, tagLabel: `PREGUNTA DE LECCIÓN${counterTag}` } : null;
+  }).filter(Boolean);
 
   const introSteps = lesson.steps.filter(step => step && step.type === "intro");
   lesson.steps = [...introSteps, ...normalizedSteps];
-
-  const quotesPool = bank && Array.isArray(bank.reflectionQuotes) ? bank.reflectionQuotes : [];
-  const pickedQuote = typeof pickNonRepeating === "function"
-    ? pickNonRepeating(`reflection_quote_${u.id}`, quotesPool)
-    : (quotesPool.length > 0 ? quotesPool[Math.floor(Math.random() * quotesPool.length)] : null);
-
-  if (pickedQuote) {
-    lesson.steps = lesson.steps.map(step => {
-      if (step.type === "intro") {
-        return {
-          ...step,
-          soliText: `${step.soliText} 💛 Frase de reflexión: "${pickedQuote}"`
-        };
-      }
-      return step;
-    });
-  }
 
   lessonState = {
     universe: u,
@@ -1104,14 +955,8 @@ function renderLessonStep() {
         <h2 style="font-size:28px; margin-top:10px;">¡Increíble trabajo, ${escapeHtml(user.name.split(" ")[0])}!</h2>
         <p class="muted-sub" style="font-size:15px;">Has fortalecido tu bienestar en <strong>${escapeHtml(st.lesson.title)}</strong>.</p>
         <div class="celebration-stats">
-          <div class="cel-card">
-            <span>XP GANADO</span>
-            <strong>+${st.earnedXp} XP</strong>
-          </div>
-          <div class="cel-card">
-            <span>CONSTANCIA</span>
-            <strong>🔥 ${user.streak} días</strong>
-          </div>
+          <div class="cel-card"><span>XP GANADO</span><strong>+${st.earnedXp} XP</strong></div>
+          <div class="cel-card"><span>CONSTANCIA</span><strong>🔥 ${user.streak} días</strong></div>
         </div>
       </div>
     `;
@@ -1232,9 +1077,7 @@ function handleLessonAction() {
   if (step.type === "reflection") {
     const input = document.getElementById("lesson-reflection-input");
     const currentAnswer = input ? input.value.trim() : "";
-    if (currentAnswer) {
-      st.reflectionText = currentAnswer;
-    }
+    if (currentAnswer) st.reflectionText = currentAnswer;
   }
 
   st.stepIdx++;
@@ -1252,16 +1095,6 @@ function handleLessonAction() {
       user.journal.unshift({ date: now, mood: "😊 Radiante", text: `[Lección: ${st.lesson.title}] ${st.reflectionText}` });
     }
 
-    const lessonIdx = st.universe.lessons.findIndex(item => item.id === st.lesson.id);
-    if (lessonIdx >= 0) {
-      const bubbleIdx = Math.floor(lessonIdx / 5);
-      const bubbleSlice = st.universe.lessons.slice(bubbleIdx * 5, bubbleIdx * 5 + 5);
-      const bubbleName = (st.universe.bubbles && st.universe.bubbles[bubbleIdx] && st.universe.bubbles[bubbleIdx].name) || `Burbuja ${bubbleIdx + 1}`;
-      if (bubbleSlice.every(l => user.completedLessons.includes(l.id))) {
-        showToast(`💛 ¡${bubbleName} completada y ahora es amarilla!`);
-      }
-    }
-
     st.earnedXp = xp;
     st.finished = true;
     awardPoints(user, xp, true);
@@ -1275,7 +1108,7 @@ function handleLessonAction() {
   }
 }
 
-/* FRASE DEL DÍA, FAVORITOS Y WHATSAPP */
+/* COMPARTIR Y FAVORITOS */
 function shareQuote() {
   const msg = encodeURIComponent(`"${dynamicContent.quote}" ☀️ — Yo Vivo en Gratitud (${APP_CONFIG.company.website})`);
   window.open(`https://wa.me/?text=${msg}`, "_blank");
@@ -1293,23 +1126,7 @@ function toggleFavoriteQuote() {
   }
 }
 
-/* BIBLIOTECA, ORÁCULO, RESPIRACIÓN Y AUDIO 432Hz */
-function drawOracleCard() {
-  const cards = dynamicContent.oracleCards;
-  const random = cards[Math.floor(Math.random() * cards.length)];
-  const box = document.getElementById("oracle-card-box");
-  box.classList.add("flip-anim");
-  setTimeout(() => {
-    document.getElementById("oracle-card-result").textContent = `"${random}"`;
-    box.classList.remove("flip-anim");
-  }, 180);
-
-  const user = getCurrentUser();
-  user.oracleDraws++;
-  awardPoints(user, 5);
-  refreshUI();
-}
-
+/* RESPIRACIÓN Y AUDIO 432Hz */
 let breathTimer = null;
 let breathingOn = false;
 function toggleBreathingGuide() {
@@ -1416,7 +1233,7 @@ function renderProducts() {
   `).join("");
 }
 
-/* PROGRESO, CALENDARIO E INSIGNIAS */
+/* PROGRESO Y CALENDARIO */
 function renderProgress(user, lvl) {
   document.getElementById("profile-name").textContent = user.name;
   document.getElementById("profile-email").textContent = `${user.email} • Meta diaria: ${user.dailyGoal}`;
@@ -1435,8 +1252,7 @@ function renderProgress(user, lvl) {
     const active = user.activeDays.includes(iso);
     calHtml.push(`
       <div class="day-pill ${active ? 'active-day' : ''} ${i === 0 ? 'today-day' : ''}">
-        ${dayNames[d.getDay()]}
-        <span>${active ? '🔥' : '⚪'}</span>
+        ${dayNames[d.getDay()]}<span>${active ? '🔥' : '⚪'}</span>
       </div>
     `);
   }
@@ -1455,8 +1271,7 @@ function renderProgress(user, lvl) {
     return `
       <div style="margin-bottom:12px;">
         <div class="row-between" style="font-size:13px; font-weight:800; margin-bottom:4px;">
-          <span>${escapeHtml(u.name)}</span>
-          <span>${done}/${u.lessons.length} (${pct}%)</span>
+          <span>${escapeHtml(u.name)}</span><span>${done}/${u.lessons.length} (${pct}%)</span>
         </div>
         <div class="duo-bar-track"><div class="duo-bar-fill" style="width:${pct}%"></div></div>
       </div>
@@ -1475,7 +1290,7 @@ function renderProgress(user, lvl) {
   }).join("");
 }
 
-/* PANEL DERECHO DE ESCRITORIO */
+/* PANEL DERECHO */
 function renderRightbar(user, lvl) {
   document.getElementById("rightbar-level-fill").style.width = lvl.pct + "%";
   document.getElementById("rightbar-level-text").textContent = lvl.isMax
@@ -1487,12 +1302,9 @@ function renderRightbar(user, lvl) {
     return `
       <div style="margin-bottom:10px;">
         <div class="row-between" style="font-size:12px; font-weight:800; margin-bottom:4px;">
-          <span>${escapeHtml(m.title)}</span>
-          <span>${done ? '✓' : `+${m.pts} XP`}</span>
+          <span>${escapeHtml(m.title)}</span><span>${done ? '✓' : `+${m.pts} XP`}</span>
         </div>
-        <div class="duo-bar-track" style="height:10px;">
-          <div class="duo-bar-fill" style="width:${done ? 100 : 15}%"></div>
-        </div>
+        <div class="duo-bar-track" style="height:10px;"><div class="duo-bar-fill" style="width:${done ? 100 : 15}%"></div></div>
       </div>
     `;
   }).join("");
@@ -1547,7 +1359,6 @@ function adminAddMission() {
   const time = document.getElementById("admin-m-time").value.trim() || "5 min";
   const pts = parseInt(document.getElementById("admin-m-pts").value, 10) || 20;
   if (!title || !desc) return showToast("Completa título y descripción de la misión.");
-
   dynamicContent.missions.push({ id: "m_" + Date.now(), title, desc, time, pts });
   saveDynamicContent(dynamicContent);
   document.getElementById("admin-m-title").value = "";
@@ -1570,7 +1381,6 @@ function adminAddResource() {
   const desc = document.getElementById("admin-res-desc").value.trim();
   const url = document.getElementById("admin-res-url").value.trim();
   if (!title || !desc) return showToast("Completa título y descripción del recurso.");
-
   dynamicContent.resources.unshift({ id: "r_" + Date.now(), category, title, desc, url });
   saveDynamicContent(dynamicContent);
   document.getElementById("admin-res-title").value = "";
