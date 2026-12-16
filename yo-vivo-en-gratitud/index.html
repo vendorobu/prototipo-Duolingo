@@ -140,6 +140,30 @@
           </div>
         </div>
 
+        <!-- CARTA DIARIA DE GRATITUD (1 POR DÍA) -->
+        <div class="card card-yellow daily-card-section" style="text-align:center;">
+          <div class="row-between">
+            <span class="tag">💌 CARTA DIARIA DE GRATITUD</span>
+            <span id="daily-card-status-badge" class="level-chip">✨ Disponible hoy</span>
+          </div>
+          <p class="muted-sub" style="margin-top:6px;">Tu espacio diario para recibir una reflexión única y comenzar el día con foco.</p>
+          
+          <div id="daily-card-container" class="daily-card-container">
+            <div id="daily-card-inner" class="daily-card-inner" onclick="openDailyCard()">
+              <div class="daily-card-front">
+                <div class="daily-card-icon">🎁</div>
+                <strong>Toca para abrir tu carta de hoy</strong>
+                <span class="muted-sub" style="font-size:12px; display:block; margin-top:4px;">Solo 1 carta disponible por día</span>
+              </div>
+              <div class="daily-card-back">
+                <span class="tag" style="margin-bottom:8px;">✨ MENSAJE REVELADO</span>
+                <p id="daily-card-quote-text" class="quote-headline" style="font-size:18px; margin:10px 0;"></p>
+                <span class="muted-sub" style="font-size:11px;">Guardada en tu diario de gratitud 📖</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- ACCESO RÁPIDO A LA SIGUIENTE LECCIÓN TIPO DUOLINGO -->
         <div id="next-lesson-banner" class="card next-lesson-card"></div>
 
@@ -223,16 +247,33 @@
 
       <!-- VISTA 4: BIBLIOTECA Y ORÁCULO -->
       <section id="view-biblioteca" class="hidden">
-        <!-- ORÁCULO INTERACTIVO -->
-        <div class="card card-yellow" style="text-align:center;">
-          <span class="tag">🔮 ORÁCULO DE GRATITUD</span>
-          <h2 class="section-h2" style="margin-top:8px;">Tu carta para hoy</h2>
-          <p class="muted-sub" style="margin-bottom:14px;">Toca el botón para recibir un mensaje inspirador (+5 XP).</p>
-          <div id="oracle-card-box" class="oracle-card">
-            <div class="oracle-stars">✨ ☀️ ✨</div>
-            <div id="oracle-card-result">"Todo lo que agradeces con el corazón se multiplica en tu vida."</div>
+        <!-- ORÁCULO INTERACTIVO / RULETA DE GRATITUD -->
+        <div class="card roulette-section-card" style="text-align:center;">
+          <span class="tag">🎡 RULETA DE RETOS DE GRATITUD</span>
+          <h3 class="section-h2" style="margin-top:6px;">Gira la ruleta y juega</h3>
+          <p class="muted-sub">Gira para recibir un reto interactivo y practicar la gratitud de forma dinámica.</p>
+
+          <div class="roulette-wrapper">
+            <div class="roulette-pointer"></div>
+            <div id="roulette-wheel" class="roulette-wheel">
+              <div class="roulette-slice" style="--i:0;"><span>☕ Detalle</span></div>
+              <div class="roulette-slice" style="--i:1;"><span>🤝 Personas</span></div>
+              <div class="roulette-slice" style="--i:2;"><span>💪 Reto</span></div>
+              <div class="roulette-slice" style="--i:3;"><span>🌿 Entorno</span></div>
+              <div class="roulette-slice" style="--i:4;"><span>💛 Autocuidado</span></div>
+              <div class="roulette-slice" style="--i:5;"><span>✨ Aprendizaje</span></div>
+            </div>
           </div>
-          <button type="button" class="btn-3d btn-yellow" onclick="drawOracleCard()">✨ SACAR NUEVA CARTA</button>
+
+          <div id="roulette-result-box" class="roulette-result-box hidden">
+            <span class="tag">🎯 ¡TE HA SALIDO ESTE RETO!</span>
+            <p id="roulette-challenge-text" class="font-display" style="font-size:16px; margin:10px 0; color:var(--ink-dark);"></p>
+            <button type="button" class="btn-3d btn-green" onclick="completeRouletteChallenge()">✅ ¡Cumplir reto (+15 XP)!</button>
+          </div>
+
+          <button type="button" id="btn-spin-roulette" class="btn-3d btn-yellow" style="margin-top:16px;" onclick="spinGratitudeWheel()">
+            🎡 GIRAR LA RULETA
+          </button>
         </div>
 
         <!-- RESPIRACIÓN GUIADA Y AUDIO 432Hz -->
