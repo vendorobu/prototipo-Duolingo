@@ -167,51 +167,46 @@ function cleanQuestionTitle(rawQuestion) {
   return txt.replace(/\s{2,}/g, " ").trim();
 }
 
-function isReflectivePrompt(cleanQ, item) {
-  if (typeof item.correctIndex === "number") return false;
-  if (item.type === "reflection") return true;
-  const qLower = cleanQ.toLowerCase();
-  return (
-    qLower.includes("emoción de hoy") ||
-    qLower.includes("qué sientes") ||
-    qLower.includes("qué emoción") ||
-    qLower.includes("qué agradeces") ||
-    qLower.includes("qué necesitas hoy") ||
-    qLower.includes("qué te gustaría")
-  );
-}
-
-function normalizeBankQuestion(item, idx = 0, lessonTitle = "esta práctica", universeName = "Bienestar") {
+function normalizeLessonQuestion(item, lessonTitle = "esta lección", universeName = "Bienestar") {
   if (!item || typeof item !== "object") return null;
 
   const cleanQ = cleanQuestionTitle(item.question || item.prompt || "");
   if (!cleanQ) return null;
 
-  const chips = Array.isArray(item.chips) ? item.chips.filter(Boolean) : [];
   const rawOptions = Array.isArray(item.options) && item.options.length >= 2
     ? item.options.slice(0, 4)
-    : [];
+    : (Array.isArray(item.chips) ? item.chips.slice(0, 4) : []);
 
-  if ((item.type === "quiz" || rawOptions.length >= 2) && !isReflectivePrompt(cleanQ, item)) {
-    const options = rawOptions.length >= 2 ? rawOptions : chips.slice(0, 4);
-    const correctIndex = typeof item.correctIndex === "number"
-      ? Math.max(0, Math.min(options.length - 1, item.correctIndex))
-      : 0;
+  if (rawOptions.length < 2) return null;
 
-    return {
-      type: "quiz",
-      question: cleanQ,
-      options,
-      correctIndex,
-      feedbackOk: item.feedbackOk || item.explanation || `¡Muy bien! Eso fortalece tu ${universeName.toLowerCase()}.`,
-      feedbackAlt: item.feedbackAlt || `Buen intento: observar ${lessonTitle.toLowerCase()} con calma siempre suma.`
-    };
-  }
+  const correctIndex = typeof item.correctIndex === "number"
+    ? Math.max(0, Math.min(rawOptions.length - 1, item.correctIndex))
+    : 0;
+
+  return {
+    type: "quiz",
+    question: cleanQ,
+    options: rawOptions,
+    correctIndex,
+    feedbackOk: item.feedbackOk || item.explanation || `¡Muy bien! Eso fortalece tu aprendizaje en ${universeName}.`,
+    feedbackAlt: item.feedbackAlt || `Buen intento: observar ${lessonTitle.toLowerCase()} con calma siempre suma.`
+  };
+}
+
+function normalizePersonalQuestion(item) {
+  if (!item || typeof item !== "object") return null;
+
+  const cleanQ = cleanQuestionTitle(item.question || item.prompt || "");
+  if (!cleanQ) return null;
+
+  const chips = Array.isArray(item.chips) && item.chips.length > 0
+    ? item.chips.filter(Boolean)
+    : (Array.isArray(item.options) ? item.options.filter(Boolean) : []);
 
   return {
     type: "reflection",
     question: cleanQ,
-    chips: chips.length > 0 ? chips : rawOptions
+    chips
   };
 }
 
@@ -223,73 +218,87 @@ function inferBubbleIdForLesson(universe, lessonId) {
   return `${universe.id}_b${bubbleNum}`;
 }
 
-function collectAllBankItems(bank) {
-  const all = [];
-  if (!bank || typeof bank !== "object") return all;
+function extractUniverseItems(sourceObj, universeId, bubbleId, lessonId) {
+  const out = [];
+  if (!sourceObj || typeof sourceObj !== "object") return out;
 
-  if (bank.quizBanks && typeof bank.quizBanks === "object") {
-    Object.values(bank.quizBanks).forEach(arr => {
-      if (Array.isArray(arr)) all.push(...arr);
+  const uVal = sourceObj[universeId];
+  if (Array.isArray(uVal)) {
+    if (bubbleId) {
+      uVal.filter(it => it && it.bubbleId === bubbleId).forEach(it => out.push(it));
+    }
+    uVal.forEach(it => out.push(it));
+  } else if (uVal && typeof uVal === "object") {
+    if (Array.isArray(uVal[lessonId])) out.push(...uVal[lessonId]);
+    if (bubbleId && Array.isArray(uVal[bubbleId])) out.push(...uVal[bubbleId]);
+    Object.values(uVal).forEach(arr => {
+      if (Array.isArray(arr)) out.push(...arr);
     });
   }
 
-  const uBanks = bank.universesBank || bank.universeBanks;
-  if (uBanks && typeof uBanks === "object") {
-    Object.values(uBanks).forEach(uVal => {
-      if (Array.isArray(uVal)) {
-        all.push(...uVal);
-      } else if (uVal && typeof uVal === "object") {
-        Object.values(uVal).forEach(arr => {
-          if (Array.isArray(arr)) all.push(...arr);
-        });
-      }
-    });
-  }
-
-  if (bank.bubblesBank && typeof bank.bubblesBank === "object") {
-    Object.values(bank.bubblesBank).forEach(arr => {
-      if (Array.isArray(arr)) all.push(...arr);
-    });
-  }
-
-  if (bank.lessonsBank && typeof bank.lessonsBank === "object") {
-    Object.values(bank.lessonsBank).forEach(arr => {
-      if (Array.isArray(arr)) all.push(...arr);
-    });
-  }
-
-  if (bank.lesson1Bank && typeof bank.lesson1Bank === "object") {
-    Object.values(bank.lesson1Bank).forEach(arr => {
-      if (Array.isArray(arr)) all.push(...arr);
-    });
-  }
-  return all;
+  return out;
 }
 
 function buildPersonalFallbackPool(universeObj, rawLesson) {
+  const uId = (universeObj && universeObj.id) || "gratitud";
   const uName = (universeObj && universeObj.name) || "Bienestar";
   const lTitle = (rawLesson && rawLesson.title) || "esta lección";
+
+  if (uId === "emocional") {
+    return [
+      {
+        type: "reflection",
+        question: `En "${lTitle}", ¿qué emoción notas hoy con mayor claridad en ti?`,
+        chips: ["Calma", "Algo de tensión", "Ganas de pausar", "Apertura"]
+      },
+      {
+        type: "reflection",
+        question: `En tu opinión, ¿qué te ayuda más en "${lTitle}" para cuidar tu ánimo?`,
+        chips: ["Respirar y pausar", "Poner un límite", "Hablar con calma", "Pedir apoyo"]
+      },
+      {
+        type: "reflection",
+        question: `¿Qué reacción tuya quieres acompañar con más ternura hoy?`,
+        chips: ["Responder con prisa", "Exigirme de más", "Guardar silencio", "Preocuparme"]
+      }
+    ];
+  }
+
+  if (uId === "habitos") {
+    return [
+      {
+        type: "reflection",
+        question: `¿Qué pequeño paso de "${lTitle}" te resulta más fácil probar hoy?`,
+        chips: ["Empezar con 2 min", "Dejarlo listo antes", "Hacerlo sin pantalla", "Tomar agua"]
+      },
+      {
+        type: "reflection",
+        question: `¿En qué momento del día encaja mejor practicar "${lTitle}"?`,
+        chips: ["Al despertar", "A media jornada", "En la tarde", "Antes de dormir"]
+      },
+      {
+        type: "reflection",
+        question: `Cuando un hábito se interrumpe, ¿cómo prefieres retomarlo sin culpa?`,
+        chips: ["Con su versión mínima", "Al día siguiente", "Con calma", "Ajustando el horario"]
+      }
+    ];
+  }
 
   return [
     {
       type: "reflection",
-      question: `¿Qué momento de "${lTitle}" puedes aplicar hoy en tu rutina?`,
-      chips: ["Un respiro consciente", "Agradecer en voz alta", "Escribir una nota breve", "Compartir calma"]
+      question: `¿Qué detalle sencillo relacionado con "${lTitle}" agradeces hoy?`,
+      chips: ["Un respiro", "Un gesto cercano", "Un momento de calma", "Lo aprendido hoy"]
     },
     {
       type: "reflection",
-      question: `En ${uName}, ¿qué aprendizaje te deja hoy "${lTitle}"?`,
-      chips: ["Valorar lo sencillo", "Soltar la prisa", "Reconocer mi avance", "Estar presente"]
+      question: `En ${uName}, ¿qué reflexión personal te deja hoy "${lTitle}"?`,
+      chips: ["Mirar con aprecio", "Soltar la prisa", "Valorar lo que suma", "Estar presente"]
     },
     {
       type: "reflection",
-      question: `¿A quién o a qué le das las gracias al practicar "${lTitle}"?`,
-      chips: ["A mi propio esfuerzo", "A mi familia o amigos", "A este instante presente", "A lo aprendido hoy"]
-    },
-    {
-      type: "reflection",
-      question: `¿Cómo te sientes por dentro al conectar con "${lTitle}" hoy?`,
-      chips: ["Más tranquilo/a", "Agradecido/a", "Con ganas de mejorar", "En calma"]
+      question: `¿A quién o a qué le darías hoy las gracias a partir de "${lTitle}"?`,
+      chips: ["A mi esfuerzo", "A alguien cercano", "A este instante", "A mi entorno"]
     }
   ];
 }
@@ -297,97 +306,62 @@ function buildPersonalFallbackPool(universeObj, rawLesson) {
 function splitLessonAndPersonalPools(bank, universeId, lessonId, universeObj = null, rawLesson = null) {
   const lessonItems = [];
   const personalItems = [];
-  const seen = new Set();
+  const seenLesson = new Set();
+  const seenPersonal = new Set();
 
-  const pushUnique = (item, forceType = null) => {
+  const pushLesson = (item) => {
     if (!item || typeof item !== "object") return;
     const cleanQ = cleanQuestionTitle(item.question || item.prompt || "");
     if (!cleanQ) return;
+    const key = `${cleanQ}::${JSON.stringify(item.options || [])}`;
+    if (seenLesson.has(key)) return;
+    seenLesson.add(key);
+    lessonItems.push({ ...item, question: cleanQ, type: "quiz" });
+  };
 
-    const key = `${cleanQ}::${JSON.stringify(item.options || item.chips || [])}`;
-    if (seen.has(key)) return;
-    seen.add(key);
-
-    const candidate = { ...item, question: cleanQ };
-    if (forceType) candidate.type = forceType;
-
-    if (isReflectivePrompt(cleanQ, candidate)) {
-      personalItems.push(candidate);
-    } else {
-      lessonItems.push(candidate);
-    }
+  const pushPersonal = (item) => {
+    if (!item || typeof item !== "object") return;
+    const cleanQ = cleanQuestionTitle(item.question || item.prompt || "");
+    if (!cleanQ) return;
+    const key = `${cleanQ}::${JSON.stringify(item.chips || item.options || [])}`;
+    if (seenPersonal.has(key)) return;
+    seenPersonal.add(key);
+    personalItems.push({ ...item, question: cleanQ, type: "reflection" });
   };
 
   if (rawLesson && Array.isArray(rawLesson.steps)) {
     rawLesson.steps.forEach(step => {
       if (!step) return;
-      if (step.type === "reflection") pushUnique(step, "reflection");
-      else if (step.type === "quiz") pushUnique(step, "quiz");
+      if (step.type === "quiz") pushLesson(step);
+      else if (step.type === "reflection") pushPersonal(step);
     });
   }
+
+  const bubbleId = inferBubbleIdForLesson(universeObj, lessonId);
 
   if (bank && typeof bank === "object") {
-    const bubbleId = inferBubbleIdForLesson(universeObj, lessonId);
+    const uLessonBank = bank.lessonBanks || bank.quizBanks || {};
+    extractUniverseItems(uLessonBank, universeId, bubbleId, lessonId).forEach(pushLesson);
 
-    // 1. Banco específico por lección (lessonsBank)
+    const uPersonalBank = bank.personalBanks || bank.reflectionBanks || bank.lesson1Bank || {};
+    extractUniverseItems(uPersonalBank, universeId, bubbleId, lessonId).forEach(pushPersonal);
+
     if (bank.lessonsBank && Array.isArray(bank.lessonsBank[lessonId])) {
-      bank.lessonsBank[lessonId].forEach(it => pushUnique(it));
+      bank.lessonsBank[lessonId].forEach(it => {
+        if (it && Array.isArray(it.options) && it.options.length >= 2) pushLesson(it);
+        else pushPersonal(it);
+      });
     }
 
-    // 2. Banco específico por burbuja (bubblesBank)
     if (bubbleId && bank.bubblesBank && Array.isArray(bank.bubblesBank[bubbleId])) {
-      bank.bubblesBank[bubbleId].forEach(it => pushUnique(it));
-    }
-
-    // 3. Banco por universo (universesBank o universeBanks)
-    const uBanks = bank.universesBank || bank.universeBanks;
-    if (uBanks && uBanks[universeId]) {
-      const uVal = uBanks[universeId];
-      if (Array.isArray(uVal)) {
-        if (bubbleId) {
-          uVal
-            .filter(q => q && q.bubbleId === bubbleId)
-            .forEach(it => pushUnique(it));
-        }
-        uVal.forEach(it => pushUnique(it));
-      } else if (typeof uVal === "object") {
-        if (Array.isArray(uVal[lessonId])) {
-          uVal[lessonId].forEach(it => pushUnique(it));
-        }
-        if (bubbleId && Array.isArray(uVal[bubbleId])) {
-          uVal[bubbleId].forEach(it => pushUnique(it));
-        }
-        Object.values(uVal).forEach(arr => {
-          if (Array.isArray(arr)) arr.forEach(it => pushUnique(it));
-        });
-      }
-    }
-
-    // 4. Banco legado lesson1Bank
-    if (bank.lesson1Bank && Array.isArray(bank.lesson1Bank[lessonId])) {
-      bank.lesson1Bank[lessonId].forEach(it => pushUnique(it, "reflection"));
-    }
-
-    // 5. Banco quizBanks por universo/burbuja
-    if (bank.quizBanks && Array.isArray(bank.quizBanks[universeId])) {
-      if (bubbleId) {
-        bank.quizBanks[universeId]
-          .filter(q => q && q.bubbleId === bubbleId)
-          .forEach(q => pushUnique(q, "quiz"));
-      }
-      bank.quizBanks[universeId].forEach(q => pushUnique(q, "quiz"));
+      bank.bubblesBank[bubbleId].forEach(it => {
+        if (it && Array.isArray(it.options) && it.options.length >= 2) pushLesson(it);
+        else pushPersonal(it);
+      });
     }
   }
 
-  if (lessonItems.length === 0 && bank && typeof bank === "object") {
-    collectAllBankItems(bank).forEach(q => {
-      if (!isReflectivePrompt(cleanQuestionTitle(q.question || q.prompt || ""), q)) {
-        pushUnique(q, "quiz");
-      }
-    });
-  }
-
-  buildPersonalFallbackPool(universeObj, rawLesson).forEach(p => pushUnique(p, "reflection"));
+  buildPersonalFallbackPool(universeObj, rawLesson).forEach(pushPersonal);
 
   return { lessonItems, personalItems };
 }
@@ -474,14 +448,14 @@ function buildPatternedSessionQuestions(
   lessonPattern = [4, 2]
 ) {
   const orderedLesson = selectUniqueSessionItems(
-    `${poolKey}_quiz`,
+    `${poolKey}_lesson`,
     lessonItems,
     Math.max(lessonItems.length, targetCount),
     userId
   );
 
   const orderedPersonal = selectUniqueSessionItems(
-    `${poolKey}_ref`,
+    `${poolKey}_personal`,
     personalItems,
     Math.max(personalItems.length, targetCount),
     userId
@@ -1040,7 +1014,12 @@ async function startLessonPlayer(universeId, lessonId) {
   );
 
   const normalizedSteps = sessionQuestions
-    .map((item, idx) => normalizeBankQuestion(item, idx, lesson.title, u.name))
+    .map(item => {
+      if (item && item.type === "reflection") {
+        return normalizePersonalQuestion(item);
+      }
+      return normalizeLessonQuestion(item, lesson.title, u.name);
+    })
     .filter(Boolean)
     .slice(0, questionsPerSession)
     .map((qStep, idx, arr) => {
@@ -1048,7 +1027,7 @@ async function startLessonPlayer(universeId, lessonId) {
       if (qStep.type === "quiz") {
         return {
           type: "quiz",
-          tagLabel: `SELECCIÓN MÚLTIPLE${counterTag}`,
+          tagLabel: `PREGUNTA DE LECCIÓN${counterTag}`,
           question: qStep.question,
           options: qStep.options,
           correctIndex: qStep.correctIndex,
@@ -1058,7 +1037,7 @@ async function startLessonPlayer(universeId, lessonId) {
       }
       return {
         type: "reflection",
-        tagLabel: `PREGUNTA ABIERTA${counterTag}`,
+        tagLabel: `PREGUNTA PERSONAL${counterTag}`,
         question: qStep.question,
         chips: qStep.chips
       };
